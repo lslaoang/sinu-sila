@@ -32,6 +32,12 @@ const loadHbd = () => hbdP ||= fetchOptionalJson('data/house_bills_detail.json')
 const sbP = {}, loadSb = id => sbP[id] ||= Promise.all([fetchOptionalJson(`data/billhist/${id}.json`), loadPairs()]).then(([D, P]) => D && {...D, pairs: P?.pairs || {}});
 let pairsP; const loadPairs = () => pairsP ||= fetchOptionalJson('data/bill_pairs.json');
 
+let biosP;   // bios.json (~150 KB): the opening of each lawmaker's Wikipedia article, fetched when a profile opens
+const loadBios = () => biosP ||= fetchOptionalJson('data/bios.json');
+const bsP = {}, loadBillSum = id => bsP[id] ||= fetchOptionalJson(`data/billsum/${id}.json`);   // one lawmaker's bill overviews
+
+let statsP; const loadBillStats = () => statsP ||= fetchOptionalJson('data/billstats.json');   // each chamber's bills by topic
+
 let careerP;   // career.json: fetched when a profile opens
 const loadCareer = () => careerP ||= fetchOptionalJson('data/career.json');
 
@@ -84,4 +90,4 @@ async function loadRecords() {
   MONTHS = monthsTo((bills._meta.retrieved || '2026-09').slice(0, 7));
 }
 
-export { MONTHS, bills, cases, casesAsOf, contacts, data, edu, elec, facts, fam, fetchOptionalJson, hb, house, houseMeta, laws, loadBudget, loadCareer, loadHbd, loadPairs, loadRecords, loadSb, membersAsOf, saln };
+export { loadBillStats, loadBillSum, loadBios, MONTHS, bills, cases, casesAsOf, contacts, data, edu, elec, facts, fam, fetchOptionalJson, hb, house, houseMeta, laws, loadBudget, loadCareer, loadHbd, loadPairs, loadRecords, loadSb, membersAsOf, saln };

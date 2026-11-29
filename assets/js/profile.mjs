@@ -1,5 +1,7 @@
 import { trackOf } from './case-status.mjs';
 import {
+  loadBillSum,
+  loadBios,
   MONTHS,
   bills,
   cases,
@@ -35,10 +37,11 @@ function eduHtml(id) {
       <div class="srcs">${links(i)}</div></li>`).join('')}</ul>`
     : `<p class="soon">${t('eduNone')}</p>`);
 }
+const bk = no => { const d = String(no).replace(/\D/g, ''); return d ? (/^S/i.test(no) ? 'S' : 'H') + parseInt(d, 10) : ''; };
 const more = (items, n = 3) => items.slice(0, n).join('') + (items.length > n ? `<details class="more"><summary>${t('showMore', items.length - n)}</summary>${items.slice(n).join('')}</details>` : '');
 function lawsHtml(id) {
   const rs = rolesOf(id);
-  return `<h2 class="h" id="batas">${t('hLaws')}</h2>` + (rs.length ? lawMix(rs.map(l => l.title)) + more(rs.map(l => `<a class="bill" href="https://senate.gov.ph/legislative-documents/bills/${esc(l.id)}" target="_blank" rel="noopener">
+  return `<h2 class="h" id="batas">${t('hLaws')}</h2>` + (rs.length ? lawMix(rs.map(l => l.title)) + more(rs.map(l => `<a class="bill" data-bk="${bk(l.no)}" href="https://senate.gov.ph/legislative-documents/bills/${esc(l.id)}" target="_blank" rel="noopener">
       <b>${esc(title(l.title))}</b><br><small>${esc(l.no)} · ${esc(l.status)}</small>
       ${l.roles.map(r => `<span class="pill">${r}</span>`).join(' ')} ${lawTags(l.title)}</a>`))
     : `<p class="soon">${t('lawsNone')}</p>`)
@@ -56,7 +59,7 @@ function billsHtml(id) {
     <div class="panel"><h3>Where the bills stand</h3>
       <div class="stack" role="img" aria-label="Bill status: ${BUCKETS.filter(x => counts[x[0]]).map(x => counts[x[0]] + ' ' + x[0]).join(', ')}">${BUCKETS.map(x => counts[x[0]] ? `<span title="${x[0]}: ${counts[x[0]]}" style="flex:${counts[x[0]]};background:${x[1]}"></span>` : '').join('')}</div>
       <div class="legend">${BUCKETS.filter(x => counts[x[0]]).map(x => `<span><span class="dot" style="background:${x[1]}"></span><b>${counts[x[0]]}</b> ${x[0]}</span>`).join('')}</div></div>
-    <h3>Latest bills</h3>${b.latest.map(([no, t, d, st, bid]) => `<a class="bill" href="https://senate.gov.ph/legislative-documents/bills/${esc(bid)}" target="_blank" rel="noopener">
+    <h3>Latest bills</h3>${b.latest.map(([no, t, d, st, bid]) => `<a class="bill" data-bk="${bk(no)}" href="https://senate.gov.ph/legislative-documents/bills/${esc(bid)}" target="_blank" rel="noopener">
       <b>${esc(title(t))}</b><br><small>${esc(no)} · filed ${esc(d)}</small> <span class="pill">${esc(bucketOf(st))}</span></a>`).join('')}
     <p class="note">Bills where this senator is listed as author, 20th Congress. Source: <a href="${esc(bills._meta.source)}" target="_blank" rel="noopener">Senate Legislative Information System</a>, retrieved ${esc(bills._meta.retrieved)}.</p><div id="sbBox" aria-live="polite"></div>`;
 }
@@ -76,8 +79,8 @@ function casesHtml(o) {
 function famHtml(o) {
   const ls = fam[o.id]; if (!ls) return '';
   return `<h2 class="h" id="pamilya">${t('hFam')}</h2>
-    <p>Pulitiklan, a map of Philippine political families, lists ${esc(clean(o.name))} in: ${ls.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.place)} family ↗<span class="sr"> (opens Pulitiklan)</span></a>`).join(', ')}.</p>
-    <p class="note">A link out only: we do not copy Pulitiklan's data. Relationships and their evidence are on their page. Matched by surname and place, with the name found on the page.</p>`;
+    ${ls.map(l => `<p>${l.relatives ? esc(t('famFacts', l.family, l.relatives, l.in_office)) : esc(t('famListed', clean(o.name), l.place))} <a href="${esc(l.url)}" target="_blank" rel="noopener">${t('famSee')} ↗<span class="sr"> (opens Pulitiklan)</span></a></p>`).join('')}
+    <p class="note">${t('famNote')}</p>`;
 }
 const summary = (o, stats) => { const k = trackOf(o.id); return `<section class="sum" aria-labelledby="sumH">${tkHtml(o.id, 'band')}
     <div class="sb"><div class="st"><h2 id="sumH">${t('inShort')}</h2><p>${esc(t('s_' + k))}</p>${(cases.cases[o.id] || []).length ? `<button class="lnk" data-jump="kaso">${t('seeCases')}</button>` : ''}</div>
@@ -150,7 +153,7 @@ function hbHtml(o) {
 }
 const hbDetail = (o, D, P) => { const m = D?.members[o.id]; if (!m) return ''; const pr = P?.pairs || {};
   const sv = no => { const x = pr['HBN-' + parseInt(String(no).replace(/\D/g, ''), 10)]; return x ? `<span class="ver">${t('sVer')}: <a href="https://senate.gov.ph/legislative-documents/bills/${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a></span>` : ''; };
-  const row = ([no, ti, d, st, u]) => `<div class="bill sbr"><a href="${esc(u || `https://bills.juris.ph/bills/house/${no.toLowerCase()}`)}" target="_blank" rel="noopener"><b>${esc(title(ti))}</b><span class="sr"> (opens BatasWatch)</span></a><br><small>${esc(no)}${d ? ' · ' + esc(fmtDay(d)) : ''}</small>${st ? ` <span class="pill">${esc(st.length > 60 ? st.slice(0, 58) + '…' : st)}</span>` : ''} ${lawTags(ti)}${sv(no)}</div>`;
+  const row = ([no, ti, d, st, u]) => `<div class="bill sbr" data-bk="${bk(no)}"><a href="${esc(u || `https://bills.juris.ph/bills/house/${no.toLowerCase()}`)}" target="_blank" rel="noopener"><b>${esc(title(ti))}</b><span class="sr"> (opens BatasWatch)</span></a><br><small>${esc(no)}${d ? ' · ' + esc(fmtDay(d)) : ''}</small>${st ? ` <span class="pill">${esc(st.length > 60 ? st.slice(0, 58) + '…' : st)}</span>` : ''} ${lawTags(ti)}${sv(no)}</div>`;
   return (m.laws.length ? `<h3>${t('hbLaws')}</h3>${lawMix(m.laws.map(l => l[1]))}${more(m.laws.map(([no, ti, st]) => row([no, ti, '', st])))}` : '')
     + `<p class="note"><a href="${esc(m.bw)}" target="_blank" rel="noopener">${t('hbAll')} ↗</a></p>`; };
 /* what kind of law: from title words (the Senate's short titles put the place in brackets: "REGIONAL TRIAL COURT (DANAO, CEBU)") */
@@ -178,7 +181,7 @@ function sbHtml(D) {   // a lawmaker's bills in every term (both chambers), filt
   const isLaw = st => /PRESIDENT|LAPSED|Republic Act|enacted/i.test(st || '');
   const stat = (st, ti) => { if (!st) return ''; const bk = bucketOf(st);
     return ` <span class="pill">${esc(isLaw(st) ? t('rkLaw') : bk !== 'Other' ? bk : st.length > 48 ? st.slice(0, 46) + '…' : st)}</span>${isLaw(st) ? ' ' + lawTags(ti) : ''}`; };
-  const row = ([c, ch, no, ti, d, st, cp, url]) => `<div class="bill sbr"><a href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(title(ti))}</b><span class="sr"> (opens the source)</span></a><br>
+  const row = ([c, ch, no, ti, d, st, cp, url]) => `<div class="bill sbr"${c === 20 ? ` data-bk="${bk(no)}"` : ''}><a href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(title(ti))}</b><span class="sr"> (opens the source)</span></a><br>
       <small>${both ? `<span class="chb">${ch === 'S' ? 'Senate' : 'House'}</span> ` : ''}${esc(no)} · ${esc(t('sbCong', c))}${d ? ' · ' + esc(/^\d{4}-\d\d-\d\d/.test(d) ? fmtDay(d.slice(0, 10)) : d) : ''}</small>${stat(st, ti)}${verLink(c, ch, no, cp)}</div>`;
   return `<h3>${t('sbH')}</h3><div class="chips sbt" role="group" aria-label="${esc(t('sbTerm'))}">
       <button class="chip" data-sbterm="0" aria-pressed="${!k}">${esc(t('sbAllT', rows.length))}</button>${terms.map(c => `<button class="chip" data-sbterm="${c}" aria-pressed="${k === c}">${esc(t('sbCong', c))} <span class="n">${rows.filter(r => r[0] === c).length}</span></button>`).join('')}</div>
@@ -250,25 +253,40 @@ function houseProfile(o) {
       <div class="tile txt"><strong>${esc(o.bloc || '–')}</strong><span>${t('tBloc')}</span></div>
       <div class="tile txt"><strong>${{district: t('kDistrict'), 'at-large': t('kLone'), 'party-list': t('kPL')}[o.kind] || '–'}</strong><span>${t('tSeat')}</span></div></div>
     <p class="note">${esc(t('partyNote', o.records[0]?.retrieved || ''))}</p>
+    <div id="bioBox"></div>
     ${ptabs([['kaso', t('tabCases'), (cases.cases[o.id] || []).length], ['kontak', t('tabContact')], ['panukala', t('tabBills'), rec(o)?.filed], ...(o.kind !== 'party-list' ? [['pera', t('tabBudget')]] : []), ['halalan', t('tabElec')], ['karera', t('tabCareer')], ...(fam[o.id] ? [['pamilya', t('tabFam')]] : []), ['puwesto', t('tabOffice')]])}
     ${casesHtml(o)}${contactHtml(o)}${hbHtml(o)}${o.kind !== 'party-list' ? `<h2 class="h" id="pera">${t('hBudget')}</h2><div id="budgetBox" aria-live="polite"><p class="soon">${t('bLoading')}</p></div>` : ''}${elecHtml(o)}<h2 class="h" id="karera">${t('hCareer')}</h2><div id="careerBox" aria-live="polite"><p class="soon">${t('cLoading')}</p></div>${famHtml(o)}<h2 class="h" id="puwesto">${t('hOffice')}</h2>${recordsHtml(o)}
-    <p class="note">${o.wikipedia ? `More about ${esc(clean(o.name))}: <a href="${esc(o.wikipedia)}" target="_blank" rel="noopener">Wikipedia ↗</a>. ` : ''}${o.photo_credit_url ? `Photo: <a href="${esc(o.photo_credit_url)}" target="_blank" rel="noopener">Wikimedia Commons ↗</a>, background removed (see the file page for author and licence).` : ''}</p>
+    <p class="note">${o.photo_credit_url ? `Photo: <a href="${esc(o.photo_credit_url)}" target="_blank" rel="noopener">Wikimedia Commons ↗</a>, background removed (see the file page for author and licence).` : ''}</p>
     <p class="note">${t('houseLater')}</p>`;
   Promise.all([loadHbd(), loadPairs()]).then(([D, P]) => { const el = document.getElementById('hbBox'); if (el && hashName() === o.id) el.innerHTML = hbDetail(o, D, P); });
-  state.sbterm = 0; showSb(o.id); showCareer(o);
+  state.sbterm = 0; showSb(o.id); showCareer(o); showBio(o); fillBillSums(o.id);
   if (o.kind !== 'party-list') loadBudget().then(B => { const el = document.getElementById('budgetBox'); if (el && hashName() === o.id) el.innerHTML = budgetHtml(o, B); });
 }
+
+/* summaries before links: the Wikipedia opening for who they are, BatasWatch's overview under each 20th Congress bill */
+const showBio = o => loadBios().then(B => { const el = document.getElementById('bioBox'); if (!el || hashName() !== o.id) return; const b = B?.people?.[o.id];
+  el.innerHTML = b ? `<p class="bio"><span lang="en">${esc(b.text)}</span> <span class="cite">${t('bioFrom')} <a href="${esc(b.url)}" target="_blank" rel="noopener">Wikipedia ↗</a> (CC BY-SA)</span></p>`
+    : o.wikipedia ? `<p class="note">${t('bioMore')} <a href="${esc(o.wikipedia)}" target="_blank" rel="noopener">Wikipedia ↗</a></p>` : ''; });
+let sumObs;
+const fillBillSums = id => loadBillSum(id).then(S => { sumObs?.disconnect(); if (!S || hashName() !== id) return;
+  const put = () => { if (hashName() !== id) return sumObs?.disconnect();
+    app.querySelectorAll('[data-bk]:not([data-bs])').forEach(el => { el.dataset.bs = ''; const x = S.bills[el.dataset.bk];
+      if (x) el.insertAdjacentHTML('beforeend', `<span class="bsum"><span lang="en">${esc(x)}</span> <span class="cite">${t('bsBy')}</span></span>`); }); };
+  const h = document.getElementById('panukala');
+  if (h && S.topics?.length && !document.getElementById('topics1')) h.insertAdjacentHTML('afterend', `<p class="topics1" id="topics1"><b>${t('tpMain')}</b> <span lang="en">${S.topics.map(([l, n]) => `${esc(l)} <span class="num">${n}</span>`).join(' · ')}</span> <span class="cite">${t('tpBy')}</span></p>`);
+  put(); sumObs = new MutationObserver(put); sumObs.observe(app, {childList: true, subtree: true}); });
 const recordsHtml = o => `<ul class="offices">${o.records.map(r => `<li><b>${esc(r.title)}</b><small>${r.type === 'membership' ? t('since') : esc(r.type) + ' · '}${esc(dayLabelFull(r.date))}</small><a href="${esc(r.source_url)}" rel="noopener" target="_blank">${t('source')}<span class="sr"> (opens in a new tab)</span> ↗</a></li>`).join('')}</ul>`;
 function profile(o) {
   if (o.body === 'house') return houseProfile(o);
   const nc = (cases.cases[o.id] || []).length;
   app.innerHTML = `${phero(o, `${o.chamber === 'Senate' ? t('senator') : o.chamber} · ${o.term}`, asOfLine(o, [bills._meta?.retrieved, saln._meta?.retrieved]))}
     ${summary(o, [[bills[o.id]?.total ?? '–', t('tBills')], [lawCount(o.id), t('tLaws')], [nc, t('tCases')]])}
+    <div id="bioBox"></div>
     ${ptabs([['kaso', t('tabCases'), nc], ['kontak', t('tabContact')], ['batas', t('tabLaws'), lawCount(o.id)], ['panukala', t('tabBills'), bills[o.id]?.total], ['saln', 'SALN'], ['halalan', t('tabElec')], ['karera', t('tabCareer')], ['aral', t('tabEdu')], ...(fam[o.id] ? [['pamilya', t('tabFam')]] : []), ['puwesto', t('tabOffice')]])}
     ${casesHtml(o)}${contactHtml(o)}${lawsHtml(o.id)}${billsHtml(o.id)}${salnHtml(o)}${elecHtml(o)}<h2 class="h" id="karera">${t('hCareer')}</h2><div id="careerBox" aria-live="polite"><p class="soon">${t('cLoading')}</p></div>${eduHtml(o.id)}
     ${famHtml(o)}<h2 class="h" id="puwesto">${t('hOffice')}</h2>${recordsHtml(o)}
     <p class="note">${o.photo_credit_url ? `Photo: <a href="${esc(o.photo_credit_url)}" target="_blank" rel="noopener">Wikimedia Commons ↗</a>${o.photo_license ? ` (${esc(o.photo_license)})` : ''}, background removed. ` : ''}${t('laterVotes')}</p>`;
-  state.sbterm = 0; showSb(o.id); showCareer(o);
+  state.sbterm = 0; showSb(o.id); showCareer(o); showBio(o); fillBillSums(o.id);
 }
 
 function selectBillTerm(term) {

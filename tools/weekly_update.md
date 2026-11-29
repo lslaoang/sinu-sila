@@ -82,6 +82,13 @@ senators' records to `SEN_LOCAL`, approved party-list ids to `PL_OK`, wrong matc
 and `data/house_bills_detail.json` (titles). It refuses to write if fewer than 280 members match. Publish both if they
 changed and `validate.py` passes. List "NOT MATCHED" lines in the report (usually members who left or joined).
 
+## 2b3. Bill summaries (BatasWatch)
+After steps 1 and 2b2, `python3 tools/import_summaries.py bills` (about 3 minutes) refreshes `data/billsum/<id>.json`, the
+plain-language overview shown under each 20th Congress bill, and `data/billstats.json` (each chamber by topic). Publish both if they changed:
+`aws s3 sync data/billsum $B/data/billsum --content-type application/json --cache-control "public, max-age=300"`.
+Hold it back (`git checkout data/billsum`) if the "bill rows covered" count it prints falls by more than 10% from last week.
+Backgrounds (`bios`) and family facts (`families`) change rarely: run those monthly, with step 2a.
+
 ## 2c. District budget (DPWH)
 `python3 tools/import_budget.py` re-reads BetterGov's budget API (about 5 minutes). It refuses to write if fewer than
 240 districts match. Publish `data/budget.json` if it changed and `validate.py` passes. "CHECK name" lines are usually

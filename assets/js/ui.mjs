@@ -39,4 +39,4 @@ const opt = (v, label, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}
 const meaning = () => `<section class="howto" aria-labelledby="mH"><h2 id="mH">${t('meaningH')}</h2><p>${t('meaningS')}</p>
   <ul class="meaning">${TRACKS.map(([k, l]) => `<li>${trChip(k, l)}<span>${esc(t('m_' + k))}</span></li>`).join('')}</ul></section>`;
 
-export { app, av, distBar, distLabel, ico, initials, meaning, opt, pcard, pv, q, sub, tip, tkHtml, trChips };
+export { app, av, distBar, trCounts, distLabel, ico, initials, meaning, opt, pcard, pv, q, sub, tip, tkHtml, trChips };

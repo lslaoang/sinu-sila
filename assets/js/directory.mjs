@@ -1,16 +1,13 @@
 import { TRACKS, trackLabel, trackOf, trackRank } from './case-status.mjs';
-import { data, edu, hb, house } from './data.mjs';
+import { data, edu, hb, house, loadBillStats } from './data.mjs';
 import { billCount, lawCount, rec, termRec } from './legislation.mjs';
 import { fmtDay, t } from './locale.mjs';
 import { districts, everyone, isLead, lastName, matches, nameOf, partylist, places, posRank } from './roster.mjs';
 import { hashName, onExplore, onHome, state } from './state.mjs';
 import { clean, esc } from './text.mjs';
-import { app, av, distBar, distLabel, ico, initials, opt, pv, tip, tkHtml, trChips } from './ui.mjs';
+import { app, av, distBar, distLabel, ico, initials, opt, pv, tip, tkHtml, trCounts } from './ui.mjs';
 
 const RANKS = [['', 'rkName'], ['filed', 'rkFiled'], ['passed', 'rkPassed'], ['law', 'rkLaw']];
-const rankBar = ch => `<div class="rankbar"><p class="pl" id="rkL">${t('rkL')}</p><div class="seg seg4" role="group" aria-labelledby="rkL">${RANKS.map(([k, l]) => `<button data-rank="${k}" aria-pressed="${state.rank === k}">${t(l, ch)}</button>`).join('')}</div><button type="button" class="rdir" data-rdir title="${esc(t('rkDirAl'))}" ${state.rank ? '' : 'hidden'}>${state.rdir === 'asc' ? '↑ ' + t('rkFewest') : '↓ ' + t('rkMost')}</button>
-  <label class="rterm"><span>${t('rkTerm')}</span><select id="rtSel">${[20, 19, 18, 17, 16, 15, 14, 13].map(c => opt(c, t('sbCong', c) + (c === 20 ? ` (${t('cNow')})` : ''), state.rterm === c)).join('')}</select></label>
-  <p class="note">${t('rkVol')}</p><details class="more rhow"><summary>${t('rkHow')}</summary><p class="note">${ch === 'senate' ? t('rkNoteS') : t('rkNoteH', fmtDay(hb._meta.discovered_as_of || hb._meta.retrieved || ''))}</p></details></div>`;
 const ranked = pool => { const k = state.rank, d = state.rdir === 'asc' ? -1 : 1;
   return pool.map(o => [o, state.rterm < 20 ? termRec(o) : rec(o)]).filter(([, r]) => r).sort((a, b) => d * (b[1][k] - a[1][k]) || lastName(a[0]).localeCompare(lastName(b[0]))); };
 const rkCol = (k, ch) => ({filed: t('rkFiled'), passed: t('rkPassed', ch).replace(/<[^>]+>/g, ''), law: t('rkLaw')})[k];
@@ -129,7 +126,7 @@ function updatePL() {
 function showRank(listId, rankId, pool, ch) {   // true when the ranked list is shown instead of the usual one
   const l = document.getElementById(listId), r = document.getElementById(rankId); if (!l || !r) return false;
   const on = !!state.rank && !onExplore(); l.hidden = on; r.hidden = !on; if (!on) return false;
-  const rows = ranked(pool.filter(o => state.tr.has(trackOf(o.id))));
+  const rows = ranked(state.view === 'bills' ? pool : pool.filter(o => state.tr.has(trackOf(o.id))));   // the Bills tab ranks everyone; its own tab has no case filter
   r.innerHTML = `<li class="rinfo">${esc(t('rkShow', rows.filter(([, x]) => x[state.rank] > 0).length, state.rterm < 20 ? rows.length : pool.length, state.rank, ch))}${state.rterm < 20 ? `<br><small>${esc(t('rkPast', t('sbCong', state.rterm)))}</small>` : ''}</li>` + (rankList(rows, ch) || `<li class="soon">${t('noMatch')}</li>`);
   return true;
 }
@@ -170,26 +167,68 @@ function updateWall() {
 }
 
 /* centred page head: label, title over the gold bar, one line, then the case-record bar under it */
-const pageHead = (kick, h, note, pool, distLabel) => `<div class="ph1"><p class="kick">${kick}</p><h1>${h}</h1><p class="note">${note}</p>${distBar(pool, distLabel)}</div>`;
-const search = (id, v, ph) => `<div class="finder one" role="search" aria-label="${esc(t('hsL'))}"><label><span class="sr">${t('hsL')}</span><span class="fs">${ico('search', 18)}<input id="${id}" type="search" value="${esc(v)}" placeholder="${esc(ph)}" autocomplete="off"></span></label></div>`;
+const pageHead = (kick, h, note) => `<div class="ph1"><p class="kick">${kick}</p><h1>${h}</h1><p class="note">${note}</p></div>`;
+/* one row of pickers, like the cases page: search, (place, party,) case status, sort, term. The list starts right under it. */
+const searchF = (id, v, ph) => `<label><span class="sr">${t('hsL')}</span><span class="fs">${ico('search', 18)}<input id="${id}" type="search" value="${esc(v)}" placeholder="${esc(ph)}" autocomplete="off"></span></label>`;
+const pick = (id, label, opts) => `<label><span class="sr">${label}</span><select id="${id}">${opts}</select></label>`;
+const caseSel = pool => { const c = trCounts(pool);
+  return pick('trSel', t('fStatus'), opt('everyone', `${t('csAny')} (${pool.length})`, state.sel === 'everyone') + TRACKS.filter(([k]) => c[k] || state.sel === k).map(([k, l]) => opt(k, `${l} (${c[k]})`, state.sel === k)).join('')); };
+const termSel = () => pick('rtSel', t('rkTerm'), [20, 19, 18, 17, 16, 15, 14, 13].map(c => opt(c, t('sbCong', c) + (c === 20 ? ` (${t('cNow')})` : ''), state.rterm === c)).join(''));
+const pickers = (cls, fields) => `<div class="finder pick ${cls}" role="search" aria-label="${esc(t('hsL'))}">${fields}</div>`;
+const billNote = ch => `<div class="rkn"><span>${t('rkVol')}</span><details class="rhow"><summary>${t('rkHow')}</summary><p class="note">${ch === 'senate' ? t('rkNoteS') : t('rkNoteH', fmtDay(hb._meta.discovered_as_of || hb._meta.retrieved || ''))}</p></details></div>`;
+const caseLink = () => `<div class="rkn"><a class="cslnk" href="#mga-kaso">${t('csLink')} →</a></div>`;
+/* two views of the same chamber: the lawmakers (court-case record) or their bills (topics and ranking) */
+const views = () => `<div class="seg seg2 vtabs" role="group" aria-label="${esc(t('vtAl'))}">${[['people', t('vtPeople')], ['bills', t('vtBills')]].map(([k, l]) => `<button type="button" data-view="${k}" aria-pressed="${(state.view || 'people') === k}">${l}</button>`).join('')}</div>`;
+const sortBills = ch => pick('rkSel', t('rkL'), RANKS.slice(1).map(([k]) => opt(k, t('srt', rkCol(k, ch)), state.rank === k)).join(''));
+const billsView = (ch, fields) => { if (!state.rank) state.rank = 'filed';
+  return `${ch ? `<section class="topics" id="paksa" aria-labelledby="tpH"></section><h2 class="rkh">${t('rkH')}</h2>` : ''}${pickers(fields.length > 1 ? 'p5' : 'p3', fields.join('') + sortBills(ch || 'house') + termSel())}${billNote(ch || 'house')}`; };
+/* a 3D pie: the top face of a tilted disc cut into slices, with a darker wall where a slice faces the reader.
+   ponytail: 3D tilt makes front slices look larger than they are; the legend beside it carries every exact count and share. */
+const top8 = ts => { const top = ts.slice(0, 7), rest = ts.slice(7).reduce((n, [, c]) => n + c, 0); return rest ? [...top, [t('tpOther'), rest]] : top; };
+function pie3d(rows) {
+  const total = rows.reduce((n, [, c]) => n + c, 0) || 1, cx = 160, cy = 100, rx = 150, ry = 86, d = 26;
+  const P = (a, dy = 0) => `${(cx + rx * Math.cos(a)).toFixed(2)},${(cy + dy + ry * Math.sin(a)).toFixed(2)}`;
+  let a0 = -Math.PI / 2; const sl = rows.map(([l, c], i) => { const a1 = a0 + 2 * Math.PI * c / total, r = {l, c, i, a0, a1, pct: Math.round(100 * c / total), fill: l === t('tpOther') ? 'var(--co)' : `var(--c${i + 1})`}; a0 = a1; return r; });
+  const wall = r => { const s = Math.max(r.a0, 0), e = Math.min(r.a1, Math.PI); if (e <= s) return '';   // only the front half (0..π) shows its side
+    const p = `M${P(s)} A${rx},${ry} 0 0 1 ${P(e)} L${P(e, d)} A${rx},${ry} 0 0 0 ${P(s, d)}Z`;
+    return `<path d="${p}" fill="${r.fill}"/><path d="${p}" class="shade"/>`; };
+  const face = r => `<path d="M${cx},${cy} L${P(r.a0)} A${rx},${ry} 0 ${r.a1 - r.a0 > Math.PI ? 1 : 0} 1 ${P(r.a1)}Z" fill="${r.fill}"/>`;
+  const fig = `<svg viewBox="0 0 320 ${2 * cy + d + 2}" role="img" aria-label="${esc(sl.map(r => `${r.l} ${r.c} (${r.pct}%)`).join(', '))}">
+    ${sl.map(r => `<g class="sl"><title>${esc(r.l)}: ${r.c.toLocaleString()} (${r.pct}%)</title>${wall(r)}${face(r)}</g>`).join('')}</svg>`;
+  const legend = `<ol class="plg" lang="en">${sl.map(r => `<li><i style="background:${r.fill}"></i><span class="tn">${esc(r.l)}</span><b class="num">${r.c.toLocaleString()}</b><span class="pp">${r.pct}%</span></li>`).join('')}</ol>`;
+  return fig + legend;
+}
+/* what a chamber is filing: three figures and the ten biggest topics (BatasWatch's main policy area per bill), at the top of the Bills tab */
+const showTopics = ch => loadBillStats().then(S => { const el = document.getElementById('paksa'), x = S?.[ch]; if (!el || !x) return;
+  el.innerHTML = `<h2 id="tpH">${t(ch === 'senate' ? 'tpHS' : 'tpHH')}</h2><p class="sub">${t('tpSub')}</p>
+    <div class="tfig"><div><b class="num">${(x.filed || 0).toLocaleString()}</b><span>${t('tpFiled')}</span></div><div><b class="num">${x.laws}</b><span>${t('tpLaws')}</span></div><div><b class="num">${x.topics.length}</b><span>${t('tpAreas')}</span></div></div>
+    <div class="pie3d">${pie3d(top8(x.topics))}</div>
+    <p class="note">${t('tpNote', x.tagged.toLocaleString(), fmtDay(S._meta.retrieved))} <a href="https://bills.juris.ph" target="_blank" rel="noopener">BatasWatch ↗</a></p>`; });
 function senPage() {
-  app.innerHTML = pageHead(t('senK', data.length), t('senH'), t('senNote'), data, t('distSen', data.length)) + `<div class="tools">${search('ss', state.ss, t('ssPh'))}${rankBar('senate')}</div>${trChips(data)}<ul class="wall" id="wall"></ul><ol class="rlist" id="srank" hidden></ol>`;
-  state.school = null; state.leaders = false; updateAll();
+  const bills = state.view === 'bills'; if (!bills) state.rank = '';
+  app.innerHTML = pageHead(t('senK', data.length), t('senH'), t('senNote')) + views()
+    + (bills ? billsView('senate', [searchF('ss', state.ss, t('ssPh'))])
+      : distBar(data, t('distSen', data.length)) + pickers('p2', searchF('ss', state.ss, t('ssPh')) + caseSel(data)) + caseLink())
+    + `<ul class="wall" id="wall"></ul><ol class="rlist" id="srank" hidden></ol>`;
+  state.school = null; state.leaders = false; updateAll(); if (bills) showTopics('senate');
 }
 function housePage() {
-  const dist = districts();
-  app.innerHTML = `${pageHead(t('houseS', dist.length), t('houseH'), t('houseNote'), dist, t('distHouse', dist.length))}
-    <div class="finder" role="search" aria-label="${esc(t('hsL'))}">
-      <label><span class="sr">${t('hsL')}</span><span class="fs">${ico('search', 18)}<input id="hs" type="search" value="${esc(state.hs)}" placeholder="${esc(t('hsPh'))}" autocomplete="off"></span></label>
-      <label><span class="sr">${t('fPlace')}</span><select id="hplSel">${opt('', t('allPlaces'), !state.hpl)}${places().map(p => opt(p, p, p === state.hpl)).join('')}</select></label>
-      <label><span class="sr">${t('fParty')}</span><select id="hpSel">${opt('', t('allParties'), !state.hp)}${Object.entries(dist.reduce((m, o) => (m[o.party] = (m[o.party] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([p, n]) => opt(p, `${p} (${n})`, p === state.hp)).join('')}</select></label></div>
-    <div class="tools">${rankBar('house')}</div>${trChips(dist)}
-    <p class="hinfo" id="houseInfo" aria-live="polite"></p><ul class="hlist" id="hlist"></ul><ol class="rlist" id="hrank" hidden></ol>`;
-  updateAll();
+  const dist = districts(), bills = state.view === 'bills'; if (!bills) state.rank = '';
+  const parties = Object.entries(dist.reduce((m, o) => (m[o.party] = (m[o.party] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const where = [searchF('hs', state.hs, t('hsPh')),
+    pick('hplSel', t('fPlace'), opt('', t('allPlaces'), !state.hpl) + places().map(p => opt(p, p, p === state.hpl)).join('')),
+    pick('hpSel', t('fParty'), opt('', t('allParties'), !state.hp) + parties.map(([p, n]) => opt(p, `${p} (${n})`, p === state.hp)).join(''))];
+  app.innerHTML = pageHead(t('houseS', dist.length), t('houseH'), t('houseNote')) + views()
+    + (bills ? billsView('house', where) : distBar(dist, t('distHouse', dist.length)) + pickers('p4', where.join('') + caseSel(dist)) + caseLink())
+    + `<p class="hinfo" id="houseInfo" aria-live="polite"></p><ul class="hlist" id="hlist"></ul><ol class="rlist" id="hrank" hidden></ol>`;
+  updateAll(); if (bills) showTopics('house');
 }
 function plPage() {
-  const plm = partylist();
-  app.innerHTML = pageHead(t('plS', plm.length, new Set(plm.map(o => o.party)).size), t('plH'), t('plNote'), plm, t('distPL', plm.length)) + `<div class="tools">${search('ps', state.ps, t('psPh'))}${rankBar('house')}</div>${trChips(plm)}<p class="info" id="plInfo" aria-live="polite"></p><ul class="plgrid" id="plgrid"></ul><ol class="rlist" id="plrank" hidden></ol>`;
+  const plm = partylist(), bills = state.view === 'bills'; if (!bills) state.rank = '';
+  app.innerHTML = pageHead(t('plS', plm.length, new Set(plm.map(o => o.party)).size), t('plH'), t('plNote')) + views()
+    + (bills ? billsView('', [searchF('ps', state.ps, t('psPh'))])
+      : distBar(plm, t('distPL', plm.length)) + pickers('p2', searchF('ps', state.ps, t('psPh')) + caseSel(plm)) + caseLink())
+    + `<p class="info" id="plInfo" aria-live="polite"></p><ul class="plgrid" id="plgrid"></ul><ol class="rlist" id="plrank" hidden></ol>`;
   updateAll();
 }
 

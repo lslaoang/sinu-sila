@@ -17,8 +17,8 @@ import { app, q, tip } from './ui.mjs';
 
 const PAGES = {'': home, explore, senado: senPage, kamara: housePage, 'party-list': plPage, 'mga-kaso': casesPage, gabay: guidePage, bago: newsPage};
 /* each directory keeps its own filters and sort: switching chambers starts fresh, coming back (or Back) restores them */
-const DIRS = ['senado', 'kamara', 'party-list', 'explore'], DIR_KEYS = ['sel', 'rank', 'rdir', 'rterm', 'hpl', 'hp', 'hs', 'ss', 'ps', 'school', 'leaders', 'sort', 'ch'];
-const dirDefaults = () => ({sel: 'everyone', tr: new Set(ALLTR), rank: '', rdir: 'desc', rterm: 20, hpl: null, hp: null, hs: '', ss: '', ps: '', school: null, leaders: false, sort: 'az', ch: 'all'});
+const DIRS = ['senado', 'kamara', 'party-list', 'explore'], DIR_KEYS = ['view', 'sel', 'rank', 'rdir', 'rterm', 'hpl', 'hp', 'hs', 'ss', 'ps', 'school', 'leaders', 'sort', 'ch'];
+const dirDefaults = () => ({view: 'people', sel: 'everyone', tr: new Set(ALLTR), rank: '', rdir: 'desc', rterm: 20, hpl: null, hp: null, hs: '', ss: '', ps: '', school: null, leaders: false, sort: 'az', ch: 'all'});
 const dirSaved = {}; let dirNow = null, pendingCase = '';
 function notFound() { prose(t('nfH'), 'Sino Sila?', `<p class="lede">${t('nfP')}</p><p><a href="#">${t('back')}</a></p>`); }
 document.addEventListener('click', e => { const a = e.target.closest?.('a[data-case]'); if (a) pendingCase = a.dataset.case; }, true);
@@ -69,6 +69,7 @@ app.onclick = e => {
   if (d.try != null) { const hq = document.getElementById('hq'); hq.value = q.value = state.q = d.try; dropPlace(); hq.focus(); return homeOut(); }
   if (d.f === 'share') { const url = location.href, ti = document.title;
     if (navigator.share) navigator.share({title: ti, url}).catch(() => {}); else navigator.clipboard?.writeText(url).then(() => { b.textContent = t('copied'); setTimeout(() => b.textContent = t('share'), 2000); }); return; }
+  if (d.view) { state.view = d.view; state.rank = d.view === 'bills' ? state.rank || 'filed' : ''; PAGES[hashName()]?.(); return app.querySelector(`[data-view="${d.view}"]`)?.focus(); }
   if (d.go) { if (state.ch !== 'all') { state.ch = 'all'; updateAll(); } jumpTo(d.go); return; }
   if (d.lens) state.lens = d.lens;
   if (d.ch) state.ch = d.ch;
@@ -82,6 +83,7 @@ app.onclick = e => {
   if (d.rdir != null) state.rdir = state.rdir === 'asc' ? 'desc' : 'asc';
   document.querySelectorAll('.rdir').forEach(x => x.textContent = state.rdir === 'asc' ? '↑ ' + t('rkFewest') : '↓ ' + t('rkMost'));
   if (d.lead != null) state.leaders = d.lead === '1';
+  const rk = document.getElementById('rkSel'); if (rk) rk.value = state.rank;
   const rankFocused = b.closest('.rhead') && b === document.activeElement;
   updateAll();
   if (rankFocused) app.querySelector(`.rhead [data-rank="${d.rank}"]`)?.focus();
@@ -92,7 +94,9 @@ app.onchange = e => { const v = e.target.value;
   if (e.target.id === 'cchSel') { state.cch = v; return updateCases(); }
   if (e.target.id === 'cstSel') { state.cst = v; return updateCases(); }
   if (e.target.id === 'cgSel') { state.cg = v; return updateCases(); }
-  if (e.target.id === 'rtSel') { state.rterm = +v; if (!state.rank) state.rank = 'filed'; document.querySelectorAll('.rdir').forEach(x => x.hidden = false);
+  if (e.target.id === 'trSel') { state.sel = v; state.tr = new Set(v === 'everyone' ? ALLTR : v === 'checked' ? CHECKED : [v]); return updateAll(); }
+  if (e.target.id === 'rkSel') { state.rank = v; state.rdir = 'desc'; if (v && state.rterm < 20) return loadTerms().then(updateAll); return updateAll(); }
+  if (e.target.id === 'rtSel') { state.rterm = +v; if (!state.rank) { state.rank = 'filed'; const rk = document.getElementById('rkSel'); if (rk) rk.value = 'filed'; } document.querySelectorAll('.rdir').forEach(x => x.hidden = false);
     return loadTerms().then(() => { document.querySelectorAll('[data-rank]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rank === state.rank)); updateAll(); }); }
   if (e.target.id === 'hplSel') { state.hpl = e.target.value || null; updateAll(); } if (e.target.id === 'hpSel') { state.hp = e.target.value || null; updateAll(); } };
 
