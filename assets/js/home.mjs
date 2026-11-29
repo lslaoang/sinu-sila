@@ -27,11 +27,8 @@ function home() {
     <section class="out faces" aria-labelledby="fH"><div class="shead"><h2 id="fH">${t('facesH', data.length)}</h2><a href="#senado">${t('facesAll')} →</a></div>
       <ul>${[...data].sort((a, b) => lastName(a).localeCompare(lastName(b))).map((o, _, all) => `<li><a href="#${esc(o.id)}" aria-label="${esc(clean(o.name))}"><span class="ph">${o.photo ? `<img src="${esc(pv(o.photo))}" alt="" loading="lazy">` : `<span class="ini" aria-hidden="true">${initials(o.name)}</span>`}</span><small aria-hidden="true">${all.filter(x => lastName(x) === lastName(o)).length > 1 ? esc(clean(o.name)[0]) + '. ' : ''}${esc(lastName(o))}</small></a></li>`).join('')}</ul></section>
     ${meaning()}
-    <section class="vows" aria-label="${esc(t('vowsAl'))}">
-      <div><h3>${t('v1k')}</h3><p>${t('v1')}</p></div>
-      <div><h3>${t('v2k')}</h3><p>${t('v2')}</p></div>
-      <div><h3>${t('v3k')}</h3><p>${t('v3')}</p></div></section>
-    <p class="exp">${t('explore')}</p>`;
+    <section class="vows" aria-label="${esc(t('vowsAl'))}">${[['source', 'v1'], ['fair', 'v2'], ['open', 'v3']].map(([i, k]) => `
+      <div><span class="vi">${ico(i, 22)}</span><h3>${t(k + 'k')}</h3><p>${t(k)}</p></div>`).join('')}</section>`;
   homeOut();
 }
 function homeOut() {

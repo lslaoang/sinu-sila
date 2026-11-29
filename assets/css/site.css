@@ -519,3 +519,37 @@ footer details p{margin-inline:auto}
 .tools>.rankbar>.note{margin-top:.2rem}
 @media (max-width:40rem){.nav .lang{max-width:6.4rem} .langw{min-width:0;flex:0 1 auto}}
 @media (max-width:56rem){.top .wrap{justify-content:center;text-align:center} .top .brand{margin-inline:auto} .nav{flex-basis:100%;justify-content:center}}
+
+/* every picker: one chevron, inset from the edge like the search icon on the other side, same box as the text fields */
+.bigsel,.finder label:has(select),.rterm,.sel{position:relative}
+.bigsel select,.finder select,.rterm select,.sel select{appearance:none;-webkit-appearance:none;padding-right:2.9rem!important;cursor:pointer;border-radius:var(--r)}
+.bigsel::after,.finder label:has(select)::after,.rterm::after,.sel::after{content:"";position:absolute;right:1.15rem;top:50%;width:.5rem;height:.5rem;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.bigsel:has(select:focus-visible)::after,.finder label:has(select:focus-visible)::after,.rterm:has(select:focus-visible)::after,.sel:has(select:focus-visible)::after{border-color:var(--ink)}
+.sel select{min-height:2.75rem}
+.lang{padding-right:2.1rem} .langw .lchev{right:.8rem}
+@media (max-width:40rem){.lang{padding-right:1.9rem} .langw .lchev{right:.65rem}}
+
+/* promises: three equal columns, each an icon, a word and one line */
+.vows{gap:0;padding-top:3rem}
+.vows>div{display:grid;justify-items:center;align-content:start;gap:.5rem;padding:.5rem 1.5rem}
+.vi{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--blue)}
+.vows h3{margin:.25rem 0 0}
+.vows p{margin:0 auto;max-width:18rem;text-wrap:balance}
+@media (max-width:40rem){.vows{gap:0;padding-top:1rem}.vows>div{padding:1.6rem 0}.vows>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* the way to Explore: a question, then one clear button */
+.exp{margin:3rem auto 0;max-width:34rem;text-wrap:balance}
+.exp a{display:flex;width:fit-content;align-items:center;min-height:44px;margin:.9rem auto 0;padding:.55rem 1.3rem;border:1.5px solid var(--rule);border-radius:var(--r);color:var(--ink);font-weight:700;text-decoration:none;transition:border-color var(--motion-fast) ease-out,color var(--motion-fast) ease-out}
+.exp a:hover{border-color:var(--blue);color:var(--blue)}
+
+/* footer: one band on paper, links in a centred row, the note under them */
+footer{margin-top:4rem;padding:2.2rem 0 2.6rem;background:var(--paper);border-top:1px solid var(--line);text-align:center}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.75rem}
+.flinks .lnk{color:var(--ink);font-weight:600;text-decoration:none;padding:.6rem .25rem;min-height:44px;display:inline-flex;align-items:center}
+.flinks .lnk:hover{color:var(--blue);text-decoration:underline;text-underline-offset:.2em;background:none}
+.fnote{margin:1rem auto 0;max-width:34rem;color:var(--mute);font-size:.9rem;text-wrap:balance}
+footer details{margin:.6rem auto 0;max-width:40rem}
+footer summary{justify-content:center;font-size:.9rem;color:var(--blue)}
+footer details p{text-align:left;font-size:.9rem;margin:.6rem 0 0}
+@media (max-width:40rem){.flinks{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .75rem}.flinks .lnk{justify-content:center;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}}
+@media (max-width:40rem){.tools .rterm select{flex:1;width:100%}}

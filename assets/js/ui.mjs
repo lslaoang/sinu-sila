@@ -12,7 +12,9 @@ const av = (n, photo, eager) => `<div class="av" style="background:hsl(${hue(n)}
 const app = document.getElementById('app'), q = document.getElementById('q'), tip = document.getElementById('tip');
 
 /* icons: one set on a 24px grid with 2px round strokes (assets/icons has the brand mark). Status: gavel, hourglass, check, nothing found, not yet checked */
-const ICO = {search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/>', pin: '<path d="M12 21c-3.6-3.4-6.5-7-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 14 15.6 17.6 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>'};
+const ICO = {source: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  fair: '<path d="M12 3v18M7 21h10M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>',
+  open: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>', search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/>', pin: '<path d="M12 21c-3.6-3.4-6.5-7-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 14 15.6 17.6 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>'};
 const ico = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 const TR_ICON = {convicted: '<path d="M8.3 5.9L11.9 2.3 19.7 10.1 16.1 13.7Z"/><path d="M12.2 9.8L3.8 18.2"/><path d="M12 21h9"/>', pending: '<path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 10 4.5 10 9s-10 4-10 9M17 3c0 5-10 4.5-10 9s10 4 10 9"/>',
   resolved: '<path d="M4 8h16v11.5H4z"/><path d="M3 4.5h18V8H3zM10 12h4"/>', none: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8M8 10.5h5"/>', unchecked: '<circle cx="12" cy="12" r="8.5" stroke-dasharray="2.4 3"/>'};
