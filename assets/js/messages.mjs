@@ -158,7 +158,7 @@ const T = {
     m_convicted: 'A court found them guilty in a case.', m_pending: 'A complaint or case is still open. It is an allegation, not a verdict.',
     m_resolved: 'Had a case that was dismissed, ended in acquittal, or was decided.', m_none: 'Nothing in the news and court records we checked. That does not prove there is none.',
     m_unchecked: 'We have not confirmed a record from two independent sources. This is not a clean record.',
-    tr_convicted: 'Convicted in a case', tr_pending: 'Pending case', tr_resolved: 'Dismissed, acquitted or decided', tr_none: 'No case found', tr_unchecked: 'Not yet checked',
+    tr_convicted: 'Convicted in a case', tr_pending: 'Pending case', tr_resolved: 'Case closed', tr_none: 'No case found', tr_unchecked: 'Not yet checked',
     explore: 'Want more detail, like charts and comparisons? <a href="#explore">Explore the data →</a>',
     exploreBanner: 'The detailed view, for readers who want to dig into the data. <a href="#">← Back to start</a>',
     results: (n, q) => `${n} result${n === 1 ? '' : 's'} for “${q}”`, noResults: 'No match. Try a surname or a province or city name.',

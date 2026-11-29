@@ -7,36 +7,30 @@ import { app, ico, initials, meaning, opt, pcard, pv } from './ui.mjs';
 
 let place = (() => { try { return localStorage.getItem('place') || ''; } catch { return ''; } })();
 
-const bc = (href, name, n, sub, cta, c, ct) => `<a class="bc" href="${href}" style="--bcc:${c};--bct:${ct}"><span class="bh"><b>${name}</b><span class="bn">${n}</span></span><small>${sub}</small><em>${cta} →</em></a>`;
+const fig = (href, n, name, sub) => `<a href="${href}"><b class="num">${n}</b><span>${name}</span><small>${sub}</small></a>`;
 
+/* one centred axis: heading, one row of two lookups, three equal figures that are also the way in, then centred sections */
 function home() {
   const plm = partylist(), groupsN = new Set(plm.map(o => o.party)).size;
-  app.innerHTML = `<section class="hero2" aria-labelledby="h1"><div>
+  app.innerHTML = `<section class="hero2" aria-labelledby="h1">
       <p class="kick">${t('kicker')}</p><h1 class="big" id="h1">${t('h1')}</h1><p class="lede">${esc(t('lede'))}</p>
-      <div class="hsearch" role="search"><label for="hq">${t('searchL')}</label>
-        <div class="box">${ico('search', 20)}
-        <input id="hq" type="search" aria-keyshortcuts="Alt+/" value="${esc(state.q)}" placeholder="${esc(t('searchPh'))}" autocomplete="off"></div>
-        <p class="try"><span>${t('tryL')}</span>${['Pampanga', 'Quezon City', 'Risa Hontiveros', 'Akbayan'].map(x => `<button type="button" data-try="${esc(x)}">${esc(x)}</button>`).join('')}</p></div>
-      <label class="bigsel"><span>${t('where')}</span><select id="placeSel">${opt('', t('pickPlace'), !place)}${places().map(p => opt(p, p, p === place)).join('')}</select></label>
-      <div class="out" id="homeOut" aria-live="polite"></div></div>
-      <aside class="glance2" aria-labelledby="gH"><h2 id="gH">${t('glanceH')}</h2><p>${t('glanceS')}</p><dl>
-        <div><dt>${t('bSen')}</dt><span class="dots"></span><dd>${data.length}</dd></div>
-        <div><dt>${t('gDist')}</dt><span class="dots"></span><dd>${districts().length}</dd></div>
-        <div><dt>Party-list <small>(${t('gGroups', groupsN)})</small></dt><span class="dots"></span><dd>${plm.length}</dd></div>
-        <div class="when"><dt>${t('gMembers')}</dt><span class="dots"></span><dd>${fmtDay(membersAsOf())}</dd></div>
-        <div class="when"><dt>${t('gCases')}</dt><span class="dots"></span><dd>${fmtDay(casesAsOf())}</dd></div></dl></aside></section>
-    <a class="newbar" href="#bago"><span class="pill">${lang === 'en' ? 'New' : t('newPill')}</span> ${t('newBar')} <b>${t('newSee')} →</b></a>
+      <div class="pair">
+        <div class="hsearch" role="search"><label class="sr" for="hq">${t('searchL')}</label>
+          <div class="box">${ico('search', 20)}<input id="hq" type="search" aria-keyshortcuts="Alt+/" value="${esc(state.q)}" placeholder="${esc(t('searchPh'))}" autocomplete="off"></div></div>
+        <label class="bigsel"><span class="sr">${t('where')}</span><select id="placeSel">${opt('', t('pickPlace'), !place)}${places().map(p => opt(p, p, p === place)).join('')}</select></label></div>
+      <p class="try"><span class="sr">${t('tryL')}</span>${['Pampanga', 'Quezon City', 'Risa Hontiveros', 'Akbayan'].map(x => `<button type="button" data-try="${esc(x)}">${esc(x)}</button>`).join('')}</p>
+      <div class="out" id="homeOut" aria-live="polite"></div>
+      <nav class="trio" aria-label="${esc(t('browse'))}">
+        ${fig('#senado', data.length, t('bSen'), t('bSenS2'))}${fig('#kamara', districts().length, t('bHouse'), t('bHouseS2'))}${fig('#party-list', plm.length, t('bPL'), t('bPLS2', groupsN))}</nav>
+      <p class="asof">${t('gMembers')} ${fmtDay(membersAsOf())} · ${t('gCases')} ${fmtDay(casesAsOf())}</p>
+      <a class="newbar" href="#bago"><span class="pill">${lang === 'en' ? 'New' : t('newPill')}</span> ${t('newBar')} <b>${t('newSee')} →</b></a></section>
     <section class="out faces" aria-labelledby="fH"><div class="shead"><h2 id="fH">${t('facesH', data.length)}</h2><a href="#senado">${t('facesAll')} →</a></div>
       <ul>${[...data].sort((a, b) => lastName(a).localeCompare(lastName(b))).map((o, _, all) => `<li><a href="#${esc(o.id)}" aria-label="${esc(clean(o.name))}"><span class="ph">${o.photo ? `<img src="${esc(pv(o.photo))}" alt="" loading="lazy">` : `<span class="ini" aria-hidden="true">${initials(o.name)}</span>`}</span><small aria-hidden="true">${all.filter(x => lastName(x) === lastName(o)).length > 1 ? esc(clean(o.name)[0]) + '. ' : ''}${esc(lastName(o))}</small></a></li>`).join('')}</ul></section>
-    <div class="out"><div class="shead"><h2>${t('browse')}</h2><small>${data.length + house.length} ${t('lawmakers')}</small></div><div class="browse">
-      ${bc('#senado', t('bSen'), data.length, t('bSenS2'), t('ctaSen'), 'var(--navy)', 'var(--blue)')}
-      ${bc('#kamara', t('bHouse'), districts().length, t('bHouseS2'), t('ctaHouse'), 'var(--sage)', 'var(--blue)')}
-      ${bc('#party-list', t('bPL'), plm.length, t('bPLS2', groupsN), t('ctaPL'), 'var(--gold)', 'var(--blue)')}</div></div>
     ${meaning()}
     <section class="vows" aria-label="${esc(t('vowsAl'))}">
-      <div><p class="kick" style="color:var(--ink);font-weight:700">${t('v1k')}</p><p>${t('v1')}</p></div>
-      <div><p class="kick" style="color:var(--ink);font-weight:700">${t('v2k')}</p><p>${t('v2')}</p></div>
-      <div><p class="kick" style="color:var(--ink);font-weight:700">${t('v3k')}</p><p>${t('v3')}</p></div></section>
+      <div><h3>${t('v1k')}</h3><p>${t('v1')}</p></div>
+      <div><h3>${t('v2k')}</h3><p>${t('v2')}</p></div>
+      <div><h3>${t('v3k')}</h3><p>${t('v3')}</p></div></section>
     <p class="exp">${t('explore')}</p>`;
   homeOut();
 }

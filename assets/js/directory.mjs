@@ -169,26 +169,27 @@ function updateWall() {
   document.querySelectorAll('[data-lead]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.lead === '1') === state.leaders));
 }
 
-const pageHead = (kick, h, note, pool, distLabel) => `<a class="back" href="#">${t('back')}</a><div class="ph1"><div><p class="kick">${kick}</p><h1>${h}</h1><p class="note">${note}</p></div>${distBar(pool, distLabel)}</div>${trChips(pool)}`;
+/* centred page head: label, title over the gold bar, one line, then the case-record bar under it */
+const pageHead = (kick, h, note, pool, distLabel) => `<div class="ph1"><p class="kick">${kick}</p><h1>${h}</h1><p class="note">${note}</p>${distBar(pool, distLabel)}</div>`;
+const search = (id, v, ph) => `<div class="finder one" role="search" aria-label="${esc(t('hsL'))}"><label><span class="sr">${t('hsL')}</span><span class="fs">${ico('search', 18)}<input id="${id}" type="search" value="${esc(v)}" placeholder="${esc(ph)}" autocomplete="off"></span></label></div>`;
 function senPage() {
-  app.innerHTML = pageHead(t('senK', data.length), t('senH'), t('senNote'), data, t('distSen', data.length)) + `<div class="finder one" role="search" aria-label="${esc(t('hsL'))}"><label><span>${t('hsL')}</span><span class="fs">${ico('search', 18)}<input id="ss" type="search" value="${esc(state.ss)}" placeholder="${esc(t('ssPh'))}" autocomplete="off"></span></label></div>` + rankBar('senate') + `<ul class="wall" id="wall"></ul><ol class="rlist" id="srank" hidden></ol>`;
+  app.innerHTML = pageHead(t('senK', data.length), t('senH'), t('senNote'), data, t('distSen', data.length)) + `<div class="tools">${search('ss', state.ss, t('ssPh'))}${rankBar('senate')}</div>${trChips(data)}<ul class="wall" id="wall"></ul><ol class="rlist" id="srank" hidden></ol>`;
   state.school = null; state.leaders = false; updateAll();
 }
 function housePage() {
   const dist = districts();
-  app.innerHTML = `<a class="back" href="#">${t('back')}</a><div class="ph1"><div><p class="kick">${t('houseS', dist.length)}</p><h1>${t('houseH')}</h1><p class="note">${t('houseNote')}</p></div>${distBar(dist, t('distHouse', dist.length))}</div>
+  app.innerHTML = `${pageHead(t('houseS', dist.length), t('houseH'), t('houseNote'), dist, t('distHouse', dist.length))}
     <div class="finder" role="search" aria-label="${esc(t('hsL'))}">
-      <label><span>${t('hsL')}</span><span class="fs">${ico('search', 18)}<input id="hs" type="search" value="${esc(state.hs)}" placeholder="${esc(t('hsPh'))}" autocomplete="off"></span></label>
-      <label><span>${t('fPlace')}</span><select id="hplSel">${opt('', t('allPlaces'), !state.hpl)}${places().map(p => opt(p, p, p === state.hpl)).join('')}</select></label>
-      <label><span>${t('fParty')}</span><select id="hpSel">${opt('', t('allParties'), !state.hp)}${Object.entries(dist.reduce((m, o) => (m[o.party] = (m[o.party] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([p, n]) => opt(p, `${p} (${n})`, p === state.hp)).join('')}</select></label></div>
-    ${trChips(dist)}${rankBar('house')}
+      <label><span class="sr">${t('hsL')}</span><span class="fs">${ico('search', 18)}<input id="hs" type="search" value="${esc(state.hs)}" placeholder="${esc(t('hsPh'))}" autocomplete="off"></span></label>
+      <label><span class="sr">${t('fPlace')}</span><select id="hplSel">${opt('', t('allPlaces'), !state.hpl)}${places().map(p => opt(p, p, p === state.hpl)).join('')}</select></label>
+      <label><span class="sr">${t('fParty')}</span><select id="hpSel">${opt('', t('allParties'), !state.hp)}${Object.entries(dist.reduce((m, o) => (m[o.party] = (m[o.party] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([p, n]) => opt(p, `${p} (${n})`, p === state.hp)).join('')}</select></label></div>
+    <div class="tools">${rankBar('house')}</div>${trChips(dist)}
     <p class="hinfo" id="houseInfo" aria-live="polite"></p><ul class="hlist" id="hlist"></ul><ol class="rlist" id="hrank" hidden></ol>`;
   updateAll();
 }
 function plPage() {
   const plm = partylist();
-  app.innerHTML = pageHead(t('plS', plm.length, new Set(plm.map(o => o.party)).size), t('plH'), t('plNote'), plm, t('distPL', plm.length)) + `
-    <div class="finder one" role="search" aria-label="${esc(t('hsL'))}"><label><span>${t('hsL')}</span><span class="fs">${ico('search', 18)}<input id="ps" type="search" value="${esc(state.ps)}" placeholder="${esc(t('psPh'))}" autocomplete="off"></span></label></div>${rankBar('house')}<p class="info" id="plInfo" aria-live="polite" style="text-align:left;min-height:0"></p><ul class="plgrid" id="plgrid"></ul><ol class="rlist" id="plrank" hidden></ol>`;
+  app.innerHTML = pageHead(t('plS', plm.length, new Set(plm.map(o => o.party)).size), t('plH'), t('plNote'), plm, t('distPL', plm.length)) + `<div class="tools">${search('ps', state.ps, t('psPh'))}${rankBar('house')}</div>${trChips(plm)}<p class="info" id="plInfo" aria-live="polite"></p><ul class="plgrid" id="plgrid"></ul><ol class="rlist" id="plrank" hidden></ol>`;
   updateAll();
 }
 

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phone preview – Sino Sila?</title>
+<!-- Local check only: open http://localhost:8765/tools/phone.html. The iframe is the phone's viewport, so media queries fire as on a real phone. -->
+<style>
+  :root{--bg:#eef2f8;--ink:#0c1b33;--mute:#4a5872;--line:#c9d3e3;color-scheme:light}
+  @media (prefers-color-scheme:dark){:root{--bg:#070d18;--ink:#eef3fb;--mute:#a9b7ce;--line:#253656;color-scheme:dark}}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr;justify-items:center}
+  form{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:1rem}
+  select,input,button{font:inherit;height:38px;padding:0 .7rem;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+  input{width:12rem} button{cursor:pointer;font-weight:600}
+  .stage{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;padding:0 1rem 2rem}
+  figure{margin:0;text-align:center;color:var(--mute);font-size:.85rem}
+  .phone{padding:14px;border-radius:44px;background:#111;box-shadow:0 0 0 2px #333,0 20px 50px #0004;margin-bottom:.6rem}
+  iframe{display:block;border:0;border-radius:30px;background:#fff}
+</style>
+</head>
+<body>
+<form id="f">
+  <select id="dev" aria-label="Phone">
+    <option value="375x667">iPhone SE · 375×667</option>
+    <option value="390x844" selected>iPhone 15 · 390×844</option>
+    <option value="430x932">iPhone 15 Pro Max · 430×932</option>
+    <option value="360x800">Android small · 360×800</option>
+    <option value="412x915">Pixel 8 · 412×915</option>
+    <option value="all">All five side by side</option>
+  </select>
+  <input id="page" aria-label="Page, e.g. #senado" placeholder="#senado" value="">
+  <button>Show</button><button type="button" id="rl">Reload</button>
+</form>
+<div class="stage" id="stage"></div>
+<script>
+  const dev = document.getElementById('dev'), page = document.getElementById('page'), stage = document.getElementById('stage');
+  const sizes = () => dev.value === 'all' ? [...dev.options].map(o => o.value).filter(v => v !== 'all') : [dev.value];
+  function show() {
+    const src = '/' + (page.value.trim() ? '#' + page.value.trim().replace(/^#/, '') : '');
+    stage.innerHTML = sizes().map(s => { const [w, h] = s.split('x');
+      return `<figure><div class="phone"><iframe src="${src}" width="${w}" height="${h}" title="Site at ${w} by ${h}"></iframe></div>${w} × ${h}</figure>`; }).join('');
+    history.replaceState(null, '', '?d=' + dev.value + '&p=' + encodeURIComponent(page.value));
+  }
+  const u = new URLSearchParams(location.search); if (u.get('d')) dev.value = u.get('d'); if (u.get('p')) page.value = u.get('p');
+  document.getElementById('f').onsubmit = e => { e.preventDefault(); show(); };
+  dev.onchange = show;
+  document.getElementById('rl').onclick = () => stage.querySelectorAll('iframe').forEach(f => f.contentWindow.location.reload());
+  show();
+</script>
+</body>
+</html>

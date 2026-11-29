@@ -76,8 +76,6 @@ app.onclick = e => {
   if (d.school) state.school = state.school === d.school ? null : d.school;
   if (d.sort) state.sort = d.sort;
   if (d.f === 'csreset') { Object.assign(state, {cq: '', cch: '', cst: '', cg: ''}); casesPage(); return document.getElementById('cq')?.focus(); }
-  if (d.cst != null) { state.cst = d.cst; return updateCases(); }
-  if (d.cg != null) { state.cg = d.cg; return updateCases(); }
   if (d.sbterm != null) return selectBillTerm(+d.sbterm);
   if (d.rank != null) { if (d.rank && d.rank === state.rank) state.rdir = state.rdir === 'asc' ? 'desc' : 'asc'; else { state.rank = d.rank; state.rdir = 'desc'; }
     document.querySelectorAll('.rdir').forEach(x => x.hidden = !state.rank); }
@@ -92,6 +90,8 @@ app.onchange = e => { const v = e.target.value;
   if (e.target.id === 'placeSel') { selectPlace(v);   // picking a place replaces any typed search
     state.q = q.value = ''; const hq = document.getElementById('hq'); if (hq) hq.value = ''; return homeOut(); }
   if (e.target.id === 'cchSel') { state.cch = v; return updateCases(); }
+  if (e.target.id === 'cstSel') { state.cst = v; return updateCases(); }
+  if (e.target.id === 'cgSel') { state.cg = v; return updateCases(); }
   if (e.target.id === 'rtSel') { state.rterm = +v; if (!state.rank) state.rank = 'filed'; document.querySelectorAll('.rdir').forEach(x => x.hidden = false);
     return loadTerms().then(() => { document.querySelectorAll('[data-rank]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rank === state.rank)); updateAll(); }); }
   if (e.target.id === 'hplSel') { state.hpl = e.target.value || null; updateAll(); } if (e.target.id === 'hpSel') { state.hp = e.target.value || null; updateAll(); } };

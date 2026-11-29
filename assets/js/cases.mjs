@@ -13,13 +13,14 @@ const chOf = o => o.body !== 'house' ? 'senate' : o.kind === 'party-list' ? 'par
 function casesPage() {
   const cs = Object.values(cases.cases).flat(), n = (f) => cs.filter(f).length;
   const people = everyone().filter(o => (cases.cases[o.id] || []).length);
-  const chip = (attr, v, label, cnt, on) => `<button class="chip" ${attr}="${esc(v)}" aria-pressed="${on}">${esc(label)}${cnt != null ? ` <small class="num" data-fc>${cnt}</small>` : ''}</button>`;
-  app.innerHTML = `<a class="back" href="#">${t('back')}</a><div class="ph1"><div><p class="kick">${t('csK', people.length)}</p><h1>${t('csH')}</h1><p class="note">${t('csNote')}</p></div></div>
-    <div class="finder one" role="search" aria-label="${esc(t('hsL'))}">
-      <label><span>${t('hsL')}</span><span class="fs">${ico('search', 18)}<input id="cq" type="search" value="${esc(state.cq)}" placeholder="${esc(t('csSearch'))}" autocomplete="off"></span></label>
-      <label><span>${t('bSen')} / ${t('bHouse')}</span><select id="cchSel">${opt('', t('csAllCh'), !state.cch)}${[['senate', t('bSen')], ['house', t('bHouse')], ['partylist', t('bPL')]].map(([k, l]) => opt(k, l, state.cch === k)).join('')}</select></label></div>
-    <p class="pl cspl">${t('csSt')}</p><div class="trs" role="group" aria-label="${esc(t('csSt'))}">${chip('data-cst', '', t('csAllSt'), cs.length, !state.cst)}${ST_ORDER.filter(k => n(c => c.status === k)).map(k => chip('data-cst', k, t('st_' + k), n(c => c.status === k), state.cst === k)).join('')}</div>
-    <p class="pl cspl">${t('csCg')}</p><div class="trs" role="group" aria-label="${esc(t('csCg'))}">${chip('data-cg', '', t('csAllCg'), cs.length, !state.cg)}${Object.keys(CHG).map(k => chip('data-cg', k, t('cg_' + k), n(CHG[k]), state.cg === k)).join('')}</div>
+  /* one row: search and three equal pickers; each option carries its live count */
+  const sel = (id, label, all, keys, lab, cur) => `<label><span class="sr">${label}</span><select id="${id}">${opt('', all, !cur)}${keys.map(k => opt(k, lab(k), cur === k)).join('')}</select></label>`;
+  app.innerHTML = `<div class="ph1"><p class="kick">${t('csK', people.length)}</p><h1>${t('csH')}</h1><p class="note">${t('csNote')}</p></div>
+    <div class="finder four" role="search" aria-label="${esc(t('hsL'))}">
+      <label><span class="sr">${t('hsL')}</span><span class="fs">${ico('search', 18)}<input id="cq" type="search" value="${esc(state.cq)}" placeholder="${esc(t('csSearch'))}" autocomplete="off"></span></label>
+      ${sel('cchSel', `${t('bSen')} / ${t('bHouse')}`, t('csAllCh'), ['senate', 'house', 'partylist'], k => t({senate: 'bSen', house: 'bHouse', partylist: 'bPL'}[k]), state.cch)}
+      ${sel('cstSel', t('csSt'), t('csAllSt'), ST_ORDER.filter(k => n(c => c.status === k)), k => t('st_' + k), state.cst)}
+      ${sel('cgSel', t('csCg'), t('csAllCg'), Object.keys(CHG), k => t('cg_' + k), state.cg)}</div>
     <p class="hinfo" id="csInfo" aria-live="polite"></p><ul class="cslist" id="cslist"></ul>`;
   updateCases();
 }
@@ -42,10 +43,10 @@ function updateCases() {
   const filtered = !!(state.cq.trim() || state.cch || state.cst || state.cg);
   document.getElementById('csInfo').innerHTML = `<span>${esc(t('csInfo', rows.reduce((n, [, cs]) => n + cs.length, 0), rows.length))}</span>${filtered ? ` <button class="lnk" data-f="csreset">${t('clearF')}</button>` : ''}`;
   const byS = caseHits('st'), byK = caseHits('cg');
-  document.querySelectorAll('[data-cst]').forEach(b => { const n = b.querySelector('[data-fc]'); if (n) n.textContent = byS.filter(([, c]) => !b.dataset.cst || c.status === b.dataset.cst).length; });
-  document.querySelectorAll('[data-cg]').forEach(b => { const n = b.querySelector('[data-fc]'); if (n) n.textContent = byK.filter(([, c]) => !b.dataset.cg || CHG[b.dataset.cg](c)).length; });
-  document.querySelectorAll('[data-cst]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cst === state.cst));
-  document.querySelectorAll('[data-cg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cg === state.cg));
+  const count = (id, hits, test, label) => document.querySelectorAll(`#${id} option`).forEach(o => { o.textContent = `${label(o.value)} (${hits.filter(([, c]) => !o.value || test(c, o.value)).length})`; });
+  count('cstSel', byS, (c, k) => c.status === k, k => k ? t('st_' + k) : t('csAllSt'));
+  count('cgSel', byK, (c, k) => CHG[k](c), k => k ? t('cg_' + k) : t('csAllCg'));
+  for (const [id, v] of [['cchSel', state.cch], ['cstSel', state.cst], ['cgSel', state.cg]]) { const e = document.getElementById(id); if (e) e.value = v; }
 }
 
 export { casesPage, updateCases };

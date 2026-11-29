@@ -435,3 +435,87 @@ button:active,.chip:active,.try button:active{transform:scale(.98)}
   .bc{border-top-width:10px}
   .howto{background:#0f1b30}
 }
+
+/* ---------- symmetry layer: one centred axis per page, one row of controls, equal columns, hairlines instead of boxes ---------- */
+@media (min-width:56.01rem){
+  .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);flex-wrap:nowrap}
+  .top .brand{justify-self:start} .top .nav{justify-self:center;margin:0} .top .qs{justify-self:end;width:100%;margin:0}
+}
+#q{border-radius:var(--r)}
+/* page heads */
+.ph1{display:block;text-align:center;margin:2.5rem auto 2rem;max-width:44rem}
+.ph1 h1{font:600 clamp(2.4rem,5.5vw,3.8rem)/1.04 var(--serif);letter-spacing:-.02em;margin:0 auto;text-wrap:balance}
+.ph1 h1::after,.prose h1::after{content:"";display:block;width:4.5rem;height:.3rem;background:var(--yellow);margin:1rem auto 0}
+.ph1 .note{margin:1rem auto 0;max-width:36rem;font-size:1.05rem;text-wrap:balance}
+.ph1 .dist{margin:1.8rem auto 0;max-width:34rem}
+.ph1 .dist figcaption{justify-content:center;gap:1.2rem} .ph1 .dist ul{justify-content:center}
+.ph1 .kick{margin-bottom:.5rem}
+/* controls: one centred row */
+.tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.75rem;margin:0 auto 1rem;max-width:62rem}
+.tools .finder{margin:0;flex:1 1 18rem;max-width:22rem;grid-template-columns:1fr}
+.tools .rankbar{display:contents}
+.tools .rankbar>.pl,.tools .rterm>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tools .seg{flex:0 1 30rem;border-radius:var(--r)}
+.tools .rterm,.tools .rdir{margin:0}
+.tools .rterm select{height:2.9rem}
+.tools>.rankbar>.note,.tools>.rankbar>.rhow{flex-basis:100%;text-align:center;margin:0}
+.tools .rhow summary{justify-content:center}
+.finder{max-width:56rem;margin:0 auto 1rem}
+.finder.one{grid-template-columns:minmax(0,1fr)}
+@media (min-width:48rem){.finder:not(.one):not(.four){grid-template-columns:1.4fr 1fr 1fr}.finder.four{grid-template-columns:1.5fr 1fr 1fr 1fr;max-width:64rem}}
+.finder.four{display:grid;gap:.6rem} @media (max-width:47.99rem){.finder.four{grid-template-columns:1fr 1fr}.finder.four>label:first-child{grid-column:1/-1}}
+.trs{justify-content:center;border:0;padding:0;margin:0 auto 2rem}
+.trs .cslnk{flex-basis:100%;text-align:center}
+.hinfo{justify-content:center;text-align:center}
+.info,#plInfo{text-align:center}
+/* senate cards: name, bills and status sit on the same lines across a row */
+.pt{text-align:center} .pt .cap{align-items:center}
+.pt .tk.band{justify-content:center;min-height:2.6rem;align-items:center}
+.pt .tag{left:50%;transform:translateX(-50%);white-space:nowrap}
+/* home */
+.hero2{display:block;text-align:center;padding:3.5rem 0 1rem;max-width:56rem;margin:0 auto}
+.hero2 h1.big{margin:0 auto;max-width:14ch;text-wrap:balance}
+.hero2 .lede{max-width:36rem;margin:1.2rem auto 2rem;text-wrap:balance}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;max-width:48rem;margin:0 auto;text-align:left}
+.pair .hsearch,.pair .bigsel{max-width:none;margin:0}
+.pair .hsearch .box,.pair .bigsel select{height:3.4rem;min-height:3.4rem;border-width:1.5px}
+.pair .bigsel select{padding:0 1rem}
+@media (max-width:40rem){.pair{grid-template-columns:1fr}}
+.try{justify-content:center;margin:.9rem 0 0}
+.try button{border-radius:var(--r)}
+.hero2 #homeOut{text-align:left}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:52rem;margin:2.5rem auto 0;border:1.5px solid var(--rule);border-radius:var(--r);background:var(--paper)}
+.trio a{display:grid;gap:.15rem;padding:1.4rem 1rem;text-decoration:none;color:var(--ink);transition:background-color var(--motion-fast) ease-out}
+.trio a+a{border-left:1px solid var(--line)} .trio a:hover{background:color-mix(in srgb,var(--blue) 8%,var(--paper))}
+.trio b{font:600 clamp(2rem,4vw,2.6rem)/1 var(--serif)} .trio span{font-weight:700;margin-top:.3rem} .trio small{color:var(--mute);font-size:.88rem;text-wrap:balance}
+@media (max-width:40rem){.trio{grid-template-columns:1fr}.trio a+a{border-left:0;border-top:1px solid var(--line)}}
+.asof{margin:.9rem 0 0;font:500 .82rem var(--mono);color:var(--mute)}
+.hero2 .newbar{display:inline-block;margin:1.4rem auto 0;border:0;background:none;padding:.4rem 0}
+.shead{display:block;text-align:center;border:0;margin:3.5rem 0 1.5rem;padding:0}
+.shead h2{font:600 clamp(1.6rem,3.4vw,2rem) var(--serif)} .shead a{justify-content:center}
+.faces,.howto,.vows{border-top:1px solid var(--line)}
+.faces{padding-top:.5rem}
+.howto{margin:3.5rem 0 0;padding:3rem 0 0;background:none;border-block:0;border-top:1px solid var(--line);text-align:center}
+.howto>p{margin:0 0 2rem}
+.meaning{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:1.5rem}
+.meaning li{align-items:center;text-align:center}
+.vows{margin:3.5rem 0 0;padding-top:3rem;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.vows>div{padding:0 1.2rem} .vows>div+div{border-left:1px solid var(--line)}
+.vows h3{font:600 1.3rem var(--serif);margin:0}
+.vows p{font:400 1rem/1.5 var(--sans);color:var(--mute);max-width:17rem;margin:.4rem auto 0}
+@media (max-width:40rem){.vows{grid-template-columns:1fr;gap:1.5rem}.vows>div+div{border-left:0}}
+.exp{border:0;text-align:center;margin:3rem 0 0;padding:0}
+/* cases list keeps its two columns, aligned to the top */
+.csr{align-items:start}
+/* footer on the axis */
+footer{text-align:center;border-top:1px solid var(--line)}
+footer .row1{justify-content:center}
+footer details p{margin-inline:auto}
+@media (prefers-color-scheme:dark){.howto{background:none}}
+.trio a{align-content:start}
+.finder .fs input{font:400 1rem var(--sans)} .finder .fs input::placeholder{color:var(--mute);font-weight:400}
+.tools .seg{flex:0 1 auto} .tools .seg button{white-space:nowrap;padding-inline:1rem}
+@media (max-width:40rem){.tools .seg{flex:1 1 100%} .tools .seg button{white-space:normal;padding-inline:.3rem} .tools .finder{max-width:none;flex-basis:100%} .tools .rterm{flex:1 1 100%;justify-content:center}}
+.tools>.rankbar>.note{margin-top:.2rem}
+@media (max-width:40rem){.nav .lang{max-width:6.4rem} .langw{min-width:0;flex:0 1 auto}}
+@media (max-width:56rem){.top .wrap{justify-content:center;text-align:center} .top .brand{margin-inline:auto} .nav{flex-basis:100%;justify-content:center}}
