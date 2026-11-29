@@ -19,7 +19,7 @@ const PAGES = {'': home, explore, senado: senPage, kamara: housePage, 'party-lis
 /* each directory keeps its own filters and sort: switching chambers starts fresh, coming back (or Back) restores them */
 const DIRS = ['senado', 'kamara', 'party-list', 'explore'], DIR_KEYS = ['view', 'sel', 'rank', 'rdir', 'rterm', 'hpl', 'hp', 'hs', 'ss', 'ps', 'school', 'leaders', 'sort', 'ch'];
 const dirDefaults = () => ({view: 'people', sel: 'everyone', tr: new Set(ALLTR), rank: '', rdir: 'desc', rterm: 20, hpl: null, hp: null, hs: '', ss: '', ps: '', school: null, leaders: false, sort: 'az', ch: 'all'});
-const dirSaved = {}; let dirNow = null, pendingCase = '';
+const dirSaved = {}; let dirNow = null, pendingCase = '', pendingSeek = null;   // pendingSeek: a search carried over from another chamber page
 function notFound() { prose(t('nfH'), 'Sino Sila?', `<p class="lede">${t('nfP')}</p><p><a href="#">${t('back')}</a></p>`); }
 document.addEventListener('click', e => { const a = e.target.closest?.('a[data-case]'); if (a) pendingCase = a.dataset.case; }, true);
 function route(e) {
@@ -29,9 +29,12 @@ function route(e) {
   const key = o ? null : h;
   if (DIRS.includes(dirNow)) dirSaved[dirNow] = Object.fromEntries([...DIR_KEYS.map(k => [k, state[k]]), ['tr', new Set(state.tr)]]);
   if (DIRS.includes(key) && key !== dirNow) Object.assign(state, dirSaved[key] ? {...dirSaved[key], tr: new Set(dirSaved[key].tr)} : dirDefaults());
+  if (pendingSeek && DIRS.includes(key)) Object.assign(state, {[pendingSeek[0]]: pendingSeek[1], view: 'people', rank: '', sel: 'everyone', tr: new Set(ALLTR)});
+  pendingSeek = null;
   dirNow = key;
   o ? profile(o) : page();
   document.body.classList.toggle('home', page === home);
+  document.body.classList.toggle('dirpage', ['senado', 'kamara', 'party-list'].includes(key));   // they have their own search
   const sec = o ? (o.body === 'house' ? (o.kind === 'party-list' ? 'party-list' : 'kamara') : 'senado') : h;
   document.querySelectorAll('.nav a.lnk').forEach(a => a.getAttribute('href') === '#' + sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = o ? clean(o.name) + ' – Sino Sila?' : page === home ? t('title') : `${app.querySelector('h1')?.textContent || ''} – Sino Sila?`;
@@ -70,6 +73,7 @@ app.onclick = e => {
   if (d.f === 'share') { const url = location.href, ti = document.title;
     if (navigator.share) navigator.share({title: ti, url}).catch(() => {}); else navigator.clipboard?.writeText(url).then(() => { b.textContent = t('copied'); setTimeout(() => b.textContent = t('share'), 2000); }); return; }
   if (d.view) { state.view = d.view; state.rank = d.view === 'bills' ? state.rank || 'filed' : ''; PAGES[hashName()]?.(); return app.querySelector(`[data-view="${d.view}"]`)?.focus(); }
+  if (d.seekto) { pendingSeek = [d.seekk, d.seek]; location.hash = d.seekto; return; }
   if (d.go) { if (state.ch !== 'all') { state.ch = 'all'; updateAll(); } jumpTo(d.go); return; }
   if (d.lens) state.lens = d.lens;
   if (d.ch) state.ch = d.ch;
@@ -100,7 +104,8 @@ app.onchange = e => { const v = e.target.value;
     return loadTerms().then(() => { document.querySelectorAll('[data-rank]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rank === state.rank)); updateAll(); }); }
   if (e.target.id === 'hplSel') { state.hpl = e.target.value || null; updateAll(); } if (e.target.id === 'hpSel') { state.hp = e.target.value || null; updateAll(); } };
 
-app.oninput = e => { if (e.target.id === 'hq') { state.q = q.value = e.target.value; if (state.q.trim()) dropPlace(); homeOut(); } if (e.target.id === 'hs') { state.hs = e.target.value; updateHouse(); }
+app.oninput = e => { if (e.target.id === 'hq') { state.q = q.value = e.target.value;   // typing shows predictions; Enter or a pick shows the results
+    if (state.q.trim()) { dropPlace(); const o = document.getElementById('homeOut'); if (o) o.innerHTML = ''; } else homeOut(); } if (e.target.id === 'hs') { state.hs = e.target.value; updateHouse(); }
   if (e.target.id === 'ss' || e.target.id === 'ps') { state[e.target.id] = e.target.value; updateAll(); }
   if (e.target.id === 'cq') { state.cq = e.target.value; updateCases(); } };
 (() => { const t = document.getElementById('top'); if (!t) return; addEventListener('scroll', () => { t.hidden = scrollY < 1500; }, {passive: true}); t.onclick = () => { document.querySelector('.brand').focus({preventScroll: true}); scrollTo({top: 0}); }; })();

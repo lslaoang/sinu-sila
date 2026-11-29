@@ -93,6 +93,12 @@ function visibleHouse() {
 }
 
 const hFiltered = () => !!(state.hs.trim() || state.hpl || state.hp || state.sel !== 'everyone');
+/* each chamber page searches only its own members; when nothing matches here but something does elsewhere, say where */
+const CHAMBERS = [['senado', 'ss', o => o.body !== 'house', 'bSen'], ['kamara', 'hs', o => o.body === 'house' && o.kind !== 'party-list', 'bHouse'], ['party-list', 'ps', o => o.kind === 'party-list', 'bPL']];
+const noneHere = (here, cls = '') => { const q = (here === 'senado' ? state.ss : here === 'kamara' ? state.hs : state.ps).trim();
+  if (onExplore() || !q) return `<li class="soon"${cls}>${t('noMatch')}</li>`;
+  const hits = CHAMBERS.filter(([k]) => k !== here).map(([k, key, f, l]) => [k, key, l, everyone().filter(o => f(o) && matches(o, q)).length]).filter(x => x[3]);
+  return `<li class="soon"${cls}>${esc(t('noHere', q))}${hits.length ? ` ${t('foundIn')} ${hits.map(([k, key, l, n]) => `<button type="button" class="lnk" data-seekto="${k}" data-seekk="${key}" data-seek="${esc(q)}">${t(l)}: ${n} →</button>`).join(' ')}` : ''}</li>`; };
 function updateHouse() {
   const l = document.getElementById('hlist'); if (!l) return;
   if (showRank('hlist', 'hrank', visibleHouse(), 'house')) { const i = document.getElementById('houseInfo'); if (i) i.textContent = ''; return; }
@@ -103,7 +109,7 @@ function updateHouse() {
     ${m.sort((a, b) => (a.district || 0) - (b.district || 0)).map(o => `<li><a class="hrow" href="#${esc(o.id)}" aria-label="${esc(clean(o.name))}, ${esc(o.constituency)}, ${esc(o.party)}, ${esc(trackLabel(o.id))}">${av(o.name, o.photo)}
       <span class="hn"><b>${esc(clean(o.name))}</b>${isLead(o) ? `<span class="role">${esc(o.position)}</span>` : ''}</span>
       <span class="hm"><span class="dn">${esc(distLabel(o))}</span> · ${esc(o.party)}</span>${tkHtml(o.id)}</a></li>`).join('')}</ul></li>`).join('')
-    || `<li class="soon">${t('noMatch')}</li>`;
+    || noneHere('kamara');
   const info = document.getElementById('houseInfo');
   if (info) { const tot = districts().length;
     info.innerHTML = `<span>${t('showingB', rows.length, tot, by.size)}</span>${hFiltered() ? `<button class="lnk" data-f="hclear">${t('clearF')}</button>` : ''}`; }
@@ -119,7 +125,7 @@ function updatePL() {
   const h = onExplore() ? 'h3' : 'h2';   // Explore nests groups under its own "Party-list" h2
   l.innerHTML = list.map(([p, m]) => `<li class="plc"><${h}><span>${esc(p)}</span><small>${t('seats', m.length)}</small></${h}>
     ${m.map(o => `<a href="#${esc(o.id)}" aria-label="${esc(clean(o.name))}, ${esc(p)}, ${esc(trackLabel(o.id))}">${av(o.name, o.photo)}<b>${esc(clean(o.name))}</b>${tkHtml(o.id)}</a>`).join('')}</li>`).join('')
-    || `<li class="soon" style="grid-column:1/-1">${t('noMatch')}</li>`;
+    || noneHere('party-list', ' style="grid-column:1/-1"');
   const info = document.getElementById('plInfo'), all = house.filter(o => o.kind === 'party-list').length;
   if (info) info.textContent = t('showing', rows.length, all);
 }
@@ -161,7 +167,7 @@ function updateWall() {
       <span class="ph"><span class="ini" aria-hidden="true">${initials(o.name)}</span>${o.photo ? `<img src="${esc(pv(o.photo))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>
       <span class="cap"><b>${esc(lastName(o))}</b><span class="pos">${esc(clean(o.name))}</span>
         <span class="bd">${t('billsLaws', billCount(o.id), lawCount(o.id))}</span></span>${tkHtml(o.id, 'band')}</a></li>`).join('')
-    || '<li class="soon" style="grid-column:1/-1">No senator matches that.</li>';
+    || noneHere('senado', ' style="grid-column:1/-1"');
   document.querySelectorAll('[data-sort]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === state.sort));
   document.querySelectorAll('[data-lead]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.lead === '1') === state.leaders));
 }
@@ -214,12 +220,10 @@ function senPage() {
 }
 function housePage() {
   const dist = districts(), bills = state.view === 'bills'; if (!bills) state.rank = '';
-  const parties = Object.entries(dist.reduce((m, o) => (m[o.party] = (m[o.party] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const where = [searchF('hs', state.hs, t('hsPh')),
-    pick('hplSel', t('fPlace'), opt('', t('allPlaces'), !state.hpl) + places().map(p => opt(p, p, p === state.hpl)).join('')),
-    pick('hpSel', t('fParty'), opt('', t('allParties'), !state.hp) + parties.map(([p, n]) => opt(p, `${p} (${n})`, p === state.hp)).join(''))];
+  state.hpl = state.hp = null;   // the search already covers place and party; no separate pickers
+  const where = [searchF('hs', state.hs, t('hsPh'))];
   app.innerHTML = pageHead(t('houseS', dist.length), t('houseH'), t('houseNote')) + views()
-    + (bills ? billsView('house', where) : distBar(dist, t('distHouse', dist.length)) + pickers('p4', where.join('') + caseSel(dist)) + caseLink())
+    + (bills ? billsView('house', where) : distBar(dist, t('distHouse', dist.length)) + pickers('p2', where.join('') + caseSel(dist)) + caseLink())
     + `<p class="hinfo" id="houseInfo" aria-live="polite"></p><ul class="hlist" id="hlist"></ul><ol class="rlist" id="hrank" hidden></ol>`;
   updateAll(); if (bills) showTopics('house');
 }

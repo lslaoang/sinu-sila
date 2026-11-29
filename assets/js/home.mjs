@@ -3,6 +3,7 @@ import { fmtDay, lang, t } from './locale.mjs';
 import { districts, everyone, findAll, lastName, partylist, places } from './roster.mjs';
 import { state } from './state.mjs';
 import { clean, esc } from './text.mjs';
+import { homeCombo } from './search.mjs';
 import { app, ico, initials, meaning, opt, pcard, pv } from './ui.mjs';
 
 let place = (() => { try { return localStorage.getItem('place') || ''; } catch { return ''; } })();
@@ -16,7 +17,8 @@ function home() {
       <p class="kick">${t('kicker')}</p><h1 class="big" id="h1">${t('h1')}</h1><p class="lede">${esc(t('lede'))}</p>
       <div class="pair">
         <div class="hsearch" role="search"><label class="sr" for="hq">${t('searchL')}</label>
-          <div class="box">${ico('search', 20)}<input id="hq" type="search" aria-keyshortcuts="Alt+/" value="${esc(state.q)}" placeholder="${esc(t('searchPh'))}" autocomplete="off"></div></div>
+          <div class="box">${ico('search', 20)}<input id="hq" type="search" role="combobox" aria-expanded="false" aria-controls="hqd" aria-autocomplete="list" aria-keyshortcuts="Alt+/" value="${esc(state.q)}" placeholder="${esc(t('searchPh'))}" autocomplete="off"></div>
+          <div id="hqd" class="qd" role="listbox" aria-label="${esc(t('qSugAl'))}" hidden></div><div id="hqEmpty" class="qempty" aria-hidden="true" hidden></div><div id="hqStatus" class="sr" role="status"></div></div>
         <label class="bigsel"><span class="sr">${t('where')}</span><select id="placeSel">${opt('', t('pickPlace'), !place)}${places().map(p => opt(p, p, p === place)).join('')}</select></label></div>
       <p class="try"><span class="sr">${t('tryL')}</span>${['Pampanga', 'Quezon City', 'Risa Hontiveros', 'Akbayan'].map(x => `<button type="button" data-try="${esc(x)}">${esc(x)}</button>`).join('')}</p>
       <div class="out" id="homeOut" aria-live="polite"></div>
@@ -29,7 +31,7 @@ function home() {
     ${meaning()}
     <section class="vows" aria-label="${esc(t('vowsAl'))}">${[['source', 'v1'], ['fair', 'v2'], ['open', 'v3']].map(([i, k]) => `
       <div><span class="vi">${ico(i, 22)}</span><h3>${t(k + 'k')}</h3><p>${t(k)}</p></div>`).join('')}</section>`;
-  homeOut();
+  homeOut(); homeCombo(homeOut);
 }
 function homeOut() {
   const el = document.getElementById('homeOut'); if (!el) return;

@@ -167,6 +167,17 @@ async function checkSearchAndLanguage(evaluate, person) {
   await evaluate(`document.getElementById('repX').click()`);
 }
 
+async function checkHomePredictions(evaluate, person) {
+  // typing a few letters of a name lists them under the home search; picking one opens the profile
+  await evaluate(`(() => { const q = document.getElementById('hq'); q.focus(); q.value = ${JSON.stringify(person.name.slice(0, 6))};
+    q.dispatchEvent(new Event('input', {bubbles: true})); })()`);
+  const profileHash = JSON.stringify('#' + person.id);
+  await until(() => evaluate(`!document.getElementById('hqd').hidden && document.getElementById('hq').getAttribute('aria-expanded') === 'true' &&
+    [...document.querySelectorAll('#hqd [data-href]')].some(el => el.dataset.href === ${profileHash})`), 'home search did not predict the sample senator');
+  await evaluate(`[...document.querySelectorAll('#hqd [data-href]')].find(el => el.dataset.href === ${profileHash}).click()`);
+  await until(() => evaluate(`location.hash === ${profileHash} && !!document.querySelector('#app .ptabs')`), 'picking a home prediction did not open the profile');
+}
+
 async function checkSenateMotion(evaluate, reducedMotion) {
   const result = await evaluate(`(() => {
     const seats = [...document.querySelectorAll('#hemi .seat')];
@@ -191,7 +202,7 @@ async function checkSenateMotion(evaluate, reducedMotion) {
     'Senate chart did not settle');
 }
 
-async function testPage(debug, url, width, height, lang, keys, { searchPerson, checkMotion, reducedMotion }) {
+async function testPage(debug, url, width, height, lang, keys, { searchPerson, homePerson, checkMotion, reducedMotion }) {
   const problems = new Set();
   const response = await fetch(debug + '/json/new?about:blank', { method: 'PUT', signal: AbortSignal.timeout(5_000) });
   if (!response.ok) throw new Error('Could not open Chrome tab: HTTP ' + response.status);
@@ -239,6 +250,7 @@ async function testPage(debug, url, width, height, lang, keys, { searchPerson, c
       problems.add(problem);
     }
     if (searchPerson) await checkSearchAndLanguage(evaluate, searchPerson);
+    if (homePerson) await checkHomePredictions(evaluate, homePerson);
     if (checkMotion) await checkSenateMotion(evaluate, reducedMotion);
   } catch (error) {
     problems.add(error.message);
@@ -287,7 +299,8 @@ async function run() {
   const pages = [[1280, 900], [375, 812]].flatMap(([width, height]) =>
     routes.map(route => ({ route, width, height, lang: 'en', checkMotion: route === 'explore' })));
   pages.push(...languages.map(lang => ({ route: '', width: 1280, height: 900, lang })));
-  pages.push({ route: 'senado', width: 1280, height: 900, lang: 'en', searchPerson: senators[0] });
+  pages.push({ route: 'mga-kaso', width: 1280, height: 900, lang: 'en', searchPerson: senators[0] });   // the chamber pages hide the header search
+  pages.push({ route: '', width: 375, height: 812, lang: 'en', homePerson: senators[0] });
   pages.push({ route: 'explore', width: 375, height: 812, lang: 'en', checkMotion: true, reducedMotion: true });
   let failed = 0;
   for (const { route, width, height, lang, ...options } of pages) {

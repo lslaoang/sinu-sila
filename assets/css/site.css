@@ -34,14 +34,14 @@ mark{color:inherit;background:linear-gradient(transparent 60%,var(--yellow) 60%)
 #q{width:100%;padding:.6rem 1rem;border:1.5px solid var(--rule);border-radius:99px;background:var(--paper);color:var(--ink);font:inherit}
 body.home .qs{visibility:hidden}
 /* global search: live results grouped by place and chamber */
-#qd,#qEmpty{position:absolute;top:calc(100% + .4rem);right:0;width:min(26rem,calc(100vw - 2rem));max-height:min(70vh,32rem);overflow:auto;margin:0;padding:.4rem;list-style:none;background:var(--bg);border:1.5px solid var(--rule);border-radius:var(--r);box-shadow:0 12px 32px rgb(12 27 51/.16);z-index:30}
+#qd,#qEmpty,.qd,.qempty{position:absolute;top:calc(100% + .4rem);right:0;width:min(26rem,calc(100vw - 2rem));max-height:min(70vh,32rem);overflow:auto;margin:0;padding:.4rem;list-style:none;background:var(--bg);border:1.5px solid var(--rule);border-radius:var(--r);box-shadow:0 12px 32px rgb(12 27 51/.16);z-index:30}
 .qh{font-size:.75rem;font-weight:700;color:var(--mute);padding:.55rem .6rem .2rem}
 .qo{display:flex;gap:.6rem;align-items:center;padding:.45rem .6rem;border-radius:var(--r);cursor:pointer;color:var(--ink)}
 .qo .av,.qo .qp{width:2.2rem;height:2.2rem;font-size:.7rem;flex:none} .qp{display:grid;place-items:center;border-radius:50%;background:var(--paper);color:var(--blue)}
 .qo b{display:block;line-height:1.25} .qo small{display:block;color:var(--mute);font-size:.82rem}
 .qo:hover,.qo[aria-selected=true]{background:var(--paper)} .qo[aria-selected=true]{outline:2px solid var(--blue);outline-offset:-2px}
 .qall{justify-content:center;font-weight:600;color:var(--blue);border-top:1px solid var(--line);margin-top:.3rem;border-radius:0 0 var(--r) var(--r)}
-#qEmpty{padding:.7rem .6rem;color:var(--mute)}
+#qEmpty,.qempty{padding:.7rem .6rem;color:var(--mute)}
 .finder.one{grid-template-columns:minmax(0,28rem)}
 
 .nav{display:flex;gap:.25rem;align-items:center} .lnk{background:none;border:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;padding:.35rem .6rem;border-radius:var(--r);text-decoration:none} .lnk:hover{color:var(--blue);text-decoration:underline;text-underline-offset:.4em}
@@ -380,7 +380,7 @@ dialog#rep{max-width:30rem;max-height:calc(100% - 2rem);overflow:auto;width:calc
   .faces a:hover img,.pt:hover img{transform:scale(1.03)}
 }
 @media (prefers-reduced-motion:no-preference){
-  #qd:not([hidden]),#qEmpty:not([hidden]){animation:search-arrival var(--motion-fast) var(--motion-out)}
+  #qd:not([hidden]),#qEmpty:not([hidden]),.qd:not([hidden]),.qempty:not([hidden]){animation:search-arrival var(--motion-fast) var(--motion-out)}
   @keyframes search-arrival{from{opacity:.75;translate:0 -4px}}
 }
 button:active,.chip:active,.try button:active{transform:scale(.98)}
@@ -608,3 +608,10 @@ a.bill .bsum{color:var(--ink)}
 .topics .note{margin:1.5rem auto 0;max-width:40rem}
 .topics1{margin:.4rem 0 1rem;font-size:.95rem} .topics1 .num{font-family:var(--mono);font-size:.85rem;color:var(--mute)}
 #app>.dist{margin:0 auto 1.5rem;max-width:34rem} #app>.dist figcaption{justify-content:center;gap:1.2rem} #app>.dist ul{justify-content:center}
+
+/* home search predictions: the list drops under the field, as wide as it */
+.hsearch{position:relative}
+.hsearch .qd,.hsearch .qempty{left:0;right:0;width:auto;text-align:left;z-index:30}
+/* the chamber pages have their own search: the header one steps aside (kept in place on wide screens so the menu stays centred) */
+body.dirpage .qs{visibility:hidden}
+@media (max-width:40rem){body.dirpage .qs{display:none}}
