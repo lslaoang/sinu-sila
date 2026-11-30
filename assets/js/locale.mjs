@@ -8,7 +8,8 @@ import { esc } from './text.mjs';
 const LANGS = ['en', 'fil', 'ceb', 'ilo', 'hil', 'war', 'bcl', 'pam'], isLocal = l => !['en', 'fil'].includes(l);
 let lang = (() => { try { const l = localStorage.getItem('lang'); return LANGS.includes(l) ? l : 'en'; } catch { return 'en'; } })();   // English unless the visitor picked another
 
-const t = (k, ...a) => { const v = T[lang]?.[k] ?? (lang !== 'en' ? T.fil[k] : undefined) ?? T.en[k] ?? k;
+const messageLang = k => T[lang]?.[k] != null ? lang : lang !== 'en' && T.fil[k] != null ? 'fil' : 'en';
+const t = (k, ...a) => { const v = T[messageLang(k)][k] ?? k;
   return typeof v === 'function' ? v(...a) : a.length && typeof v === 'string' ? v.replace(/\{(\d)\}/g, (m, i) => a[i] ?? m) : v; };
 const loadLang = l => T[l] || !isLocal(l) ? Promise.resolve() : fetchOptionalJson(`i18n/${l}.json`, {}).then(j => { T[l] = j; });
 function applyLang() {
@@ -19,7 +20,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-al]').forEach(e => e.setAttribute('aria-label', t(e.dataset.i18nAl)));
   document.getElementById('langSel').value = lang;
   const n = document.getElementById('langNote'), draft = isLocal(lang) && !T[lang]?._meta?.reviewed; n.hidden = !draft;   // reviewed languages drop the note
-  if (draft) n.innerHTML = `${esc(T[lang]?._draft || 'Draft translation, still being checked. Parts not translated yet are in Filipino.')} <button class="lnk" type="button" data-f="report">${esc(T[lang]?._fix || t('repB'))}</button> · <a href="https://github.com/lslaoang/sinu-sila/blob/main/i18n/${lang}.json" target="_blank" rel="noopener">GitHub ↗</a>`;
+  if (draft) n.innerHTML = `${esc(T[lang]?._draft || t('draftNote'))} <button class="lnk" type="button" data-f="report">${esc(T[lang]?._fix || t('repB'))}</button> · <a href="https://github.com/lslaoang/sinu-sila/blob/main/i18n/${lang}.json" target="_blank" rel="noopener">GitHub ↗</a>`;
   TRACKS.forEach(r => r[1] = t('tr_' + r[0]));
 }
 
@@ -40,6 +41,12 @@ function initLanguage(onChange) {
   });
 }
 
-const fmtDay = d => d ? new Date(d + 'T00:00:00').toLocaleDateString(lang === 'en' ? 'en-US' : 'fil-PH', {month: 'short', day: 'numeric', year: 'numeric'}) : '–';
+const loc = () => lang === 'en' ? 'en-PH' : 'fil-PH';
+const dateLocale = () => lang === 'en' ? 'en-US' : 'fil-PH';
+const formatDate = (d, options) => new Date(d + 'T00:00:00').toLocaleDateString(dateLocale(), options);
+const fmtDay = d => d ? formatDate(d, {month: 'short', day: 'numeric', year: 'numeric'}) : '–';
+const monthName = k => formatDate(k + '-01', {month: 'short', year: '2-digit'});
+const dayLabel = d => formatDate(d, {month: 'short', day: 'numeric'});
+const dayLabelFull = d => /^\d{4}-\d\d-\d\d$/.test(d) ? formatDate(d, {month: 'long', day: 'numeric', year: 'numeric'}) : d;
 
-export { fmtDay, initLanguage, isLocal, lang, t };
+export { dayLabel, dayLabelFull, fmtDay, initLanguage, isLocal, lang, loc, messageLang, monthName, t };

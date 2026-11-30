@@ -1,30 +1,23 @@
-import { fmtDay, isLocal, lang, t } from './locale.mjs';
+import { fmtDay, isLocal, lang, messageLang, t } from './locale.mjs';
+import { esc } from './text.mjs';
 import { app } from './ui.mjs';
 
 /* ---------- guide for voters, and what's new ---------- */
-const prose = (h1, kick, body) => { app.innerHTML = `<a class="back" href="#">${t('back')}</a><article class="prose"${isLocal(lang) ? ' lang="fil"' : ''}><p class="kick">${kick}</p><h1>${h1}</h1>${body}</article>`; };   // guide and updates are not translated into the drafts yet
+const prose = (h1, kick, body, contentLang = isLocal(lang) ? 'fil' : '') => { app.innerHTML = `<a class="back" href="#">${t('back')}</a><article class="prose"${contentLang ? ` lang="${contentLang}"` : ''}><p class="kick">${kick}</p><h1>${h1}</h1>${body}</article>`; };
+const guideText = k => {
+  const text = esc(t(k)), source = messageLang(k);
+  return source === lang ? text : `<span lang="${source}">${text}</span>`;
+};
 function guidePage() {
-  const fil = lang !== 'en';   // local languages show the Filipino text until translated
-  const steps = fil ? [
-    ['Hanapin ang mambabatas mo', 'I-type ang probinsya o lungsod mo sa paghahanap sa itaas. Lalabas ang 24 na senador, para sa buong bansa, at ang kinatawan mo sa Kamara. Kung maraming distrito ang lungsod o probinsya, hanapin ang sa iyo ayon sa barangay o bayan.', '#', 'Pumunta sa paghahanap'],
-    ['Tingnan kung may kaso', 'Nakasulat sa itaas ng bawat profile: nahatulan, nakabinbin, na-dismiss o napawalang-sala o napagpasyahan, walang nakitang kaso, o hindi pa nasusuri. Ang "walang nakitang kaso" ay nangangahulugang wala kaming nakita, hindi na wala talaga. Paratang lang ang kaso hangga\'t walang desisyon ang korte.', '#mga-kaso', 'Lahat ng may kaso'],
-    ['Alamin kung ano ang ginawa nila', 'Sa "Panukala" at "Batas" makikita ang mga inihain nilang panukala at alin ang naging batas. Tingnan kung pambansa ang batas (para sa lahat) o lokal (isang paaralan, kalsada o ospital). Ihambing sila sa iisang termino sa "Ranggo".', '#senado', 'Ihambing ang mga senador'],
-    ['Tingnan ang karera nila', 'Sa "Karera": ang mga halalan mula 2001 na naitugma namin sa kanila, nanalo man o natalo (Senado mula 2010), at ang mga termino nila sa Kongreso. Maaaring may kulang.', '', ''],
-    ['Tingnan ang yaman (senador)', 'Sa "SALN": ang idineklarang yaman ng senador. Tanungin kung tugma ito sa sahod nila.', '', '']
-  ] : [
-    ['Find your lawmakers', 'Type your province or city in the search at the top. You get the 24 senators, who serve the whole country, and your House representative. A big city or province has several districts: find yours by barangay or town.', '#', 'Go to search'],
-    ['Check for court cases', 'The label at the top of each profile says it in words: convicted, pending, dismissed, acquitted or decided, no case found, or not yet checked. "No case found" means our search found none, not that there is none. A case is only an allegation until a court decides it.', '#mga-kaso', 'Everyone with a case'],
-    ['See what they did', 'Under "Bills" and "Laws" you see the bills they filed and which became law. Check whether a law is national (for everyone) or local (one school, road or hospital). Compare lawmakers in the same term under "Rank by bills".', '#senado', 'Compare the senators'],
-    ['Look at their career', 'Under "Career": the elections since 2001 we could match to them, won or lost (Senate races from 2010), and their terms in Congress. Some races may be missing.', '', ''],
-    ['Look at their wealth (senators)', 'Under "SALN": what the senator declared they own. Ask whether it fits their pay.', '', '']];
-  const asks = fil ? ['Anong batas mo ang nakatulong sa amin dito? Pambansa ba o lokal?', 'May kaso ka ba? Ano ang status nito ngayon?', 'Ilang taon ka nang nasa puwesto, at ano ang nagbago?', 'Saan galing ang yaman mo?']
-    : ['Which of your laws helped us here? Was it national or local?', 'Do you have a court case? Where does it stand now?', 'How long have you held office, and what changed?', 'Where does your wealth come from?'];
-  prose(fil ? 'Paano gamitin ang Sino Sila? sa pagpili' : 'How to use Sino Sila? when you choose', fil ? 'Gabay sa botante' : 'A guide for voters',
-    `<p class="lede">${fil ? 'Limang hakbang, ilang minuto lang. Lahat ng nakasulat dito ay may link sa pinagmulan.' : 'Five steps, a few minutes. Everything on the site links to where it came from.'}</p>
-    <ol class="steps">${steps.map(([h, p, href, cta]) => `<li><h2>${h}</h2><p>${p}</p>${href ? `<a href="${href}">${cta} →</a>` : ''}</li>`).join('')}</ol>
-    <h2>${fil ? 'Mga tanong para sa kandidato' : 'Questions to ask a candidate'}</h2><ul class="asks">${asks.map(a => `<li>${a}</li>`).join('')}</ul>
-    <p class="note">${fil ? 'Dami ang ipinapakita ng bilang ng panukala, hindi kalidad. Gamitin ito para magtanong, hindi bilang marka.' : 'Bill counts show volume, not quality. Use them to ask questions, not as a score.'}</p>`);
+  const steps = [['Find', '#'], ['Cases', '#mga-kaso'], ['Bills', '#senado'], ['Career'], ['Wealth']];
+  const asks = ['guideAskLaws', 'guideAskCases', 'guideAskCareer', 'guideAskWealth'];
+  prose(guideText('guideTitle'), guideText('guideKicker'),
+    `<p class="lede">${guideText('guideLede')}</p>
+    <ol class="steps">${steps.map(([topic, href]) => `<li><h2>${guideText('guide' + topic + 'Title')}</h2><p>${guideText('guide' + topic + 'Text')}</p>${href ? `<a href="${href}">${guideText('guide' + topic + 'Link')} →</a>` : ''}</li>`).join('')}</ol>
+    <h2>${guideText('guideQuestions')}</h2><ul class="asks">${asks.map(k => `<li>${guideText(k)}</li>`).join('')}</ul>
+    <p class="note">${guideText('guideNote')}</p>`, '');
 }
+// The What’s New changelog keeps its English and Filipino entries inline.
 function newsPage() {
   const fil = lang !== 'en';   // local languages show the Filipino text until translated
   const E = (date, items) => `<section class="rel"><h2><time>${fmtDay(date)}</time></h2><ul>${items.map(([h, p, href]) => `<li><b>${href ? `<a href="${href}">${h}</a>` : h}</b><br>${p}</li>`).join('')}</ul></section>`;

@@ -16,7 +16,8 @@ For maintainers. Everything runs on AWS; there is no build step.
 ## Deploying a change
 
 For a public frontend release, upload the stylesheet and modules before publishing the HTML. JavaScript modules
-require a JavaScript content type.
+require a JavaScript content type. Add each new module loaded at startup by `assets/js/app.mjs`, including transitive
+imports, to the `modulepreload` list in `index.html`. Keep the URLs relative so they also work under `/staging/`.
 
 ```bash
 export AWS_PROFILE=sino-sila   # use your configured deploy profile

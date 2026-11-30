@@ -577,7 +577,7 @@ footer details p{text-align:left;font-size:.9rem;margin:.6rem 0 0}
 /* summaries before links: who they are (Wikipedia), and what each bill does (BatasWatch) */
 #bioBox:empty{display:none}
 .bio{margin:1rem 0 0;max-width:none;padding:1rem 1.25rem;border-left:3px solid var(--yellow);background:var(--paper);border-radius:0 var(--r) var(--r) 0;font-size:1rem;line-height:1.6}
-.cite{color:var(--mute);font-size:.85rem;white-space:nowrap}
+.cite{color:var(--mute);font-size:.85rem}   /* credits wrap: they are long now (dated Wikipedia, automated-summary notice) */
 .bsum{display:block;margin:.4rem 0 0;color:var(--ink);font-size:.92rem;line-height:1.5;font-weight:400}
 .bsum .cite{font-size:.8rem}
 a.bill .bsum{color:var(--ink)}
@@ -625,3 +625,11 @@ body.dirpage .qs{visibility:hidden}
 /* the page keeps a screen's height while records load, so the footer does not jump down when they arrive */
 main#app{min-height:100svh}
 @media (min-width:48rem) and (max-width:64rem){.finder.pick.p4{grid-template-columns:1fr 1fr}}   /* four pickers fit one row only on wide screens */
+
+/* court-case context: a penalty beside a conviction, an open case gone quiet, an inquiry that is not a case */
+.pen{font-size:.85rem;font-weight:600;color:var(--ink);margin-left:.15rem}
+.stale{color:var(--ink);font-weight:600}
+.case.inq{border-style:dashed}
+
+/* House page: skip layout of off-screen province groups (253 rows) */
+.hgrp{content-visibility:auto;contain-intrinsic-size:auto 600px}

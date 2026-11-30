@@ -75,7 +75,10 @@ def bios():
         if not j or j.get("type") != "standard" or not j.get("extract"):
             print("skip", o["id"], (j or {}).get("type"))
             continue
-        out[o["id"]] = {"text": lead(j["extract"]), "url": j.get("content_urls", {}).get("desktop", {}).get("page", u)}
+        rev = j.get("revision")   # the exact revision quoted, so the link and the date never drift from the text shown
+        out[o["id"]] = {"text": lead(j["extract"]), "url": j.get("content_urls", {}).get("desktop", {}).get("page", u),
+                        "rev": rev, "rev_url": f"https://en.wikipedia.org/w/index.php?oldid={rev}" if rev else None,
+                        "rev_date": (j.get("timestamp") or "")[:10] or None}
     save("bios.json", {"_meta": {"source": "https://en.wikipedia.org", "licence": "CC BY-SA 4.0", "retrieved": TODAY,
                                  "note": "The opening sentences of each lawmaker's Wikipedia article, quoted with credit; Wikipedia is edited by volunteers."},
                        "people": out})

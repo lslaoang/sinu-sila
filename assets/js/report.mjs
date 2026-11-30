@@ -1,4 +1,14 @@
+import { t } from './locale.mjs';
+
 const REPORT_URL = 'https://nx3hxaffgkf7ufau7cyb6zfa6i0wigzc.lambda-url.ap-southeast-1.on.aws/';   // set to the Lambda function URL printed by tools/create_contact_form.sh
+// The endpoint sends message text, so match its known replies before displaying them.
+const REPLIES = new Map([
+  ['Thanks', 'repThanks'],
+  ['Thanks. We will look into it.', 'repReview'],
+  ['Bad request', 'repBadRequest'],
+  ['Please describe the problem in a sentence or two.', 'repDescribe'],
+  ['Could not send. Please try again later.', 'repFail'],
+]);
 
 function initReportForm() { const b = document.getElementById('repB'), dlg = document.getElementById('rep'), f = document.getElementById('repF'), msg = document.getElementById('repMsg');
   if (!REPORT_URL) return; b.hidden = false;
@@ -17,11 +27,13 @@ function initReportForm() { const b = document.getElementById('repB'), dlg = doc
     }
   });
   document.getElementById('repX').onclick = () => dlg.close();
-  f.onsubmit = async e => { e.preventDefault(); const go = document.getElementById('repGo'); if (document.activeElement === go) document.getElementById('repX').focus(); go.disabled = true; msg.textContent = 'Sending…';
+  f.onsubmit = async e => { e.preventDefault(); const go = document.getElementById('repGo'); if (document.activeElement === go) document.getElementById('repX').focus(); go.disabled = true; msg.textContent = t('repSending');
     try { const r = await fetch(REPORT_URL, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({...Object.fromEntries(new FormData(f)), page: location.href})});
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) { msg.textContent = j.message || 'Sent. Thank you.'; f.reset(); } else msg.textContent = j.message || 'Could not send. Your note is still here; please try again.'; }
-    catch { msg.textContent = 'Could not send. Please try again later.'; } go.disabled = false; };
+      const sent = r.ok && j.ok;
+      msg.textContent = t(REPLIES.get(j.message) ?? (sent ? 'repSent' : 'repRetry'));
+      if (sent) f.reset(); }
+    catch { msg.textContent = t('repFail'); } go.disabled = false; };
 }
 
 export { initReportForm };

@@ -113,8 +113,9 @@ function inspect(keys, lang) {
   const problems = [];
   if (!document.querySelector('h1')) problems.push('missing h1');
   if (getComputedStyle(document.querySelector('.flag')).display !== 'flex') problems.push('site stylesheet did not apply');
-  if (document.documentElement.scrollWidth > innerWidth) {
-    problems.push('horizontal overflow (' + document.documentElement.scrollWidth + ' > ' + innerWidth + ')');
+  const viewW = Math.min(innerWidth, screen.width);   // on phones the layout viewport widens to fit overflowing content, so compare with the screen
+  if (document.documentElement.scrollWidth > viewW) {
+    problems.push('horizontal overflow (' + document.documentElement.scrollWidth + ' > ' + viewW + ')');
   }
   if (document.documentElement.lang !== lang) problems.push('expected language ' + lang);
   const known = new Set(keys);
@@ -226,7 +227,7 @@ async function testPage(debug, url, width, height, lang, keys, { searchPerson, h
     };
     await Promise.all(['Page', 'Runtime', 'Log'].map(domain => cdp.send(domain + '.enable')));
     await cdp.send('Emulation.setDeviceMetricsOverride', {
-      width, height, deviceScaleFactor: 1, mobile: width < 600,
+      width, height, deviceScaleFactor: 1, mobile: width < 600, screenWidth: width, screenHeight: height,
     });
     if (reducedMotion) {
       await cdp.send('Emulation.setEmulatedMedia', {features: [{name: 'prefers-reduced-motion', value: 'reduce'}]});
@@ -246,6 +247,11 @@ async function testPage(debug, url, width, height, lang, keys, { searchPerson, h
       document.querySelector('main:not([aria-busy="true"])') !== null`), 'main did not finish loading');
     await evaluate(`for (const img of document.images) img.loading = 'eager'`);
     await delay(1_500);
+    // profiles fill in late (background, bill summaries, career): wait until no new file has loaded for 0.6 s, at most 6 s
+    for (let n = -1, t0 = Date.now(); Date.now() - t0 < 6_000;) {
+      const now = await evaluate(`performance.getEntriesByType('resource').length`);
+      if (now === n) break; n = now; await delay(600);
+    }
     for (const problem of await evaluate(`(${inspect})(${JSON.stringify(keys)}, ${JSON.stringify(lang)})`)) {
       problems.add(problem);
     }

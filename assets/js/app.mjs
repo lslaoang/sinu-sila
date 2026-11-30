@@ -12,7 +12,7 @@ import { initReportForm } from './report.mjs';
 import { findPerson } from './roster.mjs';
 import { closeSearch, initSearch, takeHomeSearchFocus } from './search.mjs';
 import { hashName, state } from './state.mjs';
-import { clean } from './text.mjs';
+import { clean, esc } from './text.mjs';
 import { app, q, tip } from './ui.mjs';
 
 const PAGES = {'': home, explore, senado: senPage, kamara: housePage, 'party-list': plPage, 'mga-kaso': casesPage, gabay: guidePage, bago: newsPage};
@@ -103,8 +103,15 @@ app.onchange = e => { const v = e.target.value;
     return loadTerms().then(() => { document.querySelectorAll('[data-rank]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rank === state.rank)); updateAll(); }); }
   if (e.target.id === 'hplSel') { state.hpl = e.target.value || null; updateAll(); } if (e.target.id === 'hpSel') { state.hp = e.target.value || null; updateAll(); } };
 
+let houseSearchTimer;
 app.oninput = e => { if (e.target.id === 'hq') { state.q = q.value = e.target.value;   // typing shows predictions; Enter or a pick shows the results
-    if (state.q.trim()) { dropPlace(); const o = document.getElementById('homeOut'); if (o) o.innerHTML = ''; } else homeOut(); } if (e.target.id === 'hs') { state.hs = e.target.value; updateHouse(); }
+    if (state.q.trim()) { dropPlace(); const o = document.getElementById('homeOut'); if (o) o.innerHTML = ''; } else homeOut(); }
+  if (e.target.id === 'hs') {
+    const input = e.target;
+    state.hs = input.value;
+    clearTimeout(houseSearchTimer);
+    houseSearchTimer = setTimeout(() => { if (input.isConnected) updateHouse(); }, 120);
+  }
   if (e.target.id === 'ss' || e.target.id === 'ps') { state[e.target.id] = e.target.value; updateAll(); }
   if (e.target.id === 'cq') { state.cq = e.target.value; updateCases(); } };
 (() => { const t = document.getElementById('top'); if (!t) return; addEventListener('scroll', () => { t.hidden = scrollY < 1500; }, {passive: true}); t.onclick = () => { document.querySelector('.brand').focus({preventScroll: true}); scrollTo({top: 0}); }; })();
@@ -116,7 +123,7 @@ async function load() {
     route();
   } catch {
     app.removeAttribute('aria-busy');
-    app.innerHTML = '<div class="err" role="alert"><b>Couldn’t load the records.</b><p>Check your connection and try again.</p><button class="chip" data-f="retry">Retry</button></div>';
+    app.innerHTML = `<div class="err" role="alert"><b data-i18n="loadError">${esc(t('loadError'))}</b><p data-i18n="loadErrorHelp">${esc(t('loadErrorHelp'))}</p><button class="chip" data-f="retry" data-i18n="retry">${esc(t('retry'))}</button></div>`;
   }
 }
 

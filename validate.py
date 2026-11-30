@@ -79,7 +79,7 @@ if os.path.exists("data/pulitiklan.json"):
 import re
 OFFICIAL = ("judiciary.gov.ph", "sandiganbayan.", "ombudsman.gov.ph", "lawphil.net", "comelec.gov.ph", "hret.", "set.gov.ph")
 KINDS = {"criminal", "administrative", "election", "other"}
-STATUSES = {"filed", "pending", "suspended", "appealed", "dismissed", "acquitted", "convicted", "decided"}
+STATUSES = {"filed", "pending", "suspended", "appealed", "dismissed", "acquitted", "convicted", "decided", "inquiry"}   # inquiry: named in a fact-finding inquiry, not a case
 ROLES = {"accused", "respondent", "petitioner", "party"}
 cdata = json.load(open("data/cases.json"))
 for k, ck in cdata["_meta"]["checked"].items():

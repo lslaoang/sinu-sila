@@ -1,7 +1,7 @@
 import { TRACKS, trackLabel, trackOf, trackRank } from './case-status.mjs';
 import { data, edu, hb, house, loadBillStats } from './data.mjs';
 import { billCount, lawCount, rec, termRec } from './legislation.mjs';
-import { fmtDay, t } from './locale.mjs';
+import { fmtDay, loc, t } from './locale.mjs';
 import { districts, everyone, isLead, lastName, matches, nameOf, partylist, places, posRank } from './roster.mjs';
 import { hashName, onExplore, onHome, state } from './state.mjs';
 import { clean, esc } from './text.mjs';
@@ -78,13 +78,13 @@ function updateInfo() {
   const names = ids => ids.map(id => `<a href="#${esc(id)}">${esc(nameOf(id))}</a>`).join(', ');
   const top = [...data].sort((a, b) => lensVal(b.id) - lensVal(a.id))[0];
   if (state.school) { const ids = data.filter(o => groups[state.school].has(o.id)).map(o => o.id);
-    el.innerHTML = `<b>${ids.length} senators</b> studied at <b>${esc(state.school)}</b> (any level, per the cited sources): ${names(ids)}.`; }
-  else if (state.q) el.innerHTML = `<b>${visibleIds().size}</b> senators and <b>${visibleHouse().length + visiblePL().length}</b> House members match “${esc(state.q)}”.`;
+    el.innerHTML = t('expStudied', ids.length, esc(state.school), names(ids)); }
+  else if (state.q) el.innerHTML = t('expMatches', visibleIds().size, visibleHouse().length + visiblePL().length, esc(state.q));
   else if (state.lens === 'track') { const n = k => data.filter(o => trackOf(o.id) === k).length;
-    el.innerHTML = `Ring colour shows the court-case record in the sources we checked. Among senators: <b>${n('pending')}</b> pending, <b>${n('resolved')}</b> dismissed, acquitted or decided, <b>${n('convicted')}</b> convicted in a case, <b>${n('none')}</b> none found, <b>${n('unchecked')}</b> not yet checked. A charge is not a finding of guilt.`; }
-  else if (state.lens === 'bills') el.innerHTML = `Bigger face = more bills filed. <b>${esc(nameOf(top.id))}</b> filed the most: <b>${billCount(top.id)}</b>.`;
-  else if (state.lens === 'laws') el.innerHTML = `Bigger face = more laws backed (as author, co-author or co-sponsor). <b>${esc(nameOf(top.id))}</b> leads with <b>${lawCount(top.id)}</b>.`;
-  else el.innerHTML = `Hover or tap a face to meet a senator. Gold ring = Senate leadership.`;
+    el.innerHTML = t('expTrackInfo', n('pending'), n('resolved'), n('convicted'), n('none'), n('unchecked')); }
+  else if (state.lens === 'bills') el.innerHTML = t('expBillInfo', esc(nameOf(top.id)), billCount(top.id));
+  else if (state.lens === 'laws') el.innerHTML = t('expLawInfo', esc(nameOf(top.id)), lawCount(top.id));
+  else el.textContent = t('expFaceInfo');
 }
 function visibleHouse() {
   const t = (onExplore() ? state.q : state.hs).trim().toLowerCase();
@@ -149,10 +149,10 @@ function updateAll() {
   document.querySelectorAll('[data-n]').forEach(e => e.textContent = cnt(e.dataset.n));
   [['secSenate', 'senate'], ['secHouse', 'house'], ['secPL', 'partylist']].forEach(([id, k]) => { const e = document.getElementById(id); if (e) e.hidden = state.ch !== 'all' && state.ch !== k; });
   const ti = document.getElementById('trInfo');
-  if (ti) { const who = {all: 'lawmakers', senate: 'senators', house: 'House members (district seats)', partylist: 'party-list representatives'}[state.ch];
+  if (ti) { const who = t({all: 'expPoolAll', senate: 'expSenCount', house: 'expPoolHouse', partylist: 'expPoolPL'}[state.ch], pool.length);
     const n = pool.filter(o => state.tr.has(trackOf(o.id))).length;
-    ti.textContent = state.sel === 'everyone' ? `Showing all ${pool.length} ${who}.`
-      : `Showing only “${(TRACKS.find(t => t[0] === state.sel) || [0, ''])[1]}”: ${n} of ${pool.length} ${who}. Faces and cards that don't match are dimmed or hidden.`; }
+    ti.textContent = state.sel === 'everyone' ? t('expShowingAll', who)
+      : t('expShowingOnly', TRACKS.find(([k]) => k === state.sel)?.[1] ?? '', n, who); }
   document.querySelectorAll('[data-school]').forEach(b => b.setAttribute('aria-pressed', b.dataset.school === state.school));
   document.querySelectorAll('[data-rank]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rank === (state.rank || '')));
 }
@@ -162,7 +162,7 @@ function updateWall() {
   const rows = data.filter(o => vis.has(o.id) && (!state.leaders || isLead(o)))
     .sort((x, y) => state.sort === 'bills' ? billCount(y.id) - billCount(x.id) : state.sort === 'laws' ? lawCount(y.id) - lawCount(x.id) : lastName(x).localeCompare(lastName(y)));
   const w = document.getElementById('wall'); if (!w) return;
-  w.innerHTML = rows.map(o => `<li><a class="pt" href="#${esc(o.id)}" aria-label="${esc(clean(o.name))}, ${esc(o.position)}, ${esc(trackLabel(o.id))}, ${billCount(o.id)} bills, ${lawCount(o.id)} laws backed">
+  w.innerHTML = rows.map(o => `<li><a class="pt" href="#${esc(o.id)}" aria-label="${esc(t('expSeatAl', clean(o.name), o.position, trackLabel(o.id), billCount(o.id), lawCount(o.id)))}">
       ${isLead(o) ? `<span class="tag" aria-hidden="true">${esc(o.position.replace(/^Senate /, ''))}</span>` : ''}
       <span class="ph"><span class="ini" aria-hidden="true">${initials(o.name)}</span>${o.photo ? `<img src="${esc(pv(o.photo))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>
       <span class="cap"><b>${esc(lastName(o))}</b><span class="pos">${esc(clean(o.name))}</span>
@@ -203,17 +203,17 @@ function pie3d(rows) {
     const p = `M${P(s)} A${rx},${ry} 0 0 1 ${P(e)} L${P(e, d)} A${rx},${ry} 0 0 0 ${P(s, d)}Z`;
     return `<path d="${p}" fill="${r.fill}"/><path d="${p}" class="shade"/>`; };
   const face = r => `<path d="M${cx},${cy} L${P(r.a0)} A${rx},${ry} 0 ${r.a1 - r.a0 > Math.PI ? 1 : 0} 1 ${P(r.a1)}Z" fill="${r.fill}"/>`;
-  const fig = `<svg viewBox="0 0 320 ${2 * cy + d + 2}" role="img" aria-label="${esc(sl.map(r => `${r.l} ${r.c} (${r.pct}%)`).join(', '))}">
-    ${sl.map(r => `<g class="sl"><title>${esc(r.l)}: ${r.c.toLocaleString()} (${r.pct}%)</title>${wall(r)}${face(r)}</g>`).join('')}</svg>`;
-  const legend = `<ol class="plg" lang="en">${sl.map(r => `<li><i style="background:${r.fill}"></i><span class="tn">${esc(r.l)}</span><b class="num">${r.c.toLocaleString()}</b><span class="pp">${r.pct}%</span></li>`).join('')}</ol>`;
+  const fig = `<svg viewBox="0 0 320 ${2 * cy + d + 2}" role="img" aria-label="${esc(sl.map(r => `${r.l} ${r.c.toLocaleString(loc())} (${r.pct}%)`).join(', '))}">
+    ${sl.map(r => `<g class="sl"><title>${esc(r.l)}: ${r.c.toLocaleString(loc())} (${r.pct}%)</title>${wall(r)}${face(r)}</g>`).join('')}</svg>`;
+  const legend = `<ol class="plg" lang="en">${sl.map(r => `<li><i style="background:${r.fill}"></i><span class="tn">${esc(r.l)}</span><b class="num">${r.c.toLocaleString(loc())}</b><span class="pp">${r.pct}%</span></li>`).join('')}</ol>`;
   return fig + legend;
 }
 /* what a chamber is filing: three figures and the ten biggest topics (BatasWatch's main policy area per bill), at the top of the Bills tab */
 const showTopics = ch => loadBillStats().then(S => { const el = document.getElementById('paksa'), x = S?.[ch]; if (!el || !x) return;
   el.innerHTML = `<h2 id="tpH">${t(ch === 'senate' ? 'tpHS' : 'tpHH')}</h2><p class="sub">${t('tpSub')}</p>
-    <div class="tfig"><div><b class="num">${(x.filed || 0).toLocaleString()}</b><span>${t('tpFiled')}</span></div><div><b class="num">${x.laws}</b><span>${t('tpLaws')}</span></div><div><b class="num">${x.topics.length}</b><span>${t('tpAreas')}</span></div></div>
+    <div class="tfig"><div><b class="num">${(x.filed || 0).toLocaleString(loc())}</b><span>${t('tpFiled')}</span></div><div><b class="num">${x.laws}</b><span>${t('tpLaws')}</span></div><div><b class="num">${x.topics.length}</b><span>${t('tpAreas')}</span></div></div>
     <div class="pie3d">${pie3d(top8(x.topics))}</div>
-    <p class="note">${t('tpNote', x.tagged.toLocaleString(), fmtDay(S._meta.retrieved))} <a href="https://bills.juris.ph" target="_blank" rel="noopener">BatasWatch ↗</a></p>`; });
+    <p class="note">${t('tpNote', x.tagged.toLocaleString(loc()), fmtDay(S._meta.retrieved))} <a href="https://bills.juris.ph" target="_blank" rel="noopener">BatasWatch ↗</a></p>`; });
 function senPage() {
   const bills = state.view === 'bills'; if (!bills) state.rank = '';
   app.innerHTML = pageHead(t('senK', data.length), t('senH'), t('senNote')) + views()
@@ -255,7 +255,7 @@ function initSeatTooltip() {
 
 function showTip(s) {
   if (!s) return; const id = s.dataset.id, o = data.find(x => x.id === id), r = s.getBoundingClientRect();
-  tip.innerHTML = `<b>${esc(clean(o.name))}</b><br>${esc(o.position)} · ${billCount(id)} bills · ${lawCount(id)} laws`;
+  tip.innerHTML = `<b>${esc(clean(o.name))}</b><br>${esc(o.position)} · ${esc(t('billsLaws', billCount(id), lawCount(id)))}`;
   tip.classList.add('on');
   const half = tip.offsetWidth / 2 + 8;
   tip.style.left = Math.min(Math.max(r.left + r.width / 2, half), innerWidth - half) + 'px';

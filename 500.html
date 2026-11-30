@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a44bd">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1424" media="(prefers-color-scheme: dark)">
 <title>Server error – Sino Sila?</title>
 <!-- Built by tools/error_pages.py; edit there. Shown by CloudFront with status 500. -->
 <link rel="icon" href="/assets/icons/mark.svg" type="image/svg+xml"><link rel="icon" href="/assets/icons/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-  :root{--bg:#fff;--paper:#f4f7fc;--ink:#0c1b33;--mute:#4a5872;--line:#d8e0ec;--navy:#0a44bd;--blue:#0b4fd9;--gold:#efdfb9;--r:8px;
+  :root{--bg:#fff;--paper:#f4f7fc;--ink:#0c1b33;--mute:#4a5872;--line:#d8e0ec;--navy:#0a44bd;--blue:#0b4fd9;--yellow:#efdfb9;--r:8px;
     --serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
-  @media (prefers-color-scheme:dark){:root{--bg:#0b1424;--paper:#13213a;--ink:#eef3fb;--mute:#a9b7ce;--line:#253656;--blue:#8fb0ff;--gold:#e8cf95;color-scheme:dark}}
+  @media (prefers-color-scheme:dark){:root{--bg:#0b1424;--paper:#13213a;--ink:#eef3fb;--mute:#a9b7ce;--line:#253656;--blue:#8fb0ff;--yellow:#e8cf95;color-scheme:dark}}
   *{box-sizing:border-box}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);display:grid;grid-template-rows:auto 1fr auto;text-align:center}
-  body::before{content:"";height:4px;background:var(--navy)}
+  body::before{content:"";height:6px;background:var(--navy)}
   header,main,footer{width:100%;max-width:40rem;margin:0 auto;padding-inline:1rem}
   header{padding-block:1.5rem 0}
-  .brand{display:inline-flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;font:600 1.5rem var(--serif)}
-  .brand img{width:32px;height:32px;border-radius:7px}
+  .brand{font:700 1.65rem var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-block;padding:.6rem 0 .55rem;background:linear-gradient(var(--yellow),var(--yellow)) 0 calc(100% - .35rem)/100% .2em no-repeat}
+  .brand mark{background:none;color:inherit;padding:0 .08em}
   main{align-self:center;padding-block:2.5rem 3rem}
   .code{display:inline-block;margin:0;font:600 clamp(6rem,24vw,11rem)/.78 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums}
-  .code::after{content:"";display:block;width:62%;height:.08em;margin:.1em auto 0;background:var(--gold)}   /* the wordmark's gold bar, centred under the number */
+  .code::after{content:"";display:block;width:4.5rem;height:.3rem;background:var(--yellow);margin:1rem auto 0}
   .kick{margin:1.8rem 0 .4rem;font:500 .85rem var(--mono);color:var(--mute);letter-spacing:.02em}
   h1{margin:0 auto .8rem;max-width:22ch;font:600 clamp(1.7rem,4.6vw,2.4rem)/1.12 var(--serif);letter-spacing:-.01em;text-wrap:balance}
   p{margin:0 auto .6rem;max-width:34rem;text-wrap:balance} .fil{color:var(--mute)}
@@ -45,7 +46,7 @@
 </style>
 </head>
 <body>
-<header><a class="brand" href="/" aria-label="Sino Sila? home"><img src="/assets/icons/mark.svg" alt="">Sino Sila?</a></header>
+<header><a class="brand" href="/" aria-label="Sino Sila? home">Sino <mark>Sila?</mark></a></header>
 <main>
   <p class="code" aria-hidden="true">500</p>
   <p class="kick">Error 500 · Server error</p>

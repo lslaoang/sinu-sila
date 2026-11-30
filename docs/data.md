@@ -95,8 +95,20 @@ Election results change once per election, so `tools/import_elections.py` is re-
   (`_meta.checked`); everyone else is "not yet checked". An absence of results is never presented as a clean record.
 - Private family or business disputes are out of scope unless they became a public-office matter.
 - Every published case's sources were opened and read by a person, not just taken from a research summary.
+- Status says where the case stands, not where it started: a case dismissed while the complainant seeks to appeal is
+  `dismissed` (the event text records the appeal), and a decided case is not `pending` because a motion was reported.
+- `inquiry` is for someone named in a fact-finding inquiry (for example the ICI) with no case filed. It is shown on the
+  profile in its own dashed block and never counts as a case: it is left out of the record status, counts and the
+  cases page (`data.mjs` keeps it in `cases.inquiries`).
+- `penalty` (optional) states a court's sentence in plain words, e.g. "Fine of ₱6,000 per count", shown beside
+  "Convicted".
+- Every case shows its status date, or else its last reported development. An open case (filed, pending, suspended,
+  appealed) with no development for two years says "no newer report found since <year>"; re-research those first.
+- The two-source rule is checked per case today. The stricter goal is per event: the event that states the charge or
+  ruling should itself have two outlets or an official page. `review/cases-single-source.md` lists the cases that fall
+  short.
 
-Coverage on 2026-11-13: 128 cases across 105 lawmakers; 307 people checked, 34 not yet checked.
+Coverage: run `python3 -c "import json;d=json.load(open('data/cases.json'));print(sum(map(len,d['cases'].values())),'cases;',len(d['cases']),'people;',len(d['_meta']['checked']),'checked')"`.
 
 Workflow: researchers return strict JSON per person; `python3 tools/ingest_cases.py report.json` validates and merges
 it; each new case is spot-checked against its sources before it is committed. The weekly agent only *researches* case

@@ -1681,8 +1681,8 @@
     "body": "COMELEC; Supreme Court",
     "title": "COMELEC disqualification of his 2025 candidacy, and his petition to the Supreme Court",
     "role": "respondent",
-    "status": "appealed",
-    "status_date": "2025-01-14",
+    "status": "decided",
+    "status_date": "2025-07",
     "events": [
      {
       "date": "2025-01-03",
@@ -1693,9 +1693,16 @@
      },
      {
       "date": "2025-01-14",
-      "text": "The Supreme Court en banc issued a temporary restraining order preventing the COMELEC from disqualifying Erice from running as representative of Caloocan's 2nd district, and directed the COMELEC to comment within 10 days. A final ruling was not found.",
+      "text": "The Supreme Court en banc issued a temporary restraining order preventing the COMELEC from disqualifying Erice from running as representative of Caloocan's 2nd district, and directed the COMELEC to comment within 10 days.",
       "sources": [
        "https://tribune.net.ph/2025/01/14/sc-issue-tro-on-comelec-ruling-against-erice"
+      ]
+     },
+     {
+      "date": "2025-07",
+      "text": "The Supreme Court en banc dismissed the petition to disqualify Erice and reversed the COMELEC ruling, holding that the COMELEC gravely abused its discretion: spreading false or alarming information is not a ground for disqualification under Section 68 of the Omnibus Election Code. The decision was promulgated in July 2025 and made public in October 2025.",
+      "sources": [
+       "https://www.gmanetwork.com/news/topstories/nation/962559/sc-junks-disqualification-case-vs-edgar-erice/story"
       ]
      }
     ]
@@ -1902,7 +1909,8 @@
        "https://lawphil.net/judjuris/juri2008/sep2008/gr_161032_2008.html"
       ]
      }
-    ]
+    ],
+    "penalty": "Fine of ₱6,000 per count"
    }
   ],
   "raffy-t-tulfo": [
@@ -2918,7 +2926,7 @@
     "body": "house",
     "title": "P1-billion civil case (abuse of rights, unjust enrichment) over alleged anomalous flood-control projects, filed by United People Against Corruption (Quezon City RTC)",
     "role": "respondent",
-    "status": "appealed",
+    "status": "dismissed",
     "events": [
      {
       "date": "2025-12",
@@ -2935,7 +2943,8 @@
        "https://tribune.net.ph/2026/06/29/lawyer-p1-b-case-vs-romualdez-others-dismissed-on-technicality"
       ]
      }
-    ]
+    ],
+    "status_date": "2026-04-15"
    }
   ],
   "gloria-macapagal-arroyo": [
@@ -3046,7 +3055,7 @@
     "body": "house",
     "title": "Flood-control allegations and appearance before the Independent Commission for Infrastructure (a fact-finding body, not a court)",
     "role": "respondent",
-    "status": "pending",
+    "status": "inquiry",
     "events": [
      {
       "date": "2025-09-08",
@@ -3428,7 +3437,7 @@
     "body": "house",
     "title": "P1-billion civil case (abuse of rights, unjust enrichment) over alleged anomalous flood-control projects, filed by United People Against Corruption (Quezon City RTC)",
     "role": "respondent",
-    "status": "appealed",
+    "status": "dismissed",
     "events": [
      {
       "date": "2025-12",
@@ -3445,7 +3454,8 @@
        "https://tribune.net.ph/2026/06/29/lawyer-p1-b-case-vs-romualdez-others-dismissed-on-technicality"
       ]
      }
-    ]
+    ],
+    "status_date": "2026-04-15"
    }
   ],
   "maria-rachel-arenas": [
@@ -3937,7 +3947,7 @@
     "body": "house",
     "title": "Election dispute over the 2007 Daanbantayan mayor and vice-mayor race (Corro and de Leon v. Shimura and Loot)",
     "role": "respondent",
-    "status": "pending",
+    "status": "decided",
     "events": [
      {
       "date": "2010-02-22",
@@ -3953,7 +3963,8 @@
        "https://www.sunstar.com.ph/more-articles/corro-awaits-comelec-order"
       ]
      }
-    ]
+    ],
+    "status_date": "2010-02-22"
    }
   ],
   "duke-frasco": [

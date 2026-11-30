@@ -1,5 +1,5 @@
 import { casesAsOf, data, house, membersAsOf } from './data.mjs';
-import { fmtDay, lang, t } from './locale.mjs';
+import { fmtDay, t } from './locale.mjs';
 import { districts, everyone, findAll, lastName, partylist, places } from './roster.mjs';
 import { state } from './state.mjs';
 import { clean, esc } from './text.mjs';
@@ -25,7 +25,7 @@ function home() {
       <nav class="trio" aria-label="${esc(t('browse'))}">
         ${fig('#senado', data.length, t('bSen'), t('bSenS2'))}${fig('#kamara', districts().length, t('bHouse'), t('bHouseS2'))}${fig('#party-list', plm.length, t('bPL'), t('bPLS2', groupsN))}</nav>
       <p class="asof">${t('gMembers')} ${fmtDay(membersAsOf())} · ${t('gCases')} ${fmtDay(casesAsOf())}</p>
-      <a class="newbar" href="#bago"><span class="pill">${lang === 'en' ? 'New' : t('newPill')}</span> ${t('newBar')} <b>${t('newSee')} →</b></a></section>
+      <a class="newbar" href="#bago"><span class="pill">${t('newPill')}</span> ${t('newBar')} <b>${t('newSee')} →</b></a></section>
     <section class="out faces" aria-labelledby="fH"><div class="shead"><h2 id="fH">${t('facesH', data.length)}</h2><a href="#senado">${t('facesAll')} →</a></div>
       <ul>${[...data].sort((a, b) => lastName(a).localeCompare(lastName(b))).map((o, _, all) => `<li><a href="#${esc(o.id)}" aria-label="${esc(clean(o.name))}"><span class="ph"><span class="ini" aria-hidden="true">${initials(o.name)}</span>${o.photo ? `<img ${photoAttrs(o.photo)} alt="" loading="lazy" onload="this.previousElementSibling.hidden = true">` : ''}</span><small aria-hidden="true">${all.filter(x => lastName(x) === lastName(o)).length > 1 ? esc(clean(o.name)[0]) + '. ' : ''}${esc(lastName(o))}</small></a></li>`).join('')}</ul></section>
     ${meaning()}

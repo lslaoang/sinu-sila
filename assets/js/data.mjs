@@ -82,6 +82,10 @@ async function loadRecords() {
   edu = educationRecords;
   fam = familyRecords.links;
   cases = caseRecords;
+  /* "inquiry" entries (named in a fact-finding inquiry, no case filed) are not cases: keep them apart so no count, filter or record status includes them */
+  cases.inquiries = {};
+  for (const [id, list] of Object.entries(cases.cases)) { const inq = list.filter(c => c.status === 'inquiry'); if (!inq.length) continue;
+    cases.inquiries[id] = inq; cases.cases[id] = list.filter(c => c.status !== 'inquiry'); if (!cases.cases[id].length) delete cases.cases[id]; }
   saln = salnRecords;
   elec = electionRecords;
   hb = houseBillRecords;
