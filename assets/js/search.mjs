@@ -27,7 +27,7 @@ function combo(inp, box, empty, status, {active = () => true, pick, enterNone = 
     empty.hidden = !!qopts.length; empty.textContent = status.textContent = qopts.length ? '' : t('qNone');
   };
   const choose = el => { if (!el) return; close(); pick(el.dataset); };
-  inp.addEventListener('focus', draw);
+  inp.addEventListener('focus', () => { if (inp.dataset.quiet) delete inp.dataset.quiet; else draw(); });   // quiet: focused by a chip, results already shown
   inp.addEventListener('blur', close);
   inp.addEventListener('keydown', e => {
     if (e.isComposing) return;

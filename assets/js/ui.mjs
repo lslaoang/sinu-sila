@@ -1,14 +1,22 @@
 import { ALLTR, TRACKS, trackLabel, trackOf } from './case-status.mjs';
 import { casesAsOf } from './data.mjs';
 import { fmtDay, t } from './locale.mjs';
-import { state } from './state.mjs';
+import { onExplore, state } from './state.mjs';
 import { clean, esc } from './text.mjs';
 
 const initials = n => { const p = clean(n).split(' ').filter(w => /^[A-Za-z]/.test(w) && !/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w)); return (p[0][0] + (p[p.length-1][0] || '')).toUpperCase(); };
 const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 // Bump PHOTO_V whenever photos are replaced under the same file names, so every browser downloads the new ones
 const PHOTO_V = '2026-11-21', pv = u => u.startsWith('assets/') ? `${u}?v=${PHOTO_V}` : u;
-const av = (n, photo, eager) => `<div class="av" style="background:hsl(${hue(n)} 60% 28%)" aria-hidden="true">${initials(n)}${photo ? `<img src="${esc(pv(photo))}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ph')" onerror="this.remove()">` : ''}</div>`;
+const pvs = u => pv(u.replace(/^assets\/photos\/([^/]+\.webp)$/, 'assets/photos/thumb/$1'));
+const photoAttrs = (photo, fullSize = false) => {
+  const full = pv(photo), src = fullSize ? full : pvs(photo);
+  const fallback = src === full ? 'onerror="this.remove()"' :
+    `data-full-src="${esc(full)}" onerror="this.onerror = () => this.remove(); this.src = this.dataset.fullSrc"`;
+  return `src="${esc(src)}" ${fallback}`;
+};
+// The profile hero and Explore seats both load eagerly. Only the hero needs the full portrait.
+const av = (n, photo, eager) => `<div class="av" style="background:hsl(${hue(n)} 60% 28%)" aria-hidden="true">${initials(n)}${photo ? `<img ${photoAttrs(photo, eager && !onExplore())} alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ph')">` : ''}</div>`;
 const app = document.getElementById('app'), q = document.getElementById('q'), tip = document.getElementById('tip');
 
 /* icons: one set on a 24px grid with 2px round strokes (assets/icons has the brand mark). Status: gavel, hourglass, check, nothing found, not yet checked */
@@ -39,4 +47,4 @@ const opt = (v, label, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}
 const meaning = () => `<section class="howto" aria-labelledby="mH"><h2 id="mH">${t('meaningH')}</h2><p>${t('meaningS')}</p>
   <ul class="meaning">${TRACKS.map(([k, l]) => `<li>${trChip(k, l)}<span>${esc(t('m_' + k))}</span></li>`).join('')}</ul></section>`;
 
-export { app, av, distBar, trCounts, distLabel, ico, initials, meaning, opt, pcard, pv, q, sub, tip, tkHtml, trChips };
+export { app, av, distBar, photoAttrs, trChip, trCounts, distLabel, ico, initials, meaning, opt, pcard, pv, q, sub, tip, tkHtml, trChips };

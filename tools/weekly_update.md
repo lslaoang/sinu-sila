@@ -56,6 +56,7 @@ If neither browser can open the site, skip this step and say so in the report.
    - a REMOVED id has entries in `data/cases.json` or `data/pulitiklan.json` (they would be orphaned), or
    - the member count is outside 300–330.
    Party and bloc CHANGED lines are normal (members switch parties); list them in the report.
+4. After photos change, run `python3 tools/make_thumbs.py` to refresh `assets/photos/thumb/`.
 
 ## 2b. SALN totals
 `python3 tools/import_saln.py` re-reads BetterGov's SALN Tracker. Publish `data/saln.json` if it changed and
@@ -113,6 +114,9 @@ Do **not** edit `data/cases.json`.
 Before publishing, run `node tools/smoke_test.mjs` from the repository root with Node 22+ and Google Chrome installed. Set `CHROME` to the browser executable if it is outside the default macOS location. The script checks the main routes and sample profiles at desktop and mobile sizes and loads the home page in all eight languages. Publish only after the script exits 0. If it fails, use the per-page reasons to diagnose the problem and rerun it.
 
 ## 5. Publish (only the files that changed)
+
+The photo sync uploads `assets/photos/thumb/` with the same content type and cache flags as the full photos.
+
 ```bash
 B=s3://sino-sila-773994910221
 git status --short data assets            # see what changed

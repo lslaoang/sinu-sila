@@ -4,7 +4,7 @@ import { districts, everyone, findAll, lastName, partylist, places } from './ros
 import { state } from './state.mjs';
 import { clean, esc } from './text.mjs';
 import { homeCombo } from './search.mjs';
-import { app, ico, initials, meaning, opt, pcard, pv } from './ui.mjs';
+import { app, ico, initials, meaning, opt, pcard, photoAttrs } from './ui.mjs';
 
 let place = (() => { try { return localStorage.getItem('place') || ''; } catch { return ''; } })();
 
@@ -21,20 +21,21 @@ function home() {
           <div id="hqd" class="qd" role="listbox" aria-label="${esc(t('qSugAl'))}" hidden></div><div id="hqEmpty" class="qempty" aria-hidden="true" hidden></div><div id="hqStatus" class="sr" role="status"></div></div>
         <label class="bigsel"><span class="sr">${t('where')}</span><select id="placeSel">${opt('', t('pickPlace'), !place)}${places().map(p => opt(p, p, p === place)).join('')}</select></label></div>
       <p class="try"><span class="sr">${t('tryL')}</span>${['Pampanga', 'Quezon City', 'Risa Hontiveros', 'Akbayan'].map(x => `<button type="button" data-try="${esc(x)}">${esc(x)}</button>`).join('')}</p>
-      <div class="out" id="homeOut" aria-live="polite"></div>
+      <div class="out" id="homeOut"></div>
       <nav class="trio" aria-label="${esc(t('browse'))}">
         ${fig('#senado', data.length, t('bSen'), t('bSenS2'))}${fig('#kamara', districts().length, t('bHouse'), t('bHouseS2'))}${fig('#party-list', plm.length, t('bPL'), t('bPLS2', groupsN))}</nav>
       <p class="asof">${t('gMembers')} ${fmtDay(membersAsOf())} · ${t('gCases')} ${fmtDay(casesAsOf())}</p>
       <a class="newbar" href="#bago"><span class="pill">${lang === 'en' ? 'New' : t('newPill')}</span> ${t('newBar')} <b>${t('newSee')} →</b></a></section>
     <section class="out faces" aria-labelledby="fH"><div class="shead"><h2 id="fH">${t('facesH', data.length)}</h2><a href="#senado">${t('facesAll')} →</a></div>
-      <ul>${[...data].sort((a, b) => lastName(a).localeCompare(lastName(b))).map((o, _, all) => `<li><a href="#${esc(o.id)}" aria-label="${esc(clean(o.name))}"><span class="ph">${o.photo ? `<img src="${esc(pv(o.photo))}" alt="" loading="lazy">` : `<span class="ini" aria-hidden="true">${initials(o.name)}</span>`}</span><small aria-hidden="true">${all.filter(x => lastName(x) === lastName(o)).length > 1 ? esc(clean(o.name)[0]) + '. ' : ''}${esc(lastName(o))}</small></a></li>`).join('')}</ul></section>
+      <ul>${[...data].sort((a, b) => lastName(a).localeCompare(lastName(b))).map((o, _, all) => `<li><a href="#${esc(o.id)}" aria-label="${esc(clean(o.name))}"><span class="ph"><span class="ini" aria-hidden="true">${initials(o.name)}</span>${o.photo ? `<img ${photoAttrs(o.photo)} alt="" loading="lazy" onload="this.previousElementSibling.hidden = true">` : ''}</span><small aria-hidden="true">${all.filter(x => lastName(x) === lastName(o)).length > 1 ? esc(clean(o.name)[0]) + '. ' : ''}${esc(lastName(o))}</small></a></li>`).join('')}</ul></section>
     ${meaning()}
     <section class="vows" aria-label="${esc(t('vowsAl'))}">${[['source', 'v1'], ['fair', 'v2'], ['open', 'v3']].map(([i, k]) => `
       <div><span class="vi">${ico(i, 22)}</span><h3>${t(k + 'k')}</h3><p>${t(k)}</p></div>`).join('')}</section>`;
   homeOut(); homeCombo(homeOut);
 }
+const say = el => { const s = document.getElementById('hqStatus'), h = el.querySelector('h2'); if (s) s.textContent = h ? h.textContent : ''; };   // one short line for screen readers, not the whole list
 function homeOut() {
-  const el = document.getElementById('homeOut'); if (!el) return;
+  const el = document.getElementById('homeOut'); if (!el) return; queueMicrotask(() => say(el));
   const qq = state.q.trim().toLowerCase();
   const pm = qq && (places().find(p => p.toLowerCase() === qq) || (qq.length > 2 && places().filter(p => p.toLowerCase().startsWith(qq)).length === 1 ? places().find(p => p.toLowerCase().startsWith(qq)) : null));
   if (pm) { el.innerHTML = placeView(pm); return; }   // "Pampanga", "quezon c…": same answer as picking it in the dropdown

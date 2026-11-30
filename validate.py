@@ -1,6 +1,8 @@
 """Fail the build if any record lacks a source link. Run: python3 validate.py"""
 import json, os, sys
 
+from tools.translation_review import draft_issue, source_text
+
 TYPES = {"bill", "vote", "saln", "campaign_finance", "audit", "case", "appointment", "membership"}
 REC = {"type", "title", "date", "source_url", "retrieved"}
 errors = []
@@ -165,15 +167,17 @@ if os.path.exists("data/district_places.json"):
     for k, v in json.load(open("data/district_places.json"))["districts"].items():
         if k not in hids: errors.append(f"district_places.json: unknown id {k}")
         if not v.get("places") or not all(isinstance(x, str) and len(x) > 2 for x in v["places"]): errors.append(f"district_places.json {k}: bad places")
-# draft translations: every value is text, placeholders and <mark> are kept
-import glob as _g
-for f in _g.glob("i18n/*.json"):
-    d = json.load(open(f))
-    for k, v in d.items():
-        if k == "_meta": continue
-        if not isinstance(v, str) or not v.strip(): errors.append(f"{f}: {k} is not text")
-        elif v.count("<mark>") != v.count("</mark>"): errors.append(f"{f}: {k} has an unclosed <mark>")
-        elif any(f"{{{i}}}" in v for i in range(4)) and k in ("title", "h1", "lede"): errors.append(f"{f}: {k} has a placeholder")
+# draft translations: known keys with the same placeholders and HTML tags as Filipino
+filipino = source_text()["fil"]
+for f in glob.glob("i18n/*.json"):
+    with open(f, encoding="utf-8") as file:
+        draft = json.load(file)
+    for key, value in draft.items():
+        if key == "_meta":
+            continue
+        issue = draft_issue(filipino, key, value)
+        if issue:
+            errors.append(f"{f}: {key}: {issue}")
 # per-term bill counts: known ids, [filed, passed, law] with law <= passed <= filed
 if os.path.exists("data/billterms.json"):
     for k, v in json.load(open("data/billterms.json"))["people"].items():

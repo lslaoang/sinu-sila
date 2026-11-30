@@ -33,9 +33,11 @@ For data updates, upload the changed files under `data/` with `application/json`
 the [weekly update runbook](../tools/weekly_update.md) for data and image uploads.
 
 Pages, styles, scripts and data use `max-age=300` (five minutes). Images use `max-age=86400` (a day). Keep the
-`--cache-control` flags on every upload. Photo links carry `?v=PHOTO_V` (set in `assets/js/ui.mjs`). When photos are
-replaced under the same file names, bump `PHOTO_V` so every browser downloads them again. New members' photos have new
-names and need no bump.
+`--cache-control` flags on every upload. After photos change, run `python3 tools/make_thumbs.py` (requires Pillow).
+Upload `assets/photos/thumb/` with the photos using `image/webp` and `--cache-control "public, max-age=86400"`.
+The recursive photo sync in the weekly runbook includes thumbnails. Photo and thumbnail links carry `?v=PHOTO_V`
+(set in `assets/js/ui.mjs`). When photos are replaced under the same file names, bump `PHOTO_V` so every browser
+downloads them again. New members' photos have new names and need no bump.
 
 For staging, use `s3://sino-sila-773994910221/staging` as the destination prefix. Publish the assets, data,
 translations and web manifest under that prefix, keeping the same relative paths and content types. Add

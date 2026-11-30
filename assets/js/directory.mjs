@@ -141,7 +141,7 @@ function updateAll() {
   document.querySelectorAll('.seat').forEach(s => s.classList.toggle('dim', !vis.has(s.dataset.id)));
   document.getElementById('hemi')?.classList.toggle('trk', state.lens === 'track');
   layoutSeats(); updateInfo(); updateWall(); updateHouse(); updatePL();
-  document.querySelectorAll('[data-lens]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lens === state.lens));
+  document.querySelectorAll('button[data-lens]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lens === state.lens));
   document.querySelectorAll('[data-tr]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tr === state.sel));
   document.querySelectorAll('[data-ch]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ch === state.ch));
   const pool = state.ch === 'senate' ? data : state.ch === 'house' ? house.filter(o => o.kind !== 'party-list') : state.ch === 'partylist' ? house.filter(o => o.kind === 'party-list') : everyone();
@@ -186,15 +186,19 @@ const caseLink = () => `<div class="rkn"><a class="cslnk" href="#mga-kaso">${t('
 /* two views of the same chamber: the lawmakers (court-case record) or their bills (topics and ranking) */
 const views = () => `<div class="seg seg2 vtabs" role="group" aria-label="${esc(t('vtAl'))}">${[['people', t('vtPeople')], ['bills', t('vtBills')]].map(([k, l]) => `<button type="button" data-view="${k}" aria-pressed="${(state.view || 'people') === k}">${l}</button>`).join('')}</div>`;
 const sortBills = ch => pick('rkSel', t('rkL'), RANKS.slice(1).map(([k]) => opt(k, t('srt', rkCol(k, ch)), state.rank === k)).join(''));
+/* most first / fewest first: the column headers flip it too, but they are hidden on phones */
+const dirSel = () => pick('rdSel', t('rkDirAl'), opt('desc', t('rkMost'), state.rdir !== 'asc') + opt('asc', t('rkFewest'), state.rdir === 'asc'));
 const billsView = (ch, fields) => { if (!state.rank) state.rank = 'filed';
-  return `${ch ? `<section class="topics" id="paksa" aria-labelledby="tpH"></section><h2 class="rkh">${t('rkH')}</h2>` : ''}${pickers(fields.length > 1 ? 'p5' : 'p3', fields.join('') + sortBills(ch || 'house') + termSel())}${billNote(ch || 'house')}`; };
+  return `${ch ? `<section class="topics" id="paksa" aria-labelledby="tpH"></section><h2 class="rkh">${t('rkH')}</h2>` : ''}${pickers('p4', fields.join('') + sortBills(ch || 'house') + dirSel() + termSel())}${billNote(ch || 'house')}`; };
 /* a 3D pie: the top face of a tilted disc cut into slices, with a darker wall where a slice faces the reader.
    ponytail: 3D tilt makes front slices look larger than they are; the legend beside it carries every exact count and share. */
 const top8 = ts => { const top = ts.slice(0, 7), rest = ts.slice(7).reduce((n, [, c]) => n + c, 0); return rest ? [...top, [t('tpOther'), rest]] : top; };
 function pie3d(rows) {
   const total = rows.reduce((n, [, c]) => n + c, 0) || 1, cx = 160, cy = 100, rx = 150, ry = 86, d = 26;
   const P = (a, dy = 0) => `${(cx + rx * Math.cos(a)).toFixed(2)},${(cy + dy + ry * Math.sin(a)).toFixed(2)}`;
-  let a0 = -Math.PI / 2; const sl = rows.map(([l, c], i) => { const a1 = a0 + 2 * Math.PI * c / total, r = {l, c, i, a0, a1, pct: Math.round(100 * c / total), fill: l === t('tpOther') ? 'var(--co)' : `var(--c${i + 1})`}; a0 = a1; return r; });
+  let a0 = -Math.PI / 2; const sl = rows.map(([l, c], i) => { const a1 = a0 + 2 * Math.PI * c / total, r = {l, c, i, a0, a1, pct: 0, fill: l === t('tpOther') ? 'var(--co)' : `var(--c${i + 1})`}; a0 = a1; return r; });
+  { const raw = sl.map(r => 100 * r.c / total); sl.forEach((r, i) => r.pct = Math.floor(raw[i]));   // largest remainder: the shares add up to exactly 100
+    let left = 100 - sl.reduce((n, r) => n + r.pct, 0); [...sl.keys()].sort((a, b) => (raw[b] % 1) - (raw[a] % 1)).forEach(i => { if (left > 0) { sl[i].pct++; left--; } }); }
   const wall = r => { const s = Math.max(r.a0, 0), e = Math.min(r.a1, Math.PI); if (e <= s) return '';   // only the front half (0..π) shows its side
     const p = `M${P(s)} A${rx},${ry} 0 0 1 ${P(e)} L${P(e, d)} A${rx},${ry} 0 0 0 ${P(s, d)}Z`;
     return `<path d="${p}" fill="${r.fill}"/><path d="${p}" class="shade"/>`; };
