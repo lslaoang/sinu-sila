@@ -1,3 +1,4 @@
+import { townsMatching } from './local.mjs';
 import { t } from './locale.mjs';
 import { everyone, findAll, fold, places } from './roster.mjs';
 import { onExplore, onHome, state } from './state.mjs';
@@ -14,11 +15,11 @@ function combo(inp, box, empty, status, {active = () => true, pick, enterNone = 
     box.hidden = empty.hidden = true; qi = -1; status.textContent = ''; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); };
   const draw = () => {
     const v = inp.value.trim(); if (!v || !active()) return close();
-    const hits = findAll(everyone(), v), pl = places().filter(p => fold(p).includes(fold(v))).slice(0, 3); qn = hits.length + pl.length;
+    const hits = findAll(everyone(), v), pl = places().filter(p => fold(p).includes(fold(v))).slice(0, 3), tw = townsMatching(v, 4); qn = hits.length + pl.length + tw.length;
     const grp = (h, xs) => xs.length ? `<div role="group" aria-label="${esc(h)}"><div class="qh" aria-hidden="true">${esc(h)}</div>${xs.join('')}</div>` : '';
     const row = o => `<div role="option" aria-selected="false" class="qo" data-href="#${esc(o.id)}">${av(o.name, o.photo)}<span><b>${esc(clean(o.name))}</b><small>${esc(sub(o))}</small></span></div>`;
     const sen = hits.filter(o => o.body !== 'house').slice(0, 4), hd = hits.filter(o => o.body === 'house' && o.kind !== 'party-list').slice(0, 4), pls = hits.filter(o => o.kind === 'party-list').slice(0, 3);
-    box.innerHTML = grp(t('qPlaces'), pl.map(p => `<div role="option" aria-selected="false" class="qo" data-place="${esc(p)}"><span class="qp" aria-hidden="true">${pin}</span><span><b>${esc(p)}</b><small>${esc(t('qPlaceS'))}</small></span></div>`))
+    box.innerHTML = grp(t('qPlaces'), tw.map(x => `<div role="option" aria-selected="false" class="qo" data-town="${esc(x.value)}"><span class="qp" aria-hidden="true">${pin}</span><span><b>${esc(x.label)}</b><small>${esc(t('qTownS'))}</small></span></div>`).concat(pl.map(p => `<div role="option" aria-selected="false" class="qo" data-place="${esc(p)}"><span class="qp" aria-hidden="true">${pin}</span><span><b>${esc(p)}</b><small>${esc(t('qPlaceS'))}</small></span></div>`)))
       + grp(t('bSen'), sen.map(row)) + grp(t('bHouse'), hd.map(row)) + grp(t('bPL'), pls.map(row))
       + (hits.length > sen.length + hd.length + pls.length ? `<div role="option" aria-selected="false" class="qo qall" data-all>${t('qAll', hits.length)}</div>` : '');
     qopts = [...box.querySelectorAll('.qo')]; qopts.forEach((e, i) => e.id = `${inp.id}-o${i}`); qi = -1;
@@ -57,10 +58,10 @@ function takeHomeSearchFocus() {
   return shouldFocus;
 }
 const toHome = () => { state.q = q.value.trim(); qToHome = true; location.hash = ''; };
-function initSearch(onExploreInput) {
+function initSearch(onExploreInput, onTown) {
   header = combo(q, document.getElementById('qd'), document.getElementById('qEmpty'), document.getElementById('qStatus'), {
     active: () => !onHome() && !onExplore() && !document.body.classList.contains('dirpage'),
-    pick: d => { if (d.href) { q.value = state.q = ''; location.hash = d.href; return; } if (d.place) q.value = d.place; toHome(); },
+    pick: d => { if (d.href) { q.value = state.q = ''; location.hash = d.href; return; } if (d.town) { q.value = state.q = ''; return onTown(d.town); } if (d.place) q.value = d.place; toHome(); },
     enterNone: () => { if (q.value.trim()) toHome(); } });
   q.addEventListener('input', () => { state.q = q.value; if (onExplore()) return onExploreInput(); header.draw(); });
   addEventListener('keydown', e => { if (e.code !== 'Slash' || !e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
@@ -69,10 +70,11 @@ function initSearch(onExploreInput) {
 }
 
 /* home search: predictions while typing; a pick opens the lawmaker or the place, Enter shows every result below */
-function homeCombo(showResults) {
+function homeCombo(showResults, onTown) {
   const hq = document.getElementById('hq'); if (!hq) return;
   const c = combo(hq, document.getElementById('hqd'), document.getElementById('hqEmpty'), document.getElementById('hqStatus'), {
     pick: d => { if (d.href) { hq.value = q.value = state.q = ''; location.hash = d.href; return; }
+      if (d.town) { hq.value = q.value = state.q = ''; return onTown(d.town); }
       if (d.place) hq.value = q.value = state.q = d.place;
       showResults(); },
     enterNone: showResults });

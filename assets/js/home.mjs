@@ -1,38 +1,36 @@
-import { casesAsOf, data, house, membersAsOf } from './data.mjs';
+import { casesAsOf, data, membersAsOf } from './data.mjs';
 import { fmtDay, t } from './locale.mjs';
-import { districts, everyone, findAll, lastName, partylist, places } from './roster.mjs';
+import { districts, everyone, findAll, partylist, places } from './roster.mjs';
 import { state } from './state.mjs';
 import { clean, esc } from './text.mjs';
 import { homeCombo } from './search.mjs';
-import { app, ico, initials, meaning, opt, pcard, photoAttrs } from './ui.mjs';
+import { tiers, townsMatching } from './local.mjs';
+import { app, ico, pcard } from './ui.mjs';
 
-let place = (() => { try { return localStorage.getItem('place') || ''; } catch { return ''; } })();
+let place = (() => { try { return (localStorage.getItem('town') || '').includes('/') ? localStorage.getItem('town') : ''; } catch { return ''; } })();
 
-const fig = (href, n, name, sub) => `<a href="${href}"><b class="num">${n}</b><span>${name}</span><small>${sub}</small></a>`;
+const tile = (href, i, h, s) => `<a href="${href}"><span class="ti">${ico(i, 30)}</span><span><b>${h}</b><small>${s}</small></span><span class="ta" aria-hidden="true">→</span></a>`;
 
-/* one centred axis: heading, one row of two lookups, three equal figures that are also the way in, then centred sections */
+/* landing (design from the Codex mockup): text and one town box on the left, the picture on the right; the chosen town's
+   three tiers open under it; then the four ways into the records and the sourcing promise */
 function home() {
-  const plm = partylist(), groupsN = new Set(plm.map(o => o.party)).size;
-  app.innerHTML = `<section class="hero2" aria-labelledby="h1">
-      <p class="kick">${t('kicker')}</p><h1 class="big" id="h1">${t('h1')}</h1><p class="lede">${esc(t('lede'))}</p>
-      <div class="pair">
-        <div class="hsearch" role="search"><label class="sr" for="hq">${t('searchL')}</label>
-          <div class="box">${ico('search', 20)}<input id="hq" type="search" role="combobox" aria-expanded="false" aria-controls="hqd" aria-autocomplete="list" aria-keyshortcuts="Alt+/" value="${esc(state.q)}" placeholder="${esc(t('searchPh'))}" autocomplete="off"></div>
-          <div id="hqd" class="qd" role="listbox" aria-label="${esc(t('qSugAl'))}" hidden></div><div id="hqEmpty" class="qempty" aria-hidden="true" hidden></div><div id="hqStatus" class="sr" role="status"></div></div>
-        <label class="bigsel"><span class="sr">${t('where')}</span><select id="placeSel">${opt('', t('pickPlace'), !place)}${places().map(p => opt(p, p, p === place)).join('')}</select></label></div>
-      <p class="try"><span class="sr">${t('tryL')}</span>${['Pampanga', 'Quezon City', 'Risa Hontiveros', 'Akbayan'].map(x => `<button type="button" data-try="${esc(x)}">${esc(x)}</button>`).join('')}</p>
-      <div class="out" id="homeOut"></div>
-      <nav class="trio" aria-label="${esc(t('browse'))}">
-        ${fig('#senado', data.length, t('bSen'), t('bSenS2'))}${fig('#kamara', districts().length, t('bHouse'), t('bHouseS2'))}${fig('#party-list', plm.length, t('bPL'), t('bPLS2', groupsN))}</nav>
-      <p class="asof">${t('gMembers')} ${fmtDay(membersAsOf())} · ${t('gCases')} ${fmtDay(casesAsOf())}</p>
-      <a class="newbar" href="#bago"><span class="pill">${t('newPill')}</span> ${t('newBar')} <b>${t('newSee')} →</b></a></section>
-    <section class="out faces" aria-labelledby="fH"><div class="shead"><h2 id="fH">${t('facesH', data.length)}</h2><a href="#senado">${t('facesAll')} →</a></div>
-      <ul>${[...data].sort((a, b) => lastName(a).localeCompare(lastName(b))).map((o, _, all) => `<li><a href="#${esc(o.id)}" aria-label="${esc(clean(o.name))}"><span class="ph"><span class="ini" aria-hidden="true">${initials(o.name)}</span>${o.photo ? `<img ${photoAttrs(o.photo)} alt="" loading="lazy" onload="this.previousElementSibling.hidden = true">` : ''}</span><small aria-hidden="true">${all.filter(x => lastName(x) === lastName(o)).length > 1 ? esc(clean(o.name)[0]) + '. ' : ''}${esc(lastName(o))}</small></a></li>`).join('')}</ul></section>
-    ${meaning()}
-    <section class="vows" aria-label="${esc(t('vowsAl'))}">${[['source', 'v1'], ['fair', 'v2'], ['open', 'v3']].map(([i, k]) => `
-      <div><span class="vi">${ico(i, 22)}</span><h3>${t(k + 'k')}</h3><p>${t(k)}</p></div>`).join('')}</section>`;
-  homeOut(); homeCombo(homeOut);
+  app.innerHTML = `<section class="hero3" aria-labelledby="h1"><div class="h3t">
+      <p class="kick">${t('kicker2')}</p><h1 class="big" id="h1">${t('h1v2')}</h1><p class="lede">${esc(t('lede3'))}</p>
+      <div class="hsearch" role="search"><label for="hq">${t('townL')}</label>
+        <div class="findrow"><div class="box">${ico('pin', 20)}<input id="hq" type="search" role="combobox" aria-expanded="false" aria-controls="hqd" aria-autocomplete="list" aria-keyshortcuts="Alt+/" aria-describedby="hqHint" value="${esc(state.q)}" placeholder="${esc(t('townPh'))}" autocomplete="off"></div>
+          <button type="button" class="go" data-f="find">${t('findBtn')} <span aria-hidden="true">→</span></button></div>
+        <div id="hqd" class="qd" role="listbox" aria-label="${esc(t('qSugAl'))}" hidden></div><div id="hqEmpty" class="qempty" aria-hidden="true" hidden></div><div id="hqStatus" class="sr" role="status"></div>
+        <p class="findhint" id="hqHint">${ico('search', 16)} ${t('nameHint')}</p></div></div>
+      <figure class="h3img"><img src="assets/img/home-hero.webp" width="640" height="582" alt="${esc(t('heroAlt'))}" fetchpriority="high"><figcaption>${t('aiNote')}</figcaption></figure></section>
+    <div class="out" id="homeOut"></div>
+    <section class="recs" aria-labelledby="brH"><h2 id="brH">${t('browseH')}</h2>
+      <nav class="rtiles" aria-labelledby="brH">${tile('#pambansa', 'capitol', t('navNat'), t('tNatS'))}${tile('#kongreso', 'seats', t('navCong'), t('tCongS'))}${tile('#lokal', 'pin', t('navLocal'), t('tLocS'))}${tile('#mga-kaso', 'fair', t('tCasesH'), t('tCasesS'))}</nav>
+      <p class="asof">${t('gMembers')} ${fmtDay(membersAsOf())} · ${t('gCases')} ${fmtDay(casesAsOf())} · <a href="#bago">${t('newL')}</a></p></section>
+    <section class="srcband"><div><h2>${t('srcH')}</h2><p>${t('srcS')}</p></div><p class="sl"><a href="#gabay">${t('howH')}</a><button class="lnk" type="button" data-f="report">${t('repB')}</button></p></section>`;
+  homeOut(); homeCombo(homeOut, showTown);
 }
+/* a town picked from search, a result button or the dropdown: remember it and show its three tiers */
+function showTown(v) { selectPlace(v); state.q = ''; const hq = document.getElementById('hq'); if (hq) hq.value = ''; const s = document.getElementById('placeSel'); if (s) s.value = v; homeOut(); }
 const say = el => { const s = document.getElementById('hqStatus'), h = el.querySelector('h2'); if (s) s.textContent = h ? h.textContent : ''; };   // one short line for screen readers, not the whole list
 function homeOut() {
   const el = document.getElementById('homeOut'); if (!el) return; queueMicrotask(() => say(el));
@@ -40,11 +38,15 @@ function homeOut() {
   const pm = qq && (places().find(p => p.toLowerCase() === qq) || (qq.length > 2 && places().filter(p => p.toLowerCase().startsWith(qq)).length === 1 ? places().find(p => p.toLowerCase().startsWith(qq)) : null));
   if (pm) { el.innerHTML = placeView(pm); return; }   // "Pampanga", "quezon c…": same answer as picking it in the dropdown
   if (qq) {
-    const hits = findAll(everyone(), qq).slice(0, 80);
-    el.innerHTML = `<h2>${esc(t('results', hits.length, state.q.trim()))}</h2>` + (hits.length ? `<ul class="pcs">${hits.map(pcard).join('')}</ul>` : `<p class="soon">${t('noResults')}</p>`);
+    const hits = findAll(everyone(), qq).slice(0, 80), tw = townsMatching(qq, 12);
+    if (tw.length === 1 && !hits.length) return showTown(tw[0].value);   // "Tacloban": its one town, straight to the tiers
+    el.innerHTML = (tw.length ? `<h2>${esc(t('townsH'))}</h2><ul class="townl">${tw.map(x => `<li><button type="button" class="chip" data-town="${esc(x.value)}">${esc(x.label)}</button></li>`).join('')}</ul>` : '')
+      + (hits.length || !tw.length ? `<h2>${esc(t('results', hits.length, state.q.trim()))}</h2>` + (hits.length ? `<ul class="pcs">${hits.map(pcard).join('')}</ul>` : `<p class="soon">${t('noResults')}</p>`) : '');
     return;
   }
-  el.innerHTML = place ? placeView(place) : '';
+  if (!place) { el.innerHTML = ''; return; }
+  const want = place; el.setAttribute('aria-busy', 'true');
+  tiers(want).then(h => { if (el.isConnected && want === place && !state.q.trim()) { el.innerHTML = h; el.removeAttribute('aria-busy'); say(el); } });
 }
 function placeView(place) {
   const reps = districts().filter(o => o.place === place).sort((a, b) => (a.district || 0) - (b.district || 0));
@@ -56,7 +58,7 @@ function placeView(place) {
 
 function selectPlace(value) {
   place = value;
-  try { localStorage.setItem('place', value); } catch {}
+  try { localStorage.setItem('town', value); } catch {}
 }
 
 function dropPlace() {
@@ -65,4 +67,4 @@ function dropPlace() {
   if (field) field.value = '';
 }
 
-export { dropPlace, home, homeOut, selectPlace };
+export { dropPlace, home, homeOut, selectPlace, showTown };

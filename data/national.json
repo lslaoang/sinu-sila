@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "note": "President and Vice President, elected 9 May 2022 for 30 June 2022 to 30 June 2028. Votes are the official congressional canvass. Court cases are not yet researched for these two offices.",
+    "sources": [
+      {"title": "2022 Philippine presidential election (Wikipedia, revision 1387980694; results from the congressional canvass)", "url": "https://en.wikipedia.org/w/index.php?oldid=1387980694"},
+      {"title": "Congressional canvass for the 2022 Philippine presidential election (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Congressional_canvass_for_the_2022_Philippine_presidential_election"}
+    ],
+    "retrieved": "2026-12-10"
+  },
+  "people": [
+    {"id": "ferdinand-marcos-jr", "office": "president", "name": "Ferdinand Marcos Jr.", "party": "PFP",
+     "elected": 2022, "votes": 31629783, "share": 58.77, "term_start": "2022-06-30", "term_end": "2028-06-30",
+     "wiki": "https://en.wikipedia.org/wiki/Bongbong_Marcos"},
+    {"id": "sara-duterte", "office": "vice_president", "name": "Sara Duterte", "party": "Lakas",
+     "elected": 2022, "votes": 32208417, "share": 61.53, "term_start": "2022-06-30", "term_end": "2028-06-30",
+     "wiki": "https://en.wikipedia.org/wiki/Sara_Duterte"}
+  ]
+}

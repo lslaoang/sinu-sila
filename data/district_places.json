@@ -1,10 +1,60 @@
 {
  "_meta": {
-  "retrieved": "2026-11-25",
+  "retrieved": "2026-12-10",
   "source": "Wikipedia, each district article's list of towns or barangays (CC BY-SA 4.0)",
-  "note": "Only districts whose DPWH office also serves other districts. Used to say which district a project's title names."
+  "note": "Every House district. Used to say which district a project's title names, and which representative a chosen town has."
  },
  "districts": {
+  "joseph-bernos": {
+   "label": "Abra, Lone District",
+   "places": [
+    "Abra"
+   ],
+   "source": "the district is the whole city"
+  },
+  "dale-corvera": {
+   "label": "Agusan del Norte, Lone District",
+   "places": [
+    "Buenavista",
+    "Cabadbaran",
+    "Carmen",
+    "Jabonga",
+    "Kitcharao",
+    "Las Nieves",
+    "Magallanes",
+    "Nasipit",
+    "Remedios T. Romualdez",
+    "Santiago",
+    "Tubay"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agusan_del_Norte%27s_at-large_congressional_district"
+  },
+  "alfel-bascug": {
+   "label": "Agusan del Sur, 1st District",
+   "places": [
+    "Bayugan",
+    "Esperanza",
+    "Prosperidad",
+    "San Luis",
+    "Sibagat",
+    "Talacogon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agusan_del_Sur%27s_1st_congressional_district"
+  },
+  "eddiebong-plaza": {
+   "label": "Agusan del Sur, 2nd District",
+   "places": [
+    "Bunawan",
+    "La Paz",
+    "Loreto",
+    "Rosario",
+    "San Francisco",
+    "Santa Josefa",
+    "Trento",
+    "Veruela"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Agusan_del_Sur%27s_2nd_congressional_district"
+  },
   "jess-marquez": {
    "label": "Aklan, 1st District",
    "places": [
@@ -34,6 +84,42 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Aklan%27s_2nd_congressional_district"
   },
+  "krisel-lagman": {
+   "label": "Albay, 1st District",
+   "places": [
+    "Bacacay",
+    "Malilipot",
+    "Malinao",
+    "Santo Domingo",
+    "Tabaco",
+    "Tiwi"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Albay%27s_1st_congressional_district"
+  },
+  "caloy-loria": {
+   "label": "Albay, 2nd District",
+   "places": [
+    "Camalig",
+    "Daraga",
+    "Legazpi",
+    "Manito",
+    "Rapu-Rapu"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Albay%27s_2nd_congressional_district"
+  },
+  "adrian-salceda": {
+   "label": "Albay, 3rd District",
+   "places": [
+    "Guinobatan",
+    "Jovellar",
+    "Libon",
+    "Ligao",
+    "Oas",
+    "Pio Duran",
+    "Polangui"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Albay%27s_3rd_congressional_district"
+  },
   "ronaldo-puno": {
    "label": "Antipolo City, 1st District",
    "places": [
@@ -62,6 +148,92 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Antipolo%27s_2nd_congressional_district"
   },
+  "antonio-legarda-jr": {
+   "label": "Antique, Lone District",
+   "places": [
+    "Antique"
+   ],
+   "source": "the district is the whole city"
+  },
+  "eleanor-begtang": {
+   "label": "Apayao, Lone District",
+   "places": [
+    "Apayao"
+   ],
+   "source": "the district is the whole city"
+  },
+  "rommel-t-angara": {
+   "label": "Aurora, Lone District",
+   "places": [
+    "Aurora"
+   ],
+   "source": "the district is the whole city"
+  },
+  "albee-benitez": {
+   "label": "Bacolod City, Lone District",
+   "places": [
+    "Bacolod"
+   ],
+   "source": "the district is the whole city"
+  },
+  "mauricio-domogan": {
+   "label": "Baguio City, Lone District",
+   "places": [
+    "Baguio"
+   ],
+   "source": "the district is the whole city"
+  },
+  "yusop-alano": {
+   "label": "Basilan, Lone District",
+   "places": [
+    "Basilan"
+   ],
+   "source": "the district is the whole city"
+  },
+  "antonino-roman-iii": {
+   "label": "Bataan, 1st District",
+   "places": [
+    "Abucay",
+    "Hermosa",
+    "Orani",
+    "Samal"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bataan%27s_1st_congressional_district"
+  },
+  "albert-garcia": {
+   "label": "Bataan, 2nd District",
+   "places": [
+    "Balanga",
+    "Limay",
+    "Orion",
+    "Pilar"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bataan%27s_2nd_congressional_district"
+  },
+  "maria-angela-garcia": {
+   "label": "Bataan, 3rd District",
+   "places": [
+    "Bagac",
+    "Dinalupihan",
+    "Mariveles",
+    "Morong"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bataan%27s_3rd_congressional_district"
+  },
+  "leandro-leviste": {
+   "label": "Batangas, 1st District",
+   "places": [
+    "Balayan",
+    "Calaca",
+    "Calatagan",
+    "Lemery",
+    "Lian",
+    "Nasugbu",
+    "Taal",
+    "Tuy"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Batangas%27s_1st_congressional_district"
+  },
   "gerville-luistro": {
    "label": "Batangas, 2nd District",
    "places": [
@@ -73,6 +245,24 @@
     "Tingloy"
    ],
    "source": "https://en.wikipedia.org/wiki/Batangas%27s_2nd_congressional_district"
+  },
+  "king-collantes": {
+   "label": "Batangas, 3rd District",
+   "places": [
+    "Agoncillo",
+    "Alitagtag",
+    "Balete",
+    "Cuenca",
+    "Laurel",
+    "Malvar",
+    "Mataasnakahoy",
+    "San Nicolas",
+    "Santa Teresita",
+    "Santo Tomas",
+    "Talisay",
+    "Tanauan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Batangas%27s_3rd_congressional_district"
   },
   "caloy-bolilia": {
    "label": "Batangas, 4th District",
@@ -100,12 +290,138 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Batangas%27s_6th_congressional_district"
   },
+  "eric-yap": {
+   "label": "Benguet, Lone District",
+   "places": [
+    "Benguet"
+   ],
+   "source": "the district is the whole city"
+  },
+  "gerardo-espina-jr": {
+   "label": "Biliran, Lone District",
+   "places": [
+    "Biliran"
+   ],
+   "source": "the district is the whole city"
+  },
   "arman-dimaguila": {
    "label": "City of Biñan, Lone District",
    "places": [
     "Biñan"
    ],
    "source": "https://en.wikipedia.org/wiki/Bi%C3%B1an%27s_at-large_congressional_district"
+  },
+  "john-geesnell-yap": {
+   "label": "Bohol, 1st District",
+   "places": [
+    "Alburquerque",
+    "Antequera",
+    "Baclayon",
+    "Balilihan",
+    "Calape",
+    "Catigbian",
+    "Corella",
+    "Cortes",
+    "Dauis",
+    "Loon",
+    "Maribojoc",
+    "Panglao",
+    "Sikatuna",
+    "Tagbilaran",
+    "Tubigon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bohol%27s_1st_congressional_district"
+  },
+  "vanvan-aumentado": {
+   "label": "Bohol, 2nd District",
+   "places": [
+    "Bien Unido",
+    "Buenavista",
+    "Clarin",
+    "Dagohoy",
+    "Danao",
+    "Getafe",
+    "Inabanga",
+    "President Carlos P. Garcia",
+    "Sagbayan",
+    "San Isidro",
+    "San Miguel",
+    "Talibon",
+    "Trinidad",
+    "Ubay"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bohol%27s_2nd_congressional_district"
+  },
+  "alexie-tutor": {
+   "label": "Bohol, 3rd District",
+   "places": [
+    "Alicia",
+    "Anda",
+    "Batuan",
+    "Bilar",
+    "Candijay",
+    "Carmen",
+    "Dimiao",
+    "Duero",
+    "Garcia Hernandez",
+    "Guindulman",
+    "Jagna",
+    "Lila",
+    "Loay",
+    "Loboc",
+    "Mabini",
+    "Pilar",
+    "Sevilla",
+    "Sierra Bullones",
+    "Valencia"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bohol%27s_3rd_congressional_district"
+  },
+  "jose-manuel-alba": {
+   "label": "Bukidnon, 1st District",
+   "places": [
+    "Baungon",
+    "Libona",
+    "Malitbog",
+    "Manolo Fortich",
+    "Sumilao",
+    "Talakag"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bukidnon%27s_1st_congressional_district"
+  },
+  "jonathan-keith-flores": {
+   "label": "Bukidnon, 2nd District",
+   "places": [
+    "Cabanglasan",
+    "Impasugong",
+    "Lantapan",
+    "Malaybalay",
+    "San Fernando"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bukidnon%27s_2nd_congressional_district"
+  },
+  "audrey-zubiri": {
+   "label": "Bukidnon, 3rd District",
+   "places": [
+    "Damulog",
+    "Dangcagan",
+    "Don Carlos",
+    "Kadingilan",
+    "Kibawe",
+    "Kitaotao",
+    "Maramag",
+    "Quezon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bukidnon%27s_3rd_congressional_district"
+  },
+  "laarni-roque": {
+   "label": "Bukidnon, 4th District",
+   "places": [
+    "Kalilangan",
+    "Pangantucan",
+    "Valencia"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bukidnon%27s_4th_congressional_district"
   },
   "danny-domingo": {
    "label": "Bulacan, 1st District",
@@ -127,6 +443,16 @@
     "Plaridel"
    ],
    "source": "https://en.wikipedia.org/wiki/Bulacan%27s_2nd_congressional_district"
+  },
+  "cholo-violago": {
+   "label": "Bulacan, 3rd District",
+   "places": [
+    "Doña Remedios Trinidad",
+    "San Ildefonso",
+    "San Miguel",
+    "San Rafael"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bulacan%27s_3rd_congressional_district"
   },
   "linabelle-villarica": {
    "label": "Bulacan, 4th District",
@@ -156,12 +482,253 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Bulacan%27s_6th_congressional_district"
   },
+  "jose-aquino-ii": {
+   "label": "Butuan City, Lone District",
+   "places": [
+    "Butuan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Butuan%27s_at-large_congressional_district"
+  },
+  "lordan-suan": {
+   "label": "Cagayan de Oro City, 1st District",
+   "places": [
+    "Baikingon",
+    "Balulang",
+    "Bayabas",
+    "Bayanga",
+    "Besigan",
+    "Bonbon",
+    "Bulua",
+    "Calaanan",
+    "Canitoan",
+    "Carmen",
+    "Dansolihon",
+    "Iponan",
+    "Kauswagan",
+    "Lumbia",
+    "Mambuaya",
+    "Pagalungan",
+    "Pagatpat",
+    "Patag",
+    "Pigsag-an",
+    "San Simon",
+    "Taglimao",
+    "Tagpangi",
+    "Tignapoloan",
+    "Tuburan",
+    "Tumpagon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cagayan_de_Oro%27s_1st_congressional_district"
+  },
+  "rufus-rodriguez": {
+   "label": "Cagayan de Oro City, 2nd District",
+   "places": [
+    "Agusan",
+    "Balubal",
+    "Bugo",
+    "Camaman-an",
+    "Consolacion",
+    "Cugman",
+    "F.S. Catanico",
+    "Gusa",
+    "Indahag",
+    "Lapasan",
+    "Macabalan",
+    "Macasandig",
+    "Nazareth",
+    "Puerto",
+    "Puntod",
+    "Tablon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cagayan_de_Oro%27s_2nd_congressional_district"
+  },
+  "ramon-nolasco": {
+   "label": "Cagayan, 1st District",
+   "places": [
+    "Alcala",
+    "Aparri",
+    "Baggao",
+    "Buguey",
+    "Camalaniugan",
+    "Gattaran",
+    "Gonzaga",
+    "Lal-lo",
+    "Santa Ana",
+    "Santa Teresita"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cagayan%27s_1st_congressional_district"
+  },
+  "baby-alfonso": {
+   "label": "Cagayan, 2nd District",
+   "places": [
+    "Abulug",
+    "Allacapan",
+    "Ballesteros",
+    "Calayan",
+    "Claveria",
+    "Lasam",
+    "Pamplona",
+    "Piat",
+    "Rizal",
+    "Sanchez-Mira",
+    "Santa Praxedes",
+    "Santo Niño"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cagayan%27s_2nd_congressional_district"
+  },
+  "joseph-lara": {
+   "label": "Cagayan, 3rd District",
+   "places": [
+    "Amulung",
+    "Enrile",
+    "Iguig",
+    "Peñablanca",
+    "Solana",
+    "Tuao",
+    "Tuguegarao"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cagayan%27s_3rd_congressional_district"
+  },
   "cha-hernandez": {
    "label": "City of Calamba, Lone District",
    "places": [
     "Calamba"
    ],
    "source": "https://en.wikipedia.org/wiki/Calamba%27s_at-large_congressional_district"
+  },
+  "josefina-tallado": {
+   "label": "Camarines Norte, 1st District",
+   "places": [
+    "Capalonga",
+    "Jose Panganiban",
+    "Labo",
+    "Paracale",
+    "Santa Elena"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Camarines_Norte%27s_1st_congressional_district"
+  },
+  "rosemarie-panotes": {
+   "label": "Camarines Norte, 2nd District",
+   "places": [
+    "Basud",
+    "Daet",
+    "Mercedes",
+    "San Lorenzo Ruiz",
+    "San Vicente",
+    "Talisay",
+    "Vinzons"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Camarines_Norte%27s_2nd_congressional_district"
+  },
+  "hori-horibata": {
+   "label": "Camarines Sur, 1st District",
+   "places": [
+    "Cabusao",
+    "Del Gallego",
+    "Lupi",
+    "Ragay",
+    "Sipocot"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Camarines_Sur%27s_1st_congressional_district"
+  },
+  "luigi-villafuerte": {
+   "label": "Camarines Sur, 2nd District",
+   "places": [
+    "Gainza",
+    "Libmanan",
+    "Milaor",
+    "Minalabac",
+    "Pamplona",
+    "Pasacao",
+    "San Fernando"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Camarines_Sur%27s_2nd_congressional_district"
+  },
+  "nelson-legacion": {
+   "label": "Camarines Sur, 3rd District",
+   "places": [
+    "Bombon",
+    "Calabanga",
+    "Camaligan",
+    "Canaman",
+    "Magarao",
+    "Naga",
+    "Ocampo",
+    "Pili"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Camarines_Sur%27s_3rd_congressional_district"
+  },
+  "arnulf-bryan-fuentebella": {
+   "label": "Camarines Sur, 4th District",
+   "places": [
+    "Caramoan",
+    "Garchitorena",
+    "Goa",
+    "Lagonoy",
+    "Presentacion",
+    "Sagñay",
+    "San Jose",
+    "Siruma",
+    "Tigaon",
+    "Tinambac"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Camarines_Sur%27s_4th_congressional_district"
+  },
+  "miguel-luis-villafuerte": {
+   "label": "Camarines Sur, 5th District",
+   "places": [
+    "Baao",
+    "Balatan",
+    "Bato",
+    "Buhi",
+    "Bula",
+    "Iriga",
+    "Nabua"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Camarines_Sur%27s_5th_congressional_district"
+  },
+  "jurdin-jesus-romualdo": {
+   "label": "Camiguin, Lone District",
+   "places": [
+    "Camiguin"
+   ],
+   "source": "the district is the whole city"
+  },
+  "howard-guintu": {
+   "label": "Capiz, 1st District",
+   "places": [
+    "Maayon",
+    "Panay",
+    "Panitan",
+    "Pilar",
+    "Pontevedra",
+    "President Roxas",
+    "Roxas"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Capiz%27s_1st_congressional_district"
+  },
+  "jane-castro": {
+   "label": "Capiz, 2nd District",
+   "places": [
+    "Cuartero",
+    "Dao",
+    "Dumalag",
+    "Dumarao",
+    "Ivisan",
+    "Jamindan",
+    "Mambusao",
+    "Sapian",
+    "Sigma",
+    "Tapaz"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Capiz%27s_2nd_congressional_district"
+  },
+  "eulogio-rodriguez": {
+   "label": "Catanduanes, Lone District",
+   "places": [
+    "Catanduanes"
+   ],
+   "source": "the district is the whole city"
   },
   "jolo-revilla": {
    "label": "Cavite, 1st District",
@@ -219,6 +786,20 @@
     "Trece Martires"
    ],
    "source": "https://en.wikipedia.org/wiki/Cavite%27s_7th_congressional_district"
+  },
+  "aniela-tolentino": {
+   "label": "Cavite, 8th District",
+   "places": [
+    "Alfonso",
+    "General Emilio Aguinaldo",
+    "Magallanes",
+    "Maragondon",
+    "Mendez",
+    "Naic",
+    "Tagaytay",
+    "Ternate"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cavite%27s_8th_congressional_district"
   },
   "rachel-del-mar": {
    "label": "Cebu City, 1st District",
@@ -307,6 +888,76 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Cebu_City%27s_2nd_congressional_district"
   },
+  "rhea-gullas": {
+   "label": "Cebu, 1st District",
+   "places": [
+    "Carcar",
+    "Minglanilla",
+    "Naga",
+    "San Fernando",
+    "Sibonga",
+    "Talisay"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cebu%27s_1st_congressional_district"
+  },
+  "edsel-galeos": {
+   "label": "Cebu, 2nd District",
+   "places": [
+    "Alcoy",
+    "Argao",
+    "Boljoon",
+    "Dalaguete",
+    "Oslob",
+    "Samboan",
+    "Santander"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cebu%27s_2nd_congressional_district"
+  },
+  "karen-flores-garcia": {
+   "label": "Cebu, 3rd District",
+   "places": [
+    "Aloguinsan",
+    "Asturias",
+    "Balamban",
+    "Barili",
+    "Pinamungajan",
+    "Toledo",
+    "Tuburan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cebu%27s_3rd_congressional_district"
+  },
+  "sun-shimura": {
+   "label": "Cebu, 4th District",
+   "places": [
+    "Bantayan",
+    "Bogo",
+    "Daanbantayan",
+    "Madridejos",
+    "Medellin",
+    "San Remigio",
+    "Santa Fe",
+    "Tabogon",
+    "Tabuelan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cebu%27s_4th_congressional_district"
+  },
+  "duke-frasco": {
+   "label": "Cebu, 5th District",
+   "places": [
+    "Borbon",
+    "Carmen",
+    "Catmon",
+    "Compostela",
+    "Danao",
+    "Liloan",
+    "Pilar",
+    "Poro",
+    "San Francisco",
+    "Sogod",
+    "Tudela"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cebu%27s_5th_congressional_district"
+  },
   "daphne-lagon": {
    "label": "Cebu, 6th District",
    "places": [
@@ -315,12 +966,439 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Cebu%27s_6th_congressional_district"
   },
+  "patricia-calderon": {
+   "label": "Cebu, 7th District",
+   "places": [
+    "Alcantara",
+    "Alegria",
+    "Badian",
+    "Dumanjug",
+    "Ginatilan",
+    "Malabuyoc",
+    "Moalboal",
+    "Ronda"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cebu%27s_7th_congressional_district"
+  },
+  "edwin-cruzado": {
+   "label": "North Cotabato, 1st District",
+   "places": [
+    "Alamada",
+    "Aleosan",
+    "Libungan",
+    "Midsayap",
+    "Pigcawayan",
+    "Pikit"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cotabato%27s_1st_congressional_district"
+  },
+  "rudy-caoagdan": {
+   "label": "North Cotabato, 2nd District",
+   "places": [
+    "Antipas",
+    "Arakan",
+    "Kidapawan",
+    "Magpet",
+    "Makilala",
+    "President Roxas"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cotabato%27s_2nd_congressional_district"
+  },
+  "samantha-santos": {
+   "label": "North Cotabato, 3rd District",
+   "places": [
+    "Banisilan",
+    "Carmen",
+    "Kabacan",
+    "M'lang",
+    "Matalam",
+    "Tulunan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cotabato%27s_3rd_congressional_district"
+  },
+  "paolo-duterte": {
+   "label": "Davao City, 1st District",
+   "places": [
+    "Bago Aplaya",
+    "Bago Gallera",
+    "Baliok",
+    "Bucana",
+    "Catalunan Grande",
+    "Catalunan Pequeño",
+    "Dumoy",
+    "Langub",
+    "Ma-a",
+    "Magtuod",
+    "Matina Aplaya",
+    "Matina Crossing",
+    "Matina Pangi",
+    "Talomo Proper"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Davao_City%27s_1st_congressional_district"
+  },
+  "omar-duterte": {
+   "label": "Davao City, 2nd District",
+   "places": [
+    "Acacia",
+    "Agdao Proper",
+    "Alejandra Navarro",
+    "Alfonso Angliongto Sr",
+    "Buhangin Proper",
+    "Bunawan Proper",
+    "Cabantian",
+    "Callawa",
+    "Centro",
+    "Colosas",
+    "Communal",
+    "Fatima",
+    "Gatungan",
+    "Gov. Paciano Bangoy",
+    "Gov. Vicente Duterte",
+    "Ilang",
+    "Indangan",
+    "Kap. Tomas Monteverde",
+    "Lapu-Lapu",
+    "Leon Garcia",
+    "Lumiad",
+    "Mabuhay",
+    "Mahayag",
+    "Malabog",
+    "Mandug",
+    "Mapula",
+    "Mudiang",
+    "Pampanga",
+    "Panacan",
+    "Panalum",
+    "Pandaitan",
+    "Paquibato Proper",
+    "Paradise Embak",
+    "Rafael Castillo",
+    "Salapawan",
+    "San Antonio",
+    "San Isidro",
+    "Sasa",
+    "Sumimao",
+    "Tapak",
+    "Tibungco",
+    "Tigatto",
+    "Ubalde",
+    "Vicente Hizon Sr",
+    "Waan",
+    "Wilfredo Aquino"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Davao_City%27s_2nd_congressional_district"
+  },
+  "isidro-ungab": {
+   "label": "Davao City, 3rd District",
+   "places": [
+    "Baguio",
+    "Calinan",
+    "Marilog",
+    "Toril",
+    "Tugbok"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Davao_City%27s_3rd_congressional_district"
+  },
+  "claude-bautista": {
+   "label": "Davao Occidental, Lone District",
+   "places": [
+    "Davao Occidental"
+   ],
+   "source": "the district is the whole city"
+  },
+  "nelson-dayanghirang-jr": {
+   "label": "Davao Oriental, 1st District",
+   "places": [
+    "Baganga",
+    "Boston",
+    "Caraga",
+    "Cateel",
+    "Manay",
+    "Tarragona"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Davao_Oriental%27s_1st_congressional_district"
+  },
+  "cheeno-almario": {
+   "label": "Davao Oriental, 2nd District",
+   "places": [
+    "Banaybanay",
+    "Governor Generoso",
+    "Lupon",
+    "Mati",
+    "San Isidro"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Davao_Oriental%27s_2nd_congressional_district"
+  },
+  "maricar-zamora": {
+   "label": "Davao de Oro, 1st District",
+   "places": [
+    "Compostela",
+    "Maragusan",
+    "Monkayo",
+    "Montevista",
+    "New Bataan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Davao_de_Oro%27s_1st_congressional_district"
+  },
+  "jhong-ceniza": {
+   "label": "Davao de Oro, 2nd District",
+   "places": [
+    "Laak",
+    "Mabini",
+    "Maco",
+    "Mawab",
+    "Nabunturan",
+    "Pantukan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Davao_de_Oro%27s_2nd_congressional_district"
+  },
+  "de-carlo-uy": {
+   "label": "Davao del Norte, 1st District",
+   "places": [
+    "Asuncion",
+    "Kapalong",
+    "New Corella",
+    "San Isidro",
+    "Tagum",
+    "Talaingod"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Davao_del_Norte%27s_1st_congressional_district"
+  },
+  "jose-manuel-lagdameo": {
+   "label": "Davao del Norte, 2nd District",
+   "places": [
+    "Braulio E. Dujali",
+    "Carmen",
+    "Panabo",
+    "Samal",
+    "Santo Tomas"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Davao_del_Norte%27s_2nd_congressional_district"
+  },
+  "john-tracy-cagas": {
+   "label": "Davao del Sur, Lone District",
+   "places": [
+    "Davao del Sur"
+   ],
+   "source": "the district is the whole city"
+  },
+  "kaka-bag-ao": {
+   "label": "Dinagat Islands, Lone District",
+   "places": [
+    "Dinagat Islands"
+   ],
+   "source": "the district is the whole city"
+  },
+  "sheen-gonzales": {
+   "label": "Eastern Samar, Lone District",
+   "places": [
+    "Eastern Samar"
+   ],
+   "source": "the district is the whole city"
+  },
   "shirlyn-banas-nograles": {
    "label": "General Santos City, Lone District",
    "places": [
     "General Santos"
    ],
    "source": "https://en.wikipedia.org/wiki/General_Santos%27s_at-large_congressional_district"
+  },
+  "jc-rahman-nava": {
+   "label": "Guimaras, Lone District",
+   "places": [
+    "Guimaras"
+   ],
+   "source": "the district is the whole city"
+  },
+  "solomon-chungalao": {
+   "label": "Ifugao, Lone District",
+   "places": [
+    "Ifugao"
+   ],
+   "source": "the district is the whole city"
+  },
+  "celso-regencia": {
+   "label": "Iligan City, Lone District",
+   "places": [
+    "Iligan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Iligan%27s_at-large_congressional_district"
+  },
+  "sandro-marcos": {
+   "label": "Ilocos Norte, 1st District",
+   "places": [
+    "Adams",
+    "Bacarra",
+    "Bangui",
+    "Burgos",
+    "Carasi",
+    "Dumalneg",
+    "Laoag",
+    "Pagudpud",
+    "Pasuquin",
+    "Piddig",
+    "Sarrat",
+    "Vintar"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ilocos_Norte%27s_1st_congressional_district"
+  },
+  "angelo-barba": {
+   "label": "Ilocos Norte, 2nd District",
+   "places": [
+    "Badoc",
+    "Banna",
+    "Batac",
+    "Currimao",
+    "Dingras",
+    "Marcos",
+    "Nueva Era",
+    "Paoay",
+    "Pinili",
+    "San Nicolas",
+    "Solsona"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ilocos_Norte%27s_2nd_congressional_district"
+  },
+  "ronald-singson": {
+   "label": "Ilocos Sur, 1st District",
+   "places": [
+    "Bantay",
+    "Cabugao",
+    "Caoayan",
+    "Magsingal",
+    "San Ildefonso",
+    "San Juan",
+    "San Vicente",
+    "Santa Catalina",
+    "Santo Domingo",
+    "Sinait",
+    "Vigan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ilocos_Sur%27s_1st_congressional_district"
+  },
+  "kristine-singson-meehan": {
+   "label": "Ilocos Sur, 2nd District",
+   "places": [
+    "Alilem",
+    "Banayoyo",
+    "Burgos",
+    "Candon",
+    "Cervantes",
+    "Galimuyod",
+    "Gregorio del Pilar",
+    "Lidlidda",
+    "Nagbukel",
+    "Narvacan",
+    "Quirino",
+    "Salcedo",
+    "San Emilio",
+    "San Esteban",
+    "Santa",
+    "Santa Cruz",
+    "Santa Lucia",
+    "Santa Maria",
+    "Santiago",
+    "Sigay",
+    "Sugpon",
+    "Suyo",
+    "Tagudin"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ilocos_Sur%27s_2nd_congressional_district"
+  },
+  "julienne-baronda": {
+   "label": "Iloilo City, Lone District",
+   "places": [
+    "Iloilo"
+   ],
+   "source": "the district is the whole city"
+  },
+  "janette-garin": {
+   "label": "Iloilo, 1st District",
+   "places": [
+    "Guimbal",
+    "Igbaras",
+    "Miagao",
+    "Oton",
+    "San Joaquin",
+    "Tigbauan",
+    "Tubungan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Iloilo%27s_1st_congressional_district"
+  },
+  "kathryn-joyce-gorriceta": {
+   "label": "Iloilo, 2nd District",
+   "places": [
+    "Alimodian",
+    "Leganes",
+    "Leon",
+    "New Lucena",
+    "Pavia",
+    "San Miguel",
+    "Santa Barbara",
+    "Zarraga"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Iloilo%27s_2nd_congressional_district"
+  },
+  "lorenz-defensor": {
+   "label": "Iloilo, 3rd District",
+   "places": [
+    "Badiangan",
+    "Bingawan",
+    "Cabatuan",
+    "Calinog",
+    "Janiuay",
+    "Lambunao",
+    "Maasin",
+    "Mina",
+    "Pototan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Iloilo%27s_3rd_congressional_district"
+  },
+  "ferjenel-biron": {
+   "label": "Iloilo, 4th District",
+   "places": [
+    "Anilao",
+    "Banate",
+    "Barotac Nuevo",
+    "Dingle",
+    "Dueñas",
+    "Dumangas",
+    "Passi",
+    "San Enrique"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Iloilo%27s_4th_congressional_district"
+  },
+  "binky-april-tupas": {
+   "label": "Iloilo, 5th District",
+   "places": [
+    "Ajuy",
+    "Balasan",
+    "Barotac Viejo",
+    "Batad",
+    "Carles",
+    "Concepcion",
+    "Estancia",
+    "Lemery",
+    "San Dionisio",
+    "San Rafael",
+    "Sara"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Iloilo%27s_5th_congressional_district"
+  },
+  "tonypet-albano": {
+   "label": "Isabela, 1st District",
+   "places": [
+    "Cabagan",
+    "Delfin Albano",
+    "Divilacan",
+    "Ilagan",
+    "Maconacon",
+    "San Pablo",
+    "Santa Maria",
+    "Santo Tomas",
+    "Tumauini"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Isabela%27s_1st_congressional_district"
   },
   "ed-christopher-go": {
    "label": "Isabela, 2nd District",
@@ -356,6 +1434,20 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Isabela%27s_4th_congressional_district"
   },
+  "mike-dy-iii": {
+   "label": "Isabela, 5th District",
+   "places": [
+    "Aurora",
+    "Burgos",
+    "Luna",
+    "Mallig",
+    "Quezon",
+    "Quirino",
+    "Roxas",
+    "San Manuel"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Isabela%27s_5th_congressional_district"
+  },
   "bojie-dy": {
    "label": "Isabela, 6th District",
    "places": [
@@ -365,6 +1457,45 @@
     "San Isidro"
    ],
    "source": "https://en.wikipedia.org/wiki/Isabela%27s_6th_congressional_district"
+  },
+  "caroline-agyao": {
+   "label": "Kalinga, Lone District",
+   "places": [
+    "Kalinga"
+   ],
+   "source": "the district is the whole city"
+  },
+  "paolo-ortega": {
+   "label": "La Union, 1st District",
+   "places": [
+    "Bacnotan",
+    "Balaoan",
+    "Bangar",
+    "Luna",
+    "San Fernando",
+    "San Gabriel",
+    "San Juan",
+    "Santol",
+    "Sudipen"
+   ],
+   "source": "https://en.wikipedia.org/wiki/La_Union%27s_1st_congressional_district"
+  },
+  "dante-garcia": {
+   "label": "La Union, 2nd District",
+   "places": [
+    "Agoo",
+    "Aringay",
+    "Bagulin",
+    "Bauang",
+    "Burgos",
+    "Caba",
+    "Naguilian",
+    "Pugo",
+    "Rosario",
+    "Santo Tomas",
+    "Tubao"
+   ],
+   "source": "https://en.wikipedia.org/wiki/La_Union%27s_2nd_congressional_district"
   },
   "ann-matibag": {
    "label": "Laguna, 1st District",
@@ -382,6 +1513,127 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Laguna%27s_2nd_congressional_district"
   },
+  "loreto-amante": {
+   "label": "Laguna, 3rd District",
+   "places": [
+    "Alaminos",
+    "Calauan",
+    "Liliw",
+    "Nagcarlan",
+    "Rizal",
+    "San Pablo",
+    "Victoria"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Laguna%27s_3rd_congressional_district"
+  },
+  "benjamin-agarao-jr": {
+   "label": "Laguna, 4th District",
+   "places": [
+    "Cavinti",
+    "Famy",
+    "Kalayaan",
+    "Luisiana",
+    "Lumban",
+    "Mabitac",
+    "Magdalena",
+    "Majayjay",
+    "Paete",
+    "Pagsanjan",
+    "Pakil",
+    "Pangil",
+    "Pila",
+    "Santa Cruz",
+    "Santa Maria",
+    "Siniloan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Laguna%27s_4th_congressional_district"
+  },
+  "imelda-dimaporo": {
+   "label": "Lanao del Norte, 1st District",
+   "places": [
+    "Bacolod",
+    "Balo-i",
+    "Baroy",
+    "Kauswagan",
+    "Kolambugan",
+    "Linamon",
+    "Maigo",
+    "Matungao",
+    "Pantar",
+    "Tagoloan",
+    "Tubod"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lanao_del_Norte%27s_1st_congressional_district"
+  },
+  "aminah-dimaporo": {
+   "label": "Lanao del Norte, 2nd District",
+   "places": [
+    "Kapatagan",
+    "Lala",
+    "Magsaysay",
+    "Munai",
+    "Nunungan",
+    "Pantao Ragat",
+    "Poona Piagapo",
+    "Salvador",
+    "Sapad",
+    "Sultan Naga Dimaporo",
+    "Tangcal"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lanao_del_Norte%27s_2nd_congressional_district"
+  },
+  "zia-alonto-adiong": {
+   "label": "Lanao del Sur, 1st District",
+   "places": [
+    "Amai Manabilang",
+    "Buadiposo-Buntong",
+    "Bubong",
+    "Ditsaan-Ramain",
+    "Kapai",
+    "Lumba-Bayabao",
+    "Maguing",
+    "Marantao",
+    "Marawi",
+    "Masiu",
+    "Mulondo",
+    "Piagapo",
+    "Poona Bayabao",
+    "Saguiaran",
+    "Tagoloan II",
+    "Tamparan",
+    "Taraka",
+    "Wao"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lanao_del_Sur%27s_1st_congressional_district"
+  },
+  "yasser-balindong": {
+   "label": "Lanao del Sur, 2nd District",
+   "places": [
+    "Bacolod-Kalawi",
+    "Balabagan",
+    "Balindong",
+    "Bayang",
+    "Binidayan",
+    "Butig",
+    "Calanogas",
+    "Ganassi",
+    "Kapatagan",
+    "Lumbaca-Unayan",
+    "Lumbatan",
+    "Lumbayanague",
+    "Madalum",
+    "Madamba",
+    "Malabang",
+    "Marogong",
+    "Pagayawan",
+    "Picong",
+    "Pualas",
+    "Sultan Dumalondong",
+    "Tubaran",
+    "Tugaya"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Lanao_del_Sur%27s_2nd_congressional_district"
+  },
   "junard-chan": {
    "label": "Lapu-Lapu City, Lone District",
    "places": [
@@ -395,6 +1647,128 @@
     "Las Piñas"
    ],
    "source": "the district is the whole city"
+  },
+  "martin-romualdez": {
+   "label": "Leyte, 1st District",
+   "places": [
+    "Alangalang",
+    "Babatngon",
+    "Palo",
+    "San Miguel",
+    "Santa Fe",
+    "Tacloban",
+    "Tanauan",
+    "Tolosa"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leyte%27s_1st_congressional_district"
+  },
+  "lolita-javier": {
+   "label": "Leyte, 2nd District",
+   "places": [
+    "Barugo",
+    "Burauen",
+    "Capoocan",
+    "Carigara",
+    "Dagami",
+    "Dulag",
+    "Jaro",
+    "Julita",
+    "La Paz",
+    "MacArthur",
+    "Mayorga",
+    "Pastrana",
+    "Tabontabon",
+    "Tunga"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leyte%27s_2nd_congressional_district"
+  },
+  "anna-veloso-tuazon": {
+   "label": "Leyte, 3rd District",
+   "places": [
+    "Calubian",
+    "Leyte",
+    "San Isidro",
+    "Tabango",
+    "Villaba"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leyte%27s_3rd_congressional_district"
+  },
+  "richard-gomez": {
+   "label": "Leyte, 4th District",
+   "places": [
+    "Albuera",
+    "Isabel",
+    "Kananga",
+    "Matag-ob",
+    "Merida",
+    "Ormoc",
+    "Palompon"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leyte%27s_4th_congressional_district"
+  },
+  "carl-cari": {
+   "label": "Leyte, 5th District",
+   "places": [
+    "Abuyog",
+    "Bato",
+    "Baybay",
+    "Hilongos",
+    "Hindang",
+    "Inopacan",
+    "Javier",
+    "Mahaplag",
+    "Matalom"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leyte%27s_5th_congressional_district"
+  },
+  "dimple-mastura": {
+   "label": "Maguindanao del Norte, Lone District",
+   "places": [
+    "Barira",
+    "Buldon",
+    "Cotabato City",
+    "Datu Blah T. Sinsuat",
+    "Datu Odin Sinsuat",
+    "Kabuntalan",
+    "Matanog",
+    "Northern Kabuntalan",
+    "Parang",
+    "Sultan Kudarat",
+    "Sultan Mastura",
+    "Upi"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maguindanao_del_Norte%27s_at-large_congressional_district"
+  },
+  "esmael-mangudadatu": {
+   "label": "Maguindanao del Sur, Lone District",
+   "places": [
+    "Ampatuan",
+    "Buluan",
+    "Datu Abdullah Sangki",
+    "Datu Anggal Midtimbang",
+    "Datu Hoffer Ampatuan",
+    "Datu Montawal",
+    "Datu Paglas",
+    "Datu Piang",
+    "Datu Salibo",
+    "Datu Saudi Ampatuan",
+    "Datu Unsay",
+    "General Salipada K. Pendatun",
+    "Guindulungan",
+    "Mamasapano",
+    "Mangudadatu",
+    "Pagalungan",
+    "Paglat",
+    "Pandag",
+    "Rajah Buayan",
+    "Shariff Aguak",
+    "Shariff Saydona Mustapha",
+    "Sultan sa Barongis",
+    "Talayan",
+    "Talitay",
+    "Upi"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maguindanao_del_Sur%27s_at-large_congressional_district"
   },
   "monique-lagdameo": {
    "label": "City of Makati, 1st District",
@@ -534,6 +1908,125 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Marikina%27s_2nd_congressional_district"
   },
+  "reynaldo-salvacion": {
+   "label": "Marinduque, Lone District",
+   "places": [
+    "Marinduque"
+   ],
+   "source": "the district is the whole city"
+  },
+  "antonio-kho": {
+   "label": "Masbate, 1st District",
+   "places": [
+    "Batuan",
+    "Claveria",
+    "Monreal",
+    "San Fernando",
+    "San Jacinto",
+    "San Pascual"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Masbate%27s_1st_congressional_district"
+  },
+  "elisa-olga-kho": {
+   "label": "Masbate, 2nd District",
+   "places": [
+    "Aroroy",
+    "Baleno",
+    "Balud",
+    "Mandaon",
+    "Masbate City",
+    "Milagros",
+    "Mobo"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Masbate%27s_2nd_congressional_district"
+  },
+  "wilton-kho": {
+   "label": "Masbate, 3rd District",
+   "places": [
+    "Cataingan",
+    "Cawayan",
+    "Dimasalang",
+    "Esperanza",
+    "Palanas",
+    "Pio V. Corpuz",
+    "Placer",
+    "Uson"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Masbate%27s_3rd_congressional_district"
+  },
+  "jason-almonte": {
+   "label": "Misamis Occidental, 1st District",
+   "places": [
+    "Aloran",
+    "Baliangao",
+    "Calamba",
+    "Concepcion",
+    "Jimenez",
+    "Lopez Jaena",
+    "Oroquieta",
+    "Panaon",
+    "Plaridel",
+    "Sapang Dalaga"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Misamis_Occidental%27s_1st_congressional_district"
+  },
+  "ando-oaminal": {
+   "label": "Misamis Occidental, 2nd District",
+   "places": [
+    "Bonifacio",
+    "Clarin",
+    "Don Victoriano",
+    "Ozamiz",
+    "Sinacaban",
+    "Tangub",
+    "Tudela"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Misamis_Occidental%27s_2nd_congressional_district"
+  },
+  "karen-lagbas": {
+   "label": "Misamis Oriental, 1st District",
+   "places": [
+    "Balingasag",
+    "Balingoan",
+    "Binuangan",
+    "Gingoog",
+    "Kinoguitan",
+    "Lagonglong",
+    "Magsaysay",
+    "Medina",
+    "Salay",
+    "Sugbongcogon",
+    "Talisayan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Misamis_Oriental%27s_1st_congressional_district"
+  },
+  "yevgeny-emano": {
+   "label": "Misamis Oriental, 2nd District",
+   "places": [
+    "Alubijid",
+    "Claveria",
+    "El Salvador",
+    "Gitagum",
+    "Initao",
+    "Jasaan",
+    "Laguindingan",
+    "Libertad",
+    "Lugait",
+    "Manticao",
+    "Naawan",
+    "Opol",
+    "Tagoloan",
+    "Villanueva"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Misamis_Oriental%27s_2nd_congressional_district"
+  },
+  "maximo-dalog-jr": {
+   "label": "Mountain Province, Lone District",
+   "places": [
+    "Mountain Province"
+   ],
+   "source": "the district is the whole city"
+  },
   "jaime-fresnedi": {
    "label": "City of Muntinlupa, Lone District",
    "places": [
@@ -547,6 +2040,17 @@
     "Navotas"
    ],
    "source": "https://en.wikipedia.org/wiki/Navotas%27s_at-large_congressional_district"
+  },
+  "jules-ledesma": {
+   "label": "Negros Occidental, 1st District",
+   "places": [
+    "Calatrava",
+    "Don Salvador Benedicto",
+    "Escalante",
+    "San Carlos",
+    "Toboso"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Negros_Occidental%27s_1st_congressional_district"
   },
   "alfredo-maranon-iii": {
    "label": "Negros Occidental, 2nd District",
@@ -567,6 +2071,121 @@
     "Victorias"
    ],
    "source": "https://en.wikipedia.org/wiki/Negros_Occidental%27s_3rd_congressional_district"
+  },
+  "jeffrey-ferrer": {
+   "label": "Negros Occidental, 4th District",
+   "places": [
+    "Bago",
+    "La Carlota",
+    "Pontevedra",
+    "Pulupandan",
+    "San Enrique",
+    "Valladolid"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Negros_Occidental%27s_4th_congressional_district"
+  },
+  "dino-yulo": {
+   "label": "Negros Occidental, 5th District",
+   "places": [
+    "Binalbagan",
+    "Himamaylan",
+    "Hinigaran",
+    "Isabela",
+    "La Castellana",
+    "Moises Padilla"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Negros_Occidental%27s_5th_congressional_district"
+  },
+  "mercedes-alvarezlansang": {
+   "label": "Negros Occidental, 6th District",
+   "places": [
+    "Candoni",
+    "Cauayan",
+    "Hinoba-an",
+    "Ilog",
+    "Kabankalan",
+    "Sipalay"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Negros_Occidental%27s_6th_congressional_district"
+  },
+  "emmanuel-iway": {
+   "label": "Negros Oriental, 1st District",
+   "places": [
+    "Ayungon",
+    "Bindoy",
+    "Canlaon",
+    "Guihulngan",
+    "Jimalalud",
+    "La Libertad",
+    "Manjuyod",
+    "Tayasan",
+    "Vallehermoso"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Negros_Oriental%27s_1st_congressional_district"
+  },
+  "maisa-sagarbarria": {
+   "label": "Negros Oriental, 2nd District",
+   "places": [
+    "Amlan",
+    "Bais",
+    "Dumaguete",
+    "Mabinay",
+    "Pamplona",
+    "San Jose",
+    "Sibulan",
+    "Tanjay"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Negros_Oriental%27s_2nd_congressional_district"
+  },
+  "janice-degamo": {
+   "label": "Negros Oriental, 3rd District",
+   "places": [
+    "Bacong",
+    "Basay",
+    "Bayawan",
+    "Dauin",
+    "Santa Catalina",
+    "Siaton",
+    "Valencia",
+    "Zamboanguita"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Negros_Oriental%27s_3rd_congressional_district"
+  },
+  "niko-raul-daza": {
+   "label": "Northern Samar, 1st District",
+   "places": [
+    "Allen",
+    "Biri",
+    "Bobon",
+    "Capul",
+    "Catarman",
+    "Lavezares",
+    "Lope de Vega",
+    "Mondragon",
+    "Rosario",
+    "San Antonio",
+    "San Isidro",
+    "San Jose",
+    "San Vicente",
+    "Victoria"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Northern_Samar%27s_1st_congressional_district"
+  },
+  "edwin-ongchuan": {
+   "label": "Northern Samar, 2nd District",
+   "places": [
+    "Catubig",
+    "Gamay",
+    "Laoang",
+    "Lapinig",
+    "Las Navas",
+    "Mapanas",
+    "Palapag",
+    "Pambujan",
+    "San Roque",
+    "Silvino Lobos"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Northern_Samar%27s_2nd_congressional_district"
   },
   "mika-suansing": {
    "label": "Nueva Ecija, 1st District",
@@ -624,6 +2243,110 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Nueva_Ecija%27s_4th_congressional_district"
   },
+  "tim-cayton": {
+   "label": "Nueva Vizcaya, Lone District",
+   "places": [
+    "Nueva Vizcaya"
+   ],
+   "source": "the district is the whole city"
+  },
+  "leody-tarriela": {
+   "label": "Occidental Mindoro, Lone District",
+   "places": [
+    "Occidental Mindoro"
+   ],
+   "source": "the district is the whole city"
+  },
+  "arnan-panaligan": {
+   "label": "Oriental Mindoro, 1st District",
+   "places": [
+    "Baco",
+    "Calapan",
+    "Naujan",
+    "Pola",
+    "Puerto Galera",
+    "San Teodoro",
+    "Socorro",
+    "Victoria"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Oriental_Mindoro%27s_1st_congressional_district"
+  },
+  "alfonso-umali-jr": {
+   "label": "Oriental Mindoro, 2nd District",
+   "places": [
+    "Bansud",
+    "Bongabong",
+    "Bulalacao",
+    "Gloria",
+    "Mansalay",
+    "Pinamalayan",
+    "Roxas"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Oriental_Mindoro%27s_2nd_congressional_district"
+  },
+  "rosalie-salvame": {
+   "label": "Palawan, 1st District",
+   "places": [
+    "Agutaya",
+    "Araceli",
+    "Busuanga",
+    "Cagayancillo",
+    "Coron",
+    "Culion",
+    "Cuyo",
+    "Dumaran",
+    "El Nido",
+    "Kalayaan",
+    "Linapacan",
+    "Magsaysay",
+    "Roxas",
+    "San Vicente",
+    "Taytay"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Palawan%27s_1st_congressional_district"
+  },
+  "jose-alvarez": {
+   "label": "Palawan, 2nd District",
+   "places": [
+    "Balabac",
+    "Bataraza",
+    "Brooke's Point",
+    "Narra",
+    "Quezon",
+    "Rizal",
+    "Sofronio Española"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Palawan%27s_2nd_congressional_district"
+  },
+  "gil-acosta-jr": {
+   "label": "Palawan, 3rd District",
+   "places": [
+    "Aborlan",
+    "Puerto Princesa"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Palawan%27s_3rd_congressional_district"
+  },
+  "carmelo-lazatin-jr": {
+   "label": "Pampanga, 1st District",
+   "places": [
+    "Angeles City",
+    "Mabalacat",
+    "Magalang"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pampanga%27s_1st_congressional_district"
+  },
+  "gloria-macapagal-arroyo": {
+   "label": "Pampanga, 2nd District",
+   "places": [
+    "Floridablanca",
+    "Guagua",
+    "Lubao",
+    "Porac",
+    "Santa Rita",
+    "Sasmuan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pampanga%27s_2nd_congressional_district"
+  },
   "mica-gonzales": {
    "label": "Pampanga, 3rd District",
    "places": [
@@ -649,6 +2372,22 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Pampanga%27s_4th_congressional_district"
   },
+  "arthur-celeste": {
+   "label": "Pangasinan, 1st District",
+   "places": [
+    "Agno",
+    "Alaminos",
+    "Anda",
+    "Bani",
+    "Bolinao",
+    "Burgos",
+    "Dasol",
+    "Infanta",
+    "Mabini",
+    "Sual"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pangasinan%27s_1st_congressional_district"
+  },
   "mark-cojuangco": {
    "label": "Pangasinan, 2nd District",
    "places": [
@@ -662,6 +2401,18 @@
     "Urbiztondo"
    ],
    "source": "https://en.wikipedia.org/wiki/Pangasinan%27s_2nd_congressional_district"
+  },
+  "maria-rachel-arenas": {
+   "label": "Pangasinan, 3rd District",
+   "places": [
+    "Bayambang",
+    "Calasiao",
+    "Malasiqui",
+    "Mapandan",
+    "San Carlos",
+    "Santa Barbara"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pangasinan%27s_3rd_congressional_district"
   },
   "gina-de-venecia": {
    "label": "Pangasinan, 4th District",
@@ -919,6 +2670,78 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Quezon_City%27s_6th_congressional_district"
   },
+  "mark-enverga": {
+   "label": "Quezon, 1st District",
+   "places": [
+    "Burdeos",
+    "General Nakar",
+    "Infanta",
+    "Jomalig",
+    "Lucban",
+    "Mauban",
+    "Pagbilao",
+    "Panukulan",
+    "Patnanungan",
+    "Polillo",
+    "Real",
+    "Sampaloc",
+    "Tayabas"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Quezon%27s_1st_congressional_district"
+  },
+  "david-c-suarez": {
+   "label": "Quezon, 2nd District",
+   "places": [
+    "Candelaria",
+    "Dolores",
+    "Lucena",
+    "San Antonio",
+    "Sariaya",
+    "Tiaong"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Quezon%27s_2nd_congressional_district"
+  },
+  "reynante-arrogancia": {
+   "label": "Quezon, 3rd District",
+   "places": [
+    "Agdangan",
+    "Buenavista",
+    "Catanauan",
+    "General Luna",
+    "Macalelon",
+    "Mulanay",
+    "Padre Burgos",
+    "Pitogo",
+    "San Andres",
+    "San Francisco",
+    "San Narciso",
+    "Unisan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Quezon%27s_3rd_congressional_district"
+  },
+  "keith-micah-tan": {
+   "label": "Quezon, 4th District",
+   "places": [
+    "Alabat",
+    "Atimonan",
+    "Calauag",
+    "Guinayangan",
+    "Gumaca",
+    "Lopez",
+    "Perez",
+    "Plaridel",
+    "Quezon",
+    "Tagkawayan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Quezon%27s_4th_congressional_district"
+  },
+  "midy-cua": {
+   "label": "Quirino, Lone District",
+   "places": [
+    "Quirino"
+   ],
+   "source": "the district is the whole city"
+  },
   "mia-ynares": {
    "label": "Rizal, 1st District",
    "places": [
@@ -956,6 +2779,51 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Rizal%27s_4th_congressional_district"
   },
+  "eleandro-jesus-madrona": {
+   "label": "Romblon, Lone District",
+   "places": [
+    "Romblon"
+   ],
+   "source": "the district is the whole city"
+  },
+  "stephen-james-tan": {
+   "label": "Samar, 1st District",
+   "places": [
+    "Almagro",
+    "Calbayog",
+    "Gandara",
+    "Matuguinao",
+    "Pagsanghan",
+    "San Jorge",
+    "Santa Margarita",
+    "Santo Niño",
+    "Tagapul-an",
+    "Tarangnan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Samar%27s_1st_congressional_district"
+  },
+  "reynolds-michael-tan": {
+   "label": "Samar, 2nd District",
+   "places": [
+    "Basey",
+    "Calbiga",
+    "Catbalogan",
+    "Daram",
+    "Hinabangan",
+    "Jiabong",
+    "Marabut",
+    "Motiong",
+    "Paranas",
+    "Pinabacdao",
+    "San Jose de Buan",
+    "San Sebastian",
+    "Santa Rita",
+    "Talalora",
+    "Villareal",
+    "Zumarraga"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Samar%27s_2nd_congressional_district"
+  },
   "arthur-robes": {
    "label": "City of San Jose del Monte, Lone District",
    "places": [
@@ -976,6 +2844,47 @@
     "Santa Rosa"
    ],
    "source": "https://en.wikipedia.org/wiki/Santa_Rosa%27s_at-large_congressional_district"
+  },
+  "steve-solon": {
+   "label": "Sarangani, Lone District",
+   "places": [
+    "Sarangani"
+   ],
+   "source": "the district is the whole city"
+  },
+  "zaldy-villa": {
+   "label": "Siquijor, Lone District",
+   "places": [
+    "Siquijor"
+   ],
+   "source": "the district is the whole city"
+  },
+  "dette-escudero": {
+   "label": "Sorsogon, 1st District",
+   "places": [
+    "Casiguran",
+    "Castilla",
+    "Donsol",
+    "Magallanes",
+    "Pilar",
+    "Sorsogon City"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sorsogon%27s_1st_congressional_district"
+  },
+  "wowo-fortes": {
+   "label": "Sorsogon, 2nd District",
+   "places": [
+    "Barcelona",
+    "Bulan",
+    "Bulusan",
+    "Gubat",
+    "Irosin",
+    "Juban",
+    "Matnog",
+    "Prieto Diaz",
+    "Santa Magdalena"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sorsogon%27s_2nd_congressional_district"
   },
   "ed-lumayag": {
    "label": "South Cotabato, 1st District",
@@ -1005,6 +2914,156 @@
     "T'boli"
    ],
    "source": "https://en.wikipedia.org/wiki/South_Cotabato%27s_3rd_congressional_district"
+  },
+  "roger-mercado": {
+   "label": "Southern Leyte, 1st District",
+   "places": [
+    "Bontoc",
+    "Limasawa",
+    "Maasin",
+    "Macrohon",
+    "Malitbog",
+    "Padre Burgos",
+    "Tomas Oppus"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Southern_Leyte%27s_1st_congressional_district"
+  },
+  "christopherson-yap": {
+   "label": "Southern Leyte, 2nd District",
+   "places": [
+    "Anahawan",
+    "Hinunangan",
+    "Hinundayan",
+    "Libagon",
+    "Liloan",
+    "Pintuyan",
+    "Saint Bernard",
+    "San Francisco",
+    "San Juan",
+    "San Ricardo",
+    "Silago",
+    "Sogod"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Southern_Leyte%27s_2nd_congressional_district"
+  },
+  "ruth-sakaluran": {
+   "label": "Sultan Kudarat, 1st District",
+   "places": [
+    "Columbio",
+    "Isulan",
+    "Lambayong",
+    "Lutayan",
+    "President Quirino",
+    "Tacurong"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sultan_Kudarat%27s_1st_congressional_district"
+  },
+  "bella-suansing": {
+   "label": "Sultan Kudarat, 2nd District",
+   "places": [
+    "Bagumbayan",
+    "Esperanza",
+    "Kalamansig",
+    "Lebak",
+    "Palimbang",
+    "Senator Ninoy Aquino"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sultan_Kudarat%27s_2nd_congressional_district"
+  },
+  "samier-tan": {
+   "label": "Sulu, 1st District",
+   "places": [
+    "Hadji Panglima Tahil",
+    "Indanan",
+    "Jolo",
+    "Maimbung",
+    "Pangutaran",
+    "Parang",
+    "Patikul",
+    "Talipao"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sulu%27s_1st_congressional_district"
+  },
+  "abdulmunir-arbison": {
+   "label": "Sulu, 2nd District",
+   "places": [
+    "Banguingui",
+    "Kalingalan Caluang",
+    "Lugus",
+    "Luuk",
+    "Old Panamao",
+    "Omar",
+    "Pandami",
+    "Panglima Estino",
+    "Pata",
+    "Siasi",
+    "Tapul"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sulu%27s_2nd_congressional_district"
+  },
+  "francisco-matugas": {
+   "label": "Surigao del Norte, 1st District",
+   "places": [
+    "Burgos",
+    "Dapa",
+    "Del Carmen",
+    "General Luna",
+    "Pilar",
+    "San Benito",
+    "San Isidro",
+    "Santa Monica",
+    "Socorro"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Surigao_del_Norte%27s_1st_congressional_district"
+  },
+  "bernadette-barbers": {
+   "label": "Surigao del Norte, 2nd District",
+   "places": [
+    "Alegria",
+    "Bacuag",
+    "Claver",
+    "Gigaquit",
+    "Mainit",
+    "Malimono",
+    "Placer",
+    "San Francisco",
+    "Sison",
+    "Surigao City",
+    "Tagana-an",
+    "Tubod"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Surigao_del_Norte%27s_2nd_congressional_district"
+  },
+  "romeo-momo": {
+   "label": "Surigao del Sur, 1st District",
+   "places": [
+    "Bayabas",
+    "Cagwait",
+    "Cantilan",
+    "Carmen",
+    "Carrascal",
+    "Cortes",
+    "Lanuza",
+    "Lianga",
+    "Madrid",
+    "Marihatag",
+    "San Agustin",
+    "San Miguel",
+    "Tago",
+    "Tandag"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Surigao_del_Sur%27s_1st_congressional_district"
+  },
+  "alexander-pimentel": {
+   "label": "Surigao del Sur, 2nd District",
+   "places": [
+    "Barobo",
+    "Bislig",
+    "Hinatuan",
+    "Lingig",
+    "Tagbina"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Surigao_del_Sur%27s_2nd_congressional_district"
   },
   "ading-cruz": {
    "label": "Taguig City, Lone District",
@@ -1084,6 +3143,23 @@
    ],
    "source": "https://en.wikipedia.org/wiki/Tarlac%27s_2nd_congressional_district"
   },
+  "bong-rivera": {
+   "label": "Tarlac, 3rd District",
+   "places": [
+    "Bamban",
+    "Capas",
+    "Concepcion",
+    "La Paz"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tarlac%27s_3rd_congressional_district"
+  },
+  "dimszar-sali": {
+   "label": "Tawi-Tawi, Lone District",
+   "places": [
+    "Tawi-Tawi"
+   ],
+   "source": "the district is the whole city"
+  },
   "kenneth-gatchalian": {
    "label": "Valenzuela City, 1st District",
    "places": [
@@ -1128,6 +3204,250 @@
     "Ugong"
    ],
    "source": "https://en.wikipedia.org/wiki/Valenzuela%27s_2nd_congressional_district"
+  },
+  "jay-khonghun": {
+   "label": "Zambales, 1st District",
+   "places": [
+    "Castillejos",
+    "Olongapo",
+    "San Marcelino",
+    "Subic"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zambales%27s_1st_congressional_district"
+  },
+  "doris-maniquiz": {
+   "label": "Zambales, 2nd District",
+   "places": [
+    "Botolan",
+    "Cabangan",
+    "Candelaria",
+    "Iba",
+    "Masinloc",
+    "Palauig",
+    "San Antonio",
+    "San Felipe",
+    "San Narciso",
+    "Santa Cruz"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zambales%27s_2nd_congressional_district"
+  },
+  "kat-chua": {
+   "label": "Zamboanga City, 1st District",
+   "places": [
+    "Ayala",
+    "Bagong Calarian",
+    "Baliwasan",
+    "Baluno",
+    "Cabatangan",
+    "Camino Nuevo",
+    "Campo Islam",
+    "Canelar",
+    "Capisan",
+    "Cawit",
+    "Dulian",
+    "La Paz",
+    "Labuan",
+    "Limpapa",
+    "Maasin",
+    "Malagutay",
+    "Mariki",
+    "Pamucutan",
+    "Pasonanca",
+    "Patalon",
+    "Recodo",
+    "Rio Hondo",
+    "San Jose Cawa-Cawa",
+    "San Jose Gusu",
+    "San Roque",
+    "Santa Barbara",
+    "Santa Maria",
+    "Santo Niño",
+    "Sinubung",
+    "Sinunuc",
+    "Talisayan",
+    "Tulungatung",
+    "Tumaga"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zamboanga_City%27s_1st_congressional_district"
+  },
+  "jerry-perez": {
+   "label": "Zamboanga City, 2nd District",
+   "places": [
+    "Arena Blanco",
+    "Boalan",
+    "Bolong",
+    "Buenavista",
+    "Bunguiao",
+    "Busay",
+    "Cabaluay",
+    "Cacao",
+    "Calabasa",
+    "Culianan",
+    "Curuan",
+    "Dita",
+    "Divisoria",
+    "Dulian",
+    "Guisao",
+    "Guiwan",
+    "Kasanyangan",
+    "Lamisahan",
+    "Landang Gua",
+    "Landang Laum",
+    "Lanzones",
+    "Lapakan",
+    "Latuan",
+    "Licomo",
+    "Limaong",
+    "Lubigan",
+    "Lumayang",
+    "Lumbangan",
+    "Lunzuran",
+    "Mampang",
+    "Manalipa",
+    "Mangusu",
+    "Manicahan",
+    "Mercedes",
+    "Muti",
+    "Pangapuyan",
+    "Panubigan",
+    "Pasilmanta",
+    "Pasobolong",
+    "Putik",
+    "Quiniput",
+    "Salaan",
+    "Sangali",
+    "Santa Catalina",
+    "Sibulao",
+    "Tagasilay",
+    "Taguiti",
+    "Talabaan",
+    "Talon-Talon",
+    "Taluksangay",
+    "Tetuan",
+    "Tictabon",
+    "Tictapul",
+    "Tigbalabag",
+    "Tolosa",
+    "Tugbungan",
+    "Tumalutap",
+    "Tumitus",
+    "Victoria",
+    "Vitali",
+    "Zambowood"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zamboanga_City%27s_2nd_congressional_district"
+  },
+  "marlo-bancoro": {
+   "label": "Zamboanga Sibugay, 1st District",
+   "places": [
+    "Alicia",
+    "Buug",
+    "Diplahan",
+    "Imelda",
+    "Mabuhay",
+    "Malangas",
+    "Olutanga",
+    "Payao",
+    "Talusan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zamboanga_Sibugay%27s_1st_congressional_district"
+  },
+  "marly-hoferhasim": {
+   "label": "Zamboanga Sibugay, 2nd District",
+   "places": [
+    "Ipil",
+    "Kabasalan",
+    "Naga",
+    "Roseller Lim",
+    "Siay",
+    "Titay",
+    "Tungawan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zamboanga_Sibugay%27s_2nd_congressional_district"
+  },
+  "pinpin-uy": {
+   "label": "Zamboanga del Norte, 1st District",
+   "places": [
+    "Dapitan",
+    "La Libertad",
+    "Mutia",
+    "Piñan",
+    "Polanco",
+    "Rizal",
+    "Sergio Osmeña",
+    "Sibutad"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zamboanga_del_Norte%27s_1st_congressional_district"
+  },
+  "irene-labadlabad": {
+   "label": "Zamboanga del Norte, 2nd District",
+   "places": [
+    "Dipolog",
+    "Jose Dalman",
+    "Katipunan",
+    "Manukan",
+    "President Manuel A. Roxas",
+    "Siayan",
+    "Sindangan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zamboanga_del_Norte%27s_2nd_congressional_district"
+  },
+  "ian-amatong": {
+   "label": "Zamboanga del Norte, 3rd District",
+   "places": [
+    "Baliguian",
+    "Godod",
+    "Gutalac",
+    "Kalawit",
+    "Labason",
+    "Leon B. Postigo",
+    "Liloy",
+    "Salug",
+    "Sibuco",
+    "Siocon",
+    "Sirawai",
+    "Tampilisan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zamboanga_del_Norte%27s_3rd_congressional_district"
+  },
+  "joseph-yu": {
+   "label": "Zamboanga del Sur, 1st District",
+   "places": [
+    "Aurora",
+    "Dumingag",
+    "Josefina",
+    "Labangan",
+    "Mahayag",
+    "Midsalip",
+    "Molave",
+    "Pagadian",
+    "Ramon Magsaysay",
+    "Sominot",
+    "Tambulig",
+    "Tukuran"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zamboanga_del_Sur%27s_1st_congressional_district"
+  },
+  "victoria-yu": {
+   "label": "Zamboanga del Sur, 2nd District",
+   "places": [
+    "Bayog",
+    "Dimataling",
+    "Dinas",
+    "Dumalinao",
+    "Guipos",
+    "Kumalarang",
+    "Lakewood",
+    "Lapuyan",
+    "Margosatubig",
+    "Pitogo",
+    "San Miguel",
+    "San Pablo",
+    "Tabina",
+    "Tigbao",
+    "Vincenzo A. Sagun"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Zamboanga_del_Sur%27s_2nd_congressional_district"
   }
  }
 }

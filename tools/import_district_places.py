@@ -1,5 +1,6 @@
-"""Places (towns, cities or barangays) in each House district whose DPWH office also serves other districts.
-Writes data/district_places.json so a profile can tell which district a project in a shared office's list is in.
+"""Places (towns, cities or barangays) in each House district.
+Writes data/district_places.json: a profile uses it to tell which district a project in a shared DPWH office's list is in,
+and the home page to find the representative for a chosen town.
 
   python3 tools/import_district_places.py
 
@@ -51,7 +52,8 @@ def towns(w):
 
 house = {p["id"]: p for p in json.load(open(os.path.join(ROOT, "data/house.json")))["people"]}
 budget = json.load(open(os.path.join(ROOT, "data/budget.json")))["districts"]
-ids = [k for k, v in budget.items() if any(f.get("shared_with") for f in v.get("offices", []))]
+ids = [k for k, p in house.items() if p.get("kind") != "party-list" and p.get("body") == "house"]
+label = lambda i: budget.get(i, {}).get("label") or (f"{house[i]['place']}, {ORD(house[i]['district'])} District" if house[i].get("district") else f"{house[i]['place']} (lone district)")
 out, missing = {}, []
 for i in ids:
     p = house[i]; place = p["place"]
@@ -60,13 +62,13 @@ for i in ids:
     for t in titles:
         w, real = wikitext(t)
         got = towns(w)
-        if got: out[i] = {"label": budget[i]["label"], "places": got, "source": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(real.replace(" ", "_"))}; break
+        if got: out[i] = {"label": label(i), "places": got, "source": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(real.replace(" ", "_"))}; break
     else:
         if p["kind"] == "at-large":   # a lone district is the whole city: its name is the place
-            out[i] = {"label": budget[i]["label"], "places": [place.replace("City of ", "").replace(" City", "")], "source": "the district is the whole city"}
+            out[i] = {"label": label(i), "places": [place.replace("City of ", "").replace(" City", "")], "source": "the district is the whole city"}
         else: missing.append(f"{i} ({budget[i]['label']})")
 meta = {"retrieved": time.strftime("%Y-%m-%d"), "source": "Wikipedia, each district article's list of towns or barangays (CC BY-SA 4.0)",
-        "note": "Only districts whose DPWH office also serves other districts. Used to say which district a project's title names."}
+        "note": "Every House district. Used to say which district a project's title names, and which representative a chosen town has."}
 json.dump({"_meta": meta, "districts": out}, open(os.path.join(ROOT, "data/district_places.json"), "w"), ensure_ascii=False, indent=1)
 print(f"{len(out)} of {len(ids)} districts with a place list")
 for m in missing: print("  no list:", m)

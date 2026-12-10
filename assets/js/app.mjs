@@ -3,7 +3,8 @@ import { casesPage, updateCases } from './cases.mjs';
 import { data, loadRecords } from './data.mjs';
 import { buildGroups, housePage, initSeatTooltip, plPage, senPage, updateAll, updateHouse } from './directory.mjs';
 import { explore } from './explore.mjs';
-import { dropPlace, home, homeOut, selectPlace } from './home.mjs';
+import { dropPlace, home, homeOut, selectPlace, showTown } from './home.mjs';
+import { congressPage, localOut, localPage, nationalPage } from './local.mjs';
 import { guidePage, newsPage, prose } from './information.mjs';
 import { loadTerms } from './legislation.mjs';
 import { initLanguage, lang, t } from './locale.mjs';
@@ -15,7 +16,8 @@ import { hashName, state } from './state.mjs';
 import { clean, esc } from './text.mjs';
 import { app, q, tip } from './ui.mjs';
 
-const PAGES = {'': home, explore, senado: senPage, kamara: housePage, 'party-list': plPage, 'mga-kaso': casesPage, gabay: guidePage, bago: newsPage};
+let localSel = (() => { try { const v = localStorage.getItem('town') || ''; return v.includes('/') ? v : ''; } catch { return ''; } })();
+const PAGES = {'': home, pambansa: () => nationalPage(app), kongreso: () => congressPage(app, localSel), lokal: () => localPage(app, localSel, localOut), explore, senado: senPage, kamara: housePage, 'party-list': plPage, 'mga-kaso': casesPage, gabay: guidePage, bago: newsPage};
 /* each directory keeps its own filters and sort: switching chambers starts fresh, coming back (or Back) restores them */
 const DIRS = ['senado', 'kamara', 'party-list', 'explore'], DIR_KEYS = ['view', 'sel', 'rank', 'rdir', 'rterm', 'hpl', 'hp', 'hs', 'ss', 'ps', 'school', 'leaders', 'sort', 'ch'];
 const dirDefaults = () => ({view: 'people', sel: 'everyone', tr: new Set(ALLTR), rank: '', rdir: 'desc', rterm: 20, hpl: null, hp: null, hs: '', ss: '', ps: '', school: null, leaders: false, sort: 'az', ch: 'all'});
@@ -35,7 +37,11 @@ function route(e) {
   o ? profile(o) : page();
   document.body.classList.toggle('home', page === home);
   document.body.classList.toggle('dirpage', ['senado', 'kamara', 'party-list'].includes(key));   // they have their own search
-  const sec = o ? (o.body === 'house' ? (o.kind === 'party-list' ? 'party-list' : 'kamara') : 'senado') : h;
+  const sec = o || ['senado', 'kamara', 'party-list'].includes(h) ? 'kongreso' : h;   // a lawmaker or a chamber is under Congress
+  /* Congress tab bar (outside #app, so chamber re-renders keep it): on the overview, the chambers and lawmaker profiles */
+  const ctab = o ? (o.body === 'house' ? (o.kind === 'party-list' ? 'party-list' : 'kamara') : 'senado') : ['kongreso', 'senado', 'kamara', 'party-list'].includes(h) ? h : '';
+  const ct = document.getElementById('ctabs'); ct.hidden = !ctab;
+  ct.querySelectorAll('a').forEach(a => a.getAttribute('href') === '#' + ctab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.querySelectorAll('.nav a.lnk').forEach(a => a.getAttribute('href') === '#' + sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = o ? clean(o.name) + ' – Sino Sila?' : page === home ? t('title') : `${app.querySelector('h1')?.textContent || ''} – Sino Sila?`;
   app.removeAttribute('aria-busy'); scrollTo({top: 0, behavior: 'instant'});
@@ -69,6 +75,8 @@ app.onclick = e => {
   if (d.f === 'retry') return load();
   if (d.jump) return jumpTo(d.jump);
   if (d.f === 'hclear') { Object.assign(state, {hs: '', hpl: null, hp: null, sel: 'everyone', tr: new Set(ALLTR)}); housePage(); return document.getElementById('hs')?.focus(); }
+  if (d.f === 'find') { const hq = document.getElementById('hq'); if (!hq.value.trim()) return hq.focus(); return hq.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true})); }   // the button does what Enter does
+  if (d.town) { localSel = d.town; const hq = document.getElementById('hq'); if (hq) hq.value = q.value = ''; return showTown(d.town); }
   if (d.try != null) { const hq = document.getElementById('hq'); hq.value = q.value = state.q = d.try; dropPlace(); hq.dataset.quiet = '1'; hq.focus(); return homeOut(); }
   if (d.f === 'share') { const url = location.href, ti = document.title;
     if (navigator.share) navigator.share({title: ti, url}).catch(() => {}); else navigator.clipboard?.writeText(url).then(() => { b.textContent = t('copied'); setTimeout(() => b.textContent = t('share'), 2000); }); return; }
@@ -91,7 +99,8 @@ app.onclick = e => {
   if (rankFocused) app.querySelector(`.rhead [data-rank="${d.rank}"]`)?.focus();
 };
 app.onchange = e => { const v = e.target.value;
-  if (e.target.id === 'placeSel') { selectPlace(v);   // picking a place replaces any typed search
+  if (e.target.id === 'placeSel' && hashName() === 'lokal') { localSel = v; selectPlace(v); return localOut(v); }
+  if (e.target.id === 'placeSel') { selectPlace(v); localSel = v;   // picking a place replaces any typed search
     state.q = q.value = ''; const hq = document.getElementById('hq'); if (hq) hq.value = ''; return homeOut(); }
   if (e.target.id === 'cchSel') { state.cch = v; return updateCases(); }
   if (e.target.id === 'cstSel') { state.cst = v; return updateCases(); }
@@ -129,7 +138,7 @@ async function load() {
 
 initReportForm();
 initSeatTooltip();
-initSearch(updateAll);
+initSearch(updateAll, v => { localSel = v; selectPlace(v); location.hash = ''; });
 initLanguage(() => { if (data.length) route(); });
 window.addEventListener('hashchange', route);
 load();
