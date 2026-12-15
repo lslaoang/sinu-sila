@@ -15,8 +15,13 @@ async function caPage(app) {
   const C = await loadCa(), el = document.getElementById('caOut'); if (!el) return;
   el.removeAttribute('aria-busy');
   if (!C) { el.innerHTML = `<p class="note">${t('caNone')}</p>`; return; }
-  el.innerHTML = `<section class="ca"><h2>${t('caWhatH')}</h2><ul class="ca-j">${t('caJ').map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+  const roles = ['Chairperson', 'Vice-Chairperson', 'Majority Floor Leader', 'Assistant Majority Floor Leader', 'Minority Floor Leader', 'Assistant Minority Floor Leader', 'Member'], D = t('caRoleD');
+  el.innerHTML = `<section class="ca"><h2>${t('caHowH')}</h2><ol class="ca-how">${t('caHow').map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <p class="note">${t('caHowNote')} <a href="${esc(C._meta.rules)}" target="_blank" rel="noopener">${t('caRules')} ↗</a></p></section>
+    <section class="ca"><h2>${t('caWhatH')}</h2><ul class="ca-j">${t('caJ').map(s => `<li>${esc(s)}</li>`).join('')}</ul>
     <p class="note">${t('caJNote')} <a href="${esc(C._meta.jurisdiction)}" target="_blank" rel="noopener">comappt.gov.ph ↗</a></p></section>
+    <section class="ca"><h2>${t('caRolesH')}</h2><dl class="ca-roles">${roles.map(r => `<div><dt>${esc(t('caRole', r))}</dt><dd>${esc(D[r])}</dd></div>`).join('')}</dl>
+    <p class="note">${t('caRolesNote')}</p></section>
     <section class="ca"><h2>${t('caOff')}</h2>${list(C, C.officers.map(([i]) => i))}</section>
     <section class="ca"><h2>${t('caSen')} <span class="num">${C.senate.length}</span></h2>${list(C, C.senate)}</section>
     <section class="ca"><h2>${t('caHouse')} <span class="num">${C.house.length}</span></h2>${list(C, C.house)}</section>
@@ -26,6 +31,7 @@ async function caPage(app) {
 /* profile: "Commission on Appointments · Vice-Chairperson" for members, nothing for everyone else */
 const showCa = o => loadCa().then(C => { const el = document.getElementById('caBox');
   if (!el || !C || !(C.senate.includes(o.id) || C.house.includes(o.id) || roleOf(C, o.id))) return;
-  el.innerHTML = `<p class="ca-line"><a href="#paghirang">${t('caH')}</a> · ${esc(t('caRole', roleOf(C, o.id) || 'Member'))}</p>`; });
+  const r = roleOf(C, o.id) || 'Member';
+  el.innerHTML = `<p class="ca-line"><a href="#paghirang">${t('caH')}</a> · <b>${esc(t('caRole', r))}</b><br><span>${esc(t('caRoleD')[r])}</span></p>`; });
 
 export { caPage, showCa };

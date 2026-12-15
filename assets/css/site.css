@@ -703,3 +703,7 @@ main#app{min-height:100svh}
 .ca-j{columns:2 18rem;column-gap:2rem;margin:0;padding-left:1.2rem} .ca-j li{margin:0 0 .4rem;break-inside:avoid}
 .ca-note{max-width:44rem;margin:0 auto 2rem;text-align:center;color:var(--mute)} .ca-note a{font-weight:600;white-space:nowrap}
 .ca-line{margin:.5rem 0 0;color:var(--mute)} .ca-line a{font-weight:600}
+.ca-how{margin:0;padding-left:1.4rem;max-width:48rem} .ca-how li{margin:0 0 .6rem;padding-left:.25rem}
+.ca-roles{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.9rem 1.5rem} .ca-roles div{border-left:2px solid var(--line);padding:.1rem 0 .1rem .8rem}
+.ca-roles dt{font-weight:700} .ca-roles dd{margin:.2rem 0 0;color:var(--mute)}
+.ca-line b{color:var(--ink)} .ca-line span{display:inline-block;margin-top:.15rem;max-width:44rem}
