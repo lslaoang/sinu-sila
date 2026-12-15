@@ -1,10 +1,10 @@
 {
  "_meta": {
   "congress": "20th Congress",
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-15",
   "source": "https://senate.gov.ph/legislative-documents/bills",
   "note": "Bills the Senate lists as approved by the President, lapsed into law, consolidated with a law, or enrolled and sent to Malacanang. Roles are the Senate's author / co-author / co-sponsor fields. House bills with no listed senator role are omitted. A Senate bill folded into another bill is not detected unless the Senate marks it so.",
-  "raw_sha": "4dd2d4b007101259d32423aca00f507c57bf459559462a05b617905c59758687"
+  "raw_sha": "7dfd088a3c36553f4de8f8cc134a19ade18600d3b30a3440aa054aa9aca3d8d5"
  },
  "bills": [
   {
@@ -257,6 +257,56 @@
    ],
    "coSponsors": [
     "robinhood-c-padilla"
+   ]
+  },
+  {
+   "no": "SBN-2410",
+   "title": "PRESIDENTIAL MERIT SCHOLARSHIP PROGRAM ACT",
+   "status": "Enrolled copy sent to Malacañang (awaiting signature)",
+   "id": "635623",
+   "author": [
+    "juan-miguel-f-zubiri"
+   ],
+   "coAuthors": [
+    "loren-legarda",
+    "erwin-t-tulfo",
+    "joel-villanueva",
+    "joseph-victor-g-ejercito",
+    "mark-a-villar",
+    "raffy-t-tulfo",
+    "camille-a-villar",
+    "win-gatchalian",
+    "robinhood-c-padilla"
+   ],
+   "coSponsors": [
+    "joseph-victor-g-ejercito",
+    "pia-s-cayetano",
+    "christopher-lawrence-t-go",
+    "juan-miguel-f-zubiri",
+    "mark-a-villar",
+    "robinhood-c-padilla"
+   ]
+  },
+  {
+   "no": "SBN-2423",
+   "title": "BAGONG BALIKBAYAN ACT",
+   "status": "Enrolled copy sent to Malacañang (awaiting signature)",
+   "id": "636234",
+   "author": [
+    "win-gatchalian"
+   ],
+   "coAuthors": [
+    "christopher-lawrence-t-go",
+    "joel-villanueva",
+    "raffy-t-tulfo",
+    "erwin-t-tulfo",
+    "juan-miguel-f-zubiri",
+    "rodante-d-marcoleta",
+    "manuel-m-lapid"
+   ],
+   "coSponsors": [
+    "juan-miguel-f-zubiri",
+    "loren-legarda"
    ]
   },
   {
