@@ -19,6 +19,7 @@ import {
   loadSb,
   saln,
 } from './data.mjs';
+import { showCa } from './ca.mjs';
 import { BUCKETS, bucketLabel, bucketOf, lawCount, rec, roleLabel, rolesOf } from './legislation.mjs';
 import { dayLabelFull, fmtDay, lang, loc, monthName, t } from './locale.mjs';
 import { fold, isLead, places } from './roster.mjs';
@@ -259,13 +260,13 @@ function houseProfile(o) {
       <div class="tile txt"><strong>${esc(o.bloc || '–')}</strong><span>${t('tBloc')}</span></div>
       <div class="tile txt"><strong>${{district: t('kDistrict'), 'at-large': t('kLone'), 'party-list': t('kPL')}[o.kind] || '–'}</strong><span>${t('tSeat')}</span></div></div>
     <p class="note">${esc(t('partyNote', recordDay(o.records[0]?.retrieved || '')))}</p>
-    <div id="bioBox"></div>
+    <div id="bioBox"></div><div id="caBox"></div>
     ${ptabs([['kaso', t('tabCases'), (cases.cases[o.id] || []).length], ['kontak', t('tabContact')], ['panukala', t('tabBills'), rec(o)?.filed], ...(o.kind !== 'party-list' ? [['pera', t('tabBudget')]] : []), ['halalan', t('tabElec')], ['karera', t('tabCareer')], ...(fam[o.id] ? [['pamilya', t('tabFam')]] : []), ['puwesto', t('tabOffice')]])}
     ${casesHtml(o)}${contactHtml(o)}${hbHtml(o)}${o.kind !== 'party-list' ? `<h2 class="h" id="pera">${t('hBudget')}</h2><div id="budgetBox"><p class="soon">${t('bLoading')}</p></div>` : ''}${elecHtml(o)}<h2 class="h" id="karera">${t('hCareer')}</h2><div id="careerBox"><p class="soon">${t('cLoading')}</p></div>${famHtml(o)}<h2 class="h" id="puwesto">${t('hOffice')}</h2>${recordsHtml(o)}
     <p class="note">${o.photo_credit_url ? t('photoCreditFile', photoSource(o)) : ''}</p>
     <p class="note">${t('houseLater')}</p>`;
   Promise.all([loadHbd(), loadPairs()]).then(([D, P]) => { const el = document.getElementById('hbBox'); if (el && hashName() === o.id) el.innerHTML = hbDetail(o, D, P); });
-  state.sbterm = 0; showSb(o.id); showCareer(o); showBio(o); fillBillSums(o.id);
+  state.sbterm = 0; showSb(o.id); showCareer(o); showBio(o); showCa(o); fillBillSums(o.id);
   if (o.kind !== 'party-list') loadBudget().then(B => { const el = document.getElementById('budgetBox'); if (el && hashName() === o.id) el.innerHTML = budgetHtml(o, B); });
 }
 
@@ -287,12 +288,12 @@ function profile(o) {
   const nc = (cases.cases[o.id] || []).length;
   app.innerHTML = `${phero(o, `${o.chamber === 'Senate' ? t('senator') : o.chamber} · ${o.term}`, asOfLine(o, [bills._meta?.retrieved, saln._meta?.retrieved]))}
     ${summary(o, [[bills[o.id]?.total ?? '–', t('tBills')], [lawCount(o.id), t('tLaws')], [nc, t('tCases')]])}
-    <div id="bioBox"></div>
+    <div id="bioBox"></div><div id="caBox"></div>
     ${ptabs([['kaso', t('tabCases'), nc], ['kontak', t('tabContact')], ['batas', t('tabLaws'), lawCount(o.id)], ['panukala', t('tabBills'), bills[o.id]?.total], ['saln', 'SALN'], ['halalan', t('tabElec')], ['karera', t('tabCareer')], ['aral', t('tabEdu')], ...(fam[o.id] ? [['pamilya', t('tabFam')]] : []), ['puwesto', t('tabOffice')]])}
     ${casesHtml(o)}${contactHtml(o)}${lawsHtml(o.id)}${billsHtml(o.id)}${salnHtml(o)}${elecHtml(o)}<h2 class="h" id="karera">${t('hCareer')}</h2><div id="careerBox"><p class="soon">${t('cLoading')}</p></div>${eduHtml(o.id)}
     ${famHtml(o)}<h2 class="h" id="puwesto">${t('hOffice')}</h2>${recordsHtml(o)}
     <p class="note">${o.photo_credit_url ? t('photoCredit', photoSource(o) + (o.photo_license ? ` (${esc(o.photo_license)})` : '')) + ' ' : ''}${t('laterVotes')}</p>`;
-  state.sbterm = 0; showSb(o.id); showCareer(o); showBio(o); fillBillSums(o.id);
+  state.sbterm = 0; showSb(o.id); showCareer(o); showBio(o); showCa(o); fillBillSums(o.id);
 }
 
 function selectBillTerm(term) {

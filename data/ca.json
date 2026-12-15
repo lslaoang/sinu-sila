@@ -1,0 +1,71 @@
+{
+ "_meta": {
+  "source": "https://comappt.gov.ph/20th-congress-officers-and-members/",
+  "retrieved": "2026-12-15",
+  "jurisdiction": "https://comappt.gov.ph/jurisdiction/",
+  "confirmed": "https://comappt.gov.ph/wp-content/uploads/2026/11/confirmed-20th-Congress-1st-Regular-Session.pdf",
+  "note": "Officers and members as listed on the Commission on Appointments website for the 20th Congress. Roles are the CA's own, not chamber roles."
+ },
+ "officers": [
+  [
+   "win-gatchalian",
+   "Chairperson"
+  ],
+  [
+   "ramon-guico-jr",
+   "Vice-Chairperson"
+  ],
+  [
+   "jurdin-jesus-romualdo",
+   "Majority Floor Leader"
+  ],
+  [
+   "joel-villanueva",
+   "Assistant Majority Floor Leader"
+  ],
+  [
+   "robert-raymond-estrella",
+   "Assistant Majority Floor Leader"
+  ],
+  [
+   "imee-r-marcos",
+   "Minority Floor Leader"
+  ],
+  [
+   "tonypet-albano",
+   "Assistant Minority Floor Leader"
+  ],
+  [
+   "allan-ty",
+   "Assistant Minority Floor Leader"
+  ]
+ ],
+ "senate": [
+  "joel-villanueva",
+  "imee-r-marcos",
+  "alan-peter-s-cayetano",
+  "joseph-victor-g-ejercito",
+  "jinggoy-ejercito-estrada",
+  "christopher-lawrence-t-go",
+  "risa-hontiveros",
+  "panfilo-m-lacson",
+  "rodante-d-marcoleta",
+  "vicente-c-sotto-iii",
+  "raffy-t-tulfo",
+  "mark-a-villar"
+ ],
+ "house": [
+  "ramon-guico-jr",
+  "jurdin-jesus-romualdo",
+  "robert-raymond-estrella",
+  "tonypet-albano",
+  "allan-ty",
+  "benjamin-agarao-jr",
+  "jose-aquino-ii",
+  "arnulf-bryan-fuentebella",
+  "roy-loyola",
+  "lani-mercado",
+  "franz-pumaren",
+  "marcelino-teodoro"
+ ]
+}

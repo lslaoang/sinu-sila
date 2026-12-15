@@ -698,3 +698,8 @@ main#app{min-height:100svh}
 .srcband a,.srcband .lnk{color:inherit;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:.25em}
 @media (max-width:56rem){.hero3{grid-template-columns:1fr} .h3img{order:2} .h3img img{aspect-ratio:16/9} .rtiles{grid-template-columns:1fr 1fr} .rtiles a:nth-child(3){border-left:0} .rtiles a:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:40rem){.findrow{flex-direction:column} .go{justify-content:center} .rtiles{grid-template-columns:1fr} .rtiles a+a{border-left:0;border-top:1px solid var(--line)} .hero3 .lede{font-size:1.05rem}}
+/* Commission on Appointments page, overview pointer, profile line */
+.ca{margin:1.75rem 0} .ca h2{font:600 1.3rem var(--serif);margin:0 0 .75rem;display:flex;gap:.5rem;align-items:baseline} .ca h2 .num{font:500 .95rem var(--mono);color:var(--mute)}
+.ca-j{columns:2 18rem;column-gap:2rem;margin:0;padding-left:1.2rem} .ca-j li{margin:0 0 .4rem;break-inside:avoid}
+.ca-note{max-width:44rem;margin:0 auto 2rem;text-align:center;color:var(--mute)} .ca-note a{font-weight:600;white-space:nowrap}
+.ca-line{margin:.5rem 0 0;color:var(--mute)} .ca-line a{font-weight:600}

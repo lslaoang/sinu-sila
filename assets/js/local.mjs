@@ -80,7 +80,8 @@ function congressPage(app, sel) {
   app.innerHTML = pageHead(t('navCong'), t('congS2', sen.length + dist.length + plm.length)) + '<div id="yourCong"></div>'
     + `<div class="chambers">${panel('#senado', t('bSen'), sen.length, t('cSenWhat'), sen, lead(sen, 'Senate President', 'Senate Minority Leader'))}
       ${panel('#kamara', t('bHouse'), dist.length, t('cHouseWhat'), dist, lead(house, 'Speaker', 'Minority Floor Leader'))}
-      ${panel('#party-list', t('bPL'), plm.length, t('cPLWhat', groups.length), plm, [], big)}</div>`;
+      ${panel('#party-list', t('bPL'), plm.length, t('cPLWhat', groups.length), plm, [], big)}</div>
+    <p class="ca-note">${esc(t('caNote'))} <a href="#paghirang">${esc(t('caH'))} →</a></p>`;
   if (!sel) return;
   const [ps, ts] = sel.split('/');
   loadProvince(ps).then(P => { const town = P?.towns?.[ts], el = document.getElementById('yourCong'); if (!town || !el) return;

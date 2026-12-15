@@ -1,4 +1,5 @@
 import { ALLTR, CHECKED } from './case-status.mjs';
+import { caPage } from './ca.mjs';
 import { casesPage, updateCases } from './cases.mjs';
 import { data, loadRecords } from './data.mjs';
 import { buildGroups, housePage, initSeatTooltip, plPage, senPage, updateAll, updateHouse } from './directory.mjs';
@@ -17,7 +18,7 @@ import { clean, esc } from './text.mjs';
 import { app, q, tip } from './ui.mjs';
 
 let localSel = (() => { try { const v = localStorage.getItem('town') || ''; return v.includes('/') ? v : ''; } catch { return ''; } })();
-const PAGES = {'': home, pambansa: () => nationalPage(app), kongreso: () => congressPage(app, localSel), lokal: () => localPage(app, localSel, localOut), explore, senado: senPage, kamara: housePage, 'party-list': plPage, 'mga-kaso': casesPage, gabay: guidePage, bago: newsPage};
+const PAGES = {'': home, pambansa: () => nationalPage(app), kongreso: () => congressPage(app, localSel), lokal: () => localPage(app, localSel, localOut), paghirang: () => caPage(app), explore, senado: senPage, kamara: housePage, 'party-list': plPage, 'mga-kaso': casesPage, gabay: guidePage, bago: newsPage};
 /* each directory keeps its own filters and sort: switching chambers starts fresh, coming back (or Back) restores them */
 const DIRS = ['senado', 'kamara', 'party-list', 'explore'], DIR_KEYS = ['view', 'sel', 'rank', 'rdir', 'rterm', 'hpl', 'hp', 'hs', 'ss', 'ps', 'school', 'leaders', 'sort', 'ch'];
 const dirDefaults = () => ({view: 'people', sel: 'everyone', tr: new Set(ALLTR), rank: '', rdir: 'desc', rterm: 20, hpl: null, hp: null, hs: '', ss: '', ps: '', school: null, leaders: false, sort: 'az', ch: 'all'});
@@ -37,11 +38,13 @@ function route(e) {
   o ? profile(o) : page();
   document.body.classList.toggle('home', page === home);
   document.body.classList.toggle('dirpage', ['senado', 'kamara', 'party-list'].includes(key));   // they have their own search
-  const sec = o || ['senado', 'kamara', 'party-list'].includes(h) ? 'kongreso' : h;   // a lawmaker or a chamber is under Congress
+  const sec = o || ['senado', 'kamara', 'party-list', 'paghirang'].includes(h) ? 'kongreso' : h;   // a lawmaker or a chamber is under Congress
   /* Congress tab bar (outside #app, so chamber re-renders keep it): on the overview, the chambers and lawmaker profiles */
-  const ctab = o ? (o.body === 'house' ? (o.kind === 'party-list' ? 'party-list' : 'kamara') : 'senado') : ['kongreso', 'senado', 'kamara', 'party-list'].includes(h) ? h : '';
+  const ctab = o ? (o.body === 'house' ? (o.kind === 'party-list' ? 'party-list' : 'kamara') : 'senado') : ['kongreso', 'senado', 'kamara', 'party-list', 'paghirang'].includes(h) ? h : '';
   const ct = document.getElementById('ctabs'); ct.hidden = !ctab;
   ct.querySelectorAll('a').forEach(a => a.getAttribute('href') === '#' + ctab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  { const w = ct.firstElementChild, cur = ct.querySelector('[aria-current]');   // phones: the bar scrolls sideways, keep the current tab in view
+    if (cur && !ct.hidden) { const r = cur.getBoundingClientRect(), wr = w.getBoundingClientRect(); if (r.right > wr.right || r.left < wr.left) w.scrollLeft += r.left - wr.left - 16; } }
   document.querySelectorAll('.nav a.lnk').forEach(a => a.getAttribute('href') === '#' + sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = o ? clean(o.name) + ' – Sino Sila?' : page === home ? t('title') : `${app.querySelector('h1')?.textContent || ''} – Sino Sila?`;
   app.removeAttribute('aria-busy'); scrollTo({top: 0, behavior: 'instant'});
