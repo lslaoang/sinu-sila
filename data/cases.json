@@ -989,8 +989,8 @@
     "queries": 3
    },
    "edwin-gardiola": {
-    "date": "2026-10-04",
-    "queries": 1
+    "date": "2026-12-15",
+    "queries": 2
    },
    "robert-raymond-estrella": {
     "date": "2026-10-03",
@@ -3765,9 +3765,10 @@
     "id": "edwin-gardiola-1",
     "kind": "criminal",
     "body": "house",
-    "title": "Ombudsman preliminary investigation into alleged malversation and conflict of interest over flood-control contracts",
-    "role": "respondent",
+    "title": "Malversation and graft charges at the Sandiganbayan over Baliwag, Bulacan flood-control projects",
+    "role": "accused",
     "status": "pending",
+    "status_date": "2026-12-14",
     "events": [
      {
       "date": "2026-07-31",
@@ -3781,6 +3782,29 @@
       "text": "A SunStar roundup listed Gardiola as facing a non-bailable malversation complaint (Article 217, Revised Penal Code) over his alleged involvement in flood-control corruption and conflict-of-interest allegations. No charge in court was reported.",
       "sources": [
        "https://www.sunstar.com.ph/manila/7-lawmakers-face-corruption-probe-over-flood-control-projects"
+      ]
+     },
+     {
+      "date": "2026-12-03",
+      "text": "Ombudsman Jesus Crispin Remulla announced that his office had found probable cause to charge Gardiola and other respondents with three counts of malversation at the Sandiganbayan over about P186 million in flood-control contracts in Baliwag, Bulacan. The Ombudsman alleged that the projects, requested for the 2024 budget, went to a Gardiola family firm despite a deficient bid and were paid on falsified accomplishment reports. These are allegations; no court has ruled.",
+      "sources": [
+       "https://tribune.net.ph/2026/12/03/gardiola-to-face-malversation-raps-at-sandiganbayan"
+      ]
+     },
+     {
+      "date": "2026-12-11",
+      "text": "The Sandiganbayan's First and Seventh Divisions issued arrest warrants against Gardiola and 17 co-accused, including DPWH Bulacan First District Engineering Office personnel and a contractor, and hold-departure orders against all 18, in cases reported as malversation and graft (Republic Act 3019). Reports said malversation of more than P8.8 million is non-bailable. Gardiola did not respond to GMA News' request for comment.",
+      "sources": [
+       "https://www.gmanetwork.com/news/topstories/nation/1012355/arrest-warrant-out-vs-cws-rep-gardiola-others-over-flood-control-projects-in-bulacan/story/",
+       "https://tribune.net.ph/2026/12/11/gardiola-17-others-ordered-arrested"
+      ]
+     },
+     {
+      "date": "2026-12-14",
+      "text": "Interior Secretary Jonvic Remulla told the Daily Tribune that Gardiola surrendered to authorities that morning. He was taken to a hospital for high blood pressure and was to stay there until the Sandiganbayan issued a commitment order setting where he would be held. No statement from Gardiola or his lawyer was reported.",
+      "sources": [
+       "https://tribune.net.ph/2026/12/14/gardiola-others-surrender-for-malversation-raps",
+       "https://tribune.net.ph/2026/12/14/gardiola-surrenders-remains-hospitalized-over-high-blood-pressure"
       ]
      }
     ]
