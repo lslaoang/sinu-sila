@@ -1,10 +1,10 @@
 {
  "_meta": {
   "congress": "20th Congress",
-  "retrieved": "2026-12-15",
+  "retrieved": "2026-12-21",
   "source": "https://senate.gov.ph/legislative-documents/bills",
   "note": "Bills the Senate lists as approved by the President, lapsed into law, consolidated with a law, or enrolled and sent to Malacanang. Roles are the Senate's author / co-author / co-sponsor fields. House bills with no listed senator role are omitted. A Senate bill folded into another bill is not detected unless the Senate marks it so.",
-  "raw_sha": "7dfd088a3c36553f4de8f8cc134a19ade18600d3b30a3440aa054aa9aca3d8d5"
+  "raw_sha": "96d8a310d78ea1be98be87ebee04de7048f4b3cc4b715fcebbed3767e62dcc77"
  },
  "bills": [
   {
@@ -98,6 +98,30 @@
    "coSponsors": []
   },
   {
+   "no": "SBN-1819",
+   "title": "SAGIP BATA ACT",
+   "status": "Enrolled copy sent to Malacañang (awaiting signature)",
+   "id": "617441",
+   "author": [
+    "risa-hontiveros"
+   ],
+   "coAuthors": [
+    "mark-a-villar",
+    "raffy-t-tulfo",
+    "joel-villanueva",
+    "loren-legarda",
+    "manuel-m-lapid",
+    "francis-pangilinan"
+   ],
+   "coSponsors": [
+    "pia-s-cayetano",
+    "mark-a-villar",
+    "loren-legarda",
+    "jinggoy-ejercito-estrada",
+    "robinhood-c-padilla"
+   ]
+  },
+  {
    "no": "SBN-1823",
    "title": "RESETTING THE FIRST REGULAR ELECTIONS IN THE BANGSAMORO AUTONOMOUS REGION IN MUSLIM MINDANAO",
    "status": "Approved by the President",
@@ -174,6 +198,28 @@
     "joel-villanueva"
    ],
    "coSponsors": []
+  },
+  {
+   "no": "SBN-1910",
+   "title": "FREE OFW FINANCIAL EDUCATION ACT",
+   "status": "Enrolled copy sent to Malacañang (awaiting signature)",
+   "id": "619875",
+   "author": [
+    "raffy-t-tulfo"
+   ],
+   "coAuthors": [
+    "ronald-m-dela-rosa",
+    "loren-legarda",
+    "jinggoy-ejercito-estrada",
+    "mark-a-villar",
+    "erwin-t-tulfo",
+    "joel-villanueva"
+   ],
+   "coSponsors": [
+    "joel-villanueva",
+    "joseph-victor-g-ejercito",
+    "jinggoy-ejercito-estrada"
+   ]
   },
   {
    "no": "SBN-1937",
@@ -286,6 +332,20 @@
     "mark-a-villar",
     "robinhood-c-padilla"
    ]
+  },
+  {
+   "no": "SBN-2420",
+   "title": "CONDOMINIUM REDEVELOPMENT ACT",
+   "status": "Enrolled copy sent to Malacañang (awaiting signature)",
+   "id": "636133",
+   "author": [
+    "francis-g-escudero"
+   ],
+   "coAuthors": [
+    "jinggoy-ejercito-estrada",
+    "joseph-victor-g-ejercito"
+   ],
+   "coSponsors": []
   },
   {
    "no": "SBN-2423",
