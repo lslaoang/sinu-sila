@@ -23,6 +23,16 @@ function newsPage() {
   const E = (date, items) => `<section class="rel"><h2><time>${fmtDay(date)}</time></h2><ul>${items.map(([h, p, href]) => `<li><b>${href ? `<a href="${href}">${h}</a>` : h}</b><br>${p}</li>`).join('')}</ul></section>`;
   const asked = `<span class="pill">${fil ? 'Mungkahi ng mambabasa' : 'Readers asked'}</span> `;
   prose(fil ? 'Ano ang bago' : "What's new", 'Sino Sila?', `<p class="lede">${fil ? 'Ang mga idinagdag at pinahusay, pinakabago muna. Marami rito ay galing sa mga komento ninyo sa BetterGov.PH. Salamat!' : 'What we added and improved, newest first. Much of it came from your comments in the BetterGov.PH group. Salamat!'}</p>`
+    + E('2026-12-23', fil ? [
+      ['Magsimula sa bayan mo', 'Piliin ang lungsod o bayan mo at makikita ang lahat ng halal na opisyal mo, mula Pangulo hanggang alkalde.', '#'],
+      ['Pambansa, Kongreso at Lokal', 'May sariling pahina ang bawat antas. Resulta ng halalan 2025 lang ang nasa lokal; hindi pa nasasaliksik ang mga kaso.', '#lokal'],
+      ['Commission on Appointments', 'Kung sino ang nagkukumpirma sa mga itinatalaga ng Pangulo, at ang papel ng bawat isa.', '#paghirang'],
+      ['Bakante ang Pangalawang Pangulo', 'In-update matapos ang hatol ng impeachment court noong Disyembre 17, 2026.', '#pambansa']]
+    : [
+      ['Start with your town', 'Pick your city or town to see everyone you elect, from the President to your mayor.', '#'],
+      ['National, Congress and Local', 'Each level has its own page. Local pages show 2025 election results only; court cases are not yet researched there.', '#lokal'],
+      ['Commission on Appointments', "Who confirms the President's appointees, and what each member's role is.", '#paghirang'],
+      ['The Vice Presidency is vacant', 'Updated after the impeachment court verdict of December 17, 2026.', '#pambansa']])
     + E('2026-11-25', fil ? [
       [asked + 'Lahat ng may kaso sa iisang pahina', 'Bawat senador at kinatawan na may nakatalang kaso, may filter ayon sa status (nakabinbin, may hatol, na-dismiss) at uri (plunder, graft, malversation, flood control at iba pa).', '#mga-kaso'],
       [asked + 'Ranggo ayon sa termino', 'Sa "Ranggo", pumili ng Kongreso mula ika-13 hanggang ika-20 para ihambing sila sa iisang panahon: inihain, pumasa, at naging batas.', '#senado'],

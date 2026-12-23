@@ -17,12 +17,12 @@
     "queries": 4
    },
    "leandro-leviste": {
-    "date": "2026-10-02",
-    "queries": 2
+    "date": "2026-12-23",
+    "queries": 1
    },
    "loren-legarda": {
-    "date": "2026-10-02",
-    "queries": 2
+    "date": "2026-12-23",
+    "queries": 1
    },
    "eric-yap": {
     "date": "2026-10-02",
@@ -189,12 +189,12 @@
     "queries": 2
    },
    "jinggoy-ejercito-estrada": {
-    "date": "2026-10-02",
-    "queries": 5
+    "date": "2026-12-23",
+    "queries": 1
    },
    "rodante-d-marcoleta": {
-    "date": "2026-10-02",
-    "queries": 3
+    "date": "2026-12-23",
+    "queries": 1
    },
    "francis-g-escudero": {
     "date": "2026-10-02",
@@ -417,7 +417,7 @@
     "queries": 3
    },
    "martin-romualdez": {
-    "date": "2026-10-03",
+    "date": "2026-12-23",
     "queries": 1
    },
    "gloria-macapagal-arroyo": {
@@ -1367,6 +1367,10 @@
    "milagros-aquino-magsaysay": {
     "date": "2026-11-21",
     "queries": 3
+   },
+   "marilou-cayco": {
+    "date": "2026-12-23",
+    "queries": 1
    }
   }
  },
@@ -1511,11 +1515,11 @@
    {
     "id": "leandro-leviste-1",
     "kind": "criminal",
-    "body": "Office of the Ombudsman (preliminary investigation)",
-    "title": "Plunder and graft complaints (RA 3019 Secs. 3(e), 3(h), 3(i)) over projects under the congressional solar franchise of Solar Para sa Bayan Corp.",
-    "role": "respondent",
+    "body": "Sandiganbayan Fourth Division (case filed by the Office of the Ombudsman)",
+    "title": "Plunder and graft charges over about P35.8 billion in solar energy contracts, with his mother Sen. Loren Legarda and former Energy Secretary Alfonso Cusi",
+    "role": "accused",
     "status": "pending",
-    "status_date": "2026-09-14",
+    "status_date": "2026-12-09",
     "events": [
      {
       "date": "2026-07-31",
@@ -1531,6 +1535,16 @@
       "sources": [
        "https://tribune.net.ph/2026/09/14/legarda-camp-tells-ombudsman-plunder-graft-raps-wont-prosper-in-court-even-under-next-admin"
       ]
+     },
+     {
+      "date": "2026-12-09",
+      "text": "After the Ombudsman filed the case in early December, the Sandiganbayan Fourth Division found probable cause and ordered the arrest of Legarda, Leviste and Cusi on a plunder charge, with no bail recommended. The Inquirer reported that a separate graft case went to the Third Division. No arrest had been reported; Legarda and Leviste were reported to be abroad. Their lawyer, Antonio La Viña, called the charges a 'grave injustice'. A finding of probable cause is not a finding of guilt.",
+      "sources": [
+       "https://www.gmanetwork.com/news/topstories/nation/1012101/sandiganbayan-orders-arrest-of-loren-legarda-leandro-leviste-alfonso-cusi/story/",
+       "https://newsinfo.inquirer.net/2353231/sandiganbayan-issues-arrest-warrant-vs-legarda-leviste-cusi",
+       "https://mb.com.ph/2026/12/09/sandiganbayan-issues-arrest-warrants-vs-legarda-leviste-cusi",
+       "https://tribune.net.ph/2026/12/09/legarda-leviste-cusi-face-plunder"
+      ]
      }
     ]
    }
@@ -1539,11 +1553,11 @@
    {
     "id": "loren-legarda-1",
     "kind": "criminal",
-    "body": "Office of the Ombudsman (preliminary investigation)",
-    "title": "Plunder and graft complaints (RA 3019 Secs. 3(e), 3(h), 3(i)) over projects under the congressional solar franchise of Solar Para sa Bayan Corp., owned by her son",
-    "role": "respondent",
+    "body": "Sandiganbayan Fourth Division (case filed by the Office of the Ombudsman)",
+    "title": "Plunder and graft charges over about P35.8 billion in solar energy contracts, with her son Rep. Leandro Leviste and former Energy Secretary Alfonso Cusi",
+    "role": "accused",
     "status": "pending",
-    "status_date": "2026-09-14",
+    "status_date": "2026-12-09",
     "events": [
      {
       "date": "2026-07-31",
@@ -1558,6 +1572,16 @@
       "text": "Her spokesperson, Atty. Tony La Viña, said the criminal cases against Legarda and Leviste have 'zero merit' and are politically motivated, aimed at silencing Leviste.",
       "sources": [
        "https://tribune.net.ph/2026/09/14/legarda-camp-tells-ombudsman-plunder-graft-raps-wont-prosper-in-court-even-under-next-admin"
+      ]
+     },
+     {
+      "date": "2026-12-09",
+      "text": "After the Ombudsman filed the case in early December, the Sandiganbayan Fourth Division found probable cause and ordered the arrest of Legarda, Leviste and Cusi on a plunder charge, with no bail recommended. The Inquirer reported that a separate graft case went to the Third Division. No arrest had been reported; Legarda and Leviste were reported to be abroad. Their lawyer, Antonio La Viña, called the charges a 'grave injustice'. A finding of probable cause is not a finding of guilt.",
+      "sources": [
+       "https://www.gmanetwork.com/news/topstories/nation/1012101/sandiganbayan-orders-arrest-of-loren-legarda-leandro-leviste-alfonso-cusi/story/",
+       "https://newsinfo.inquirer.net/2353231/sandiganbayan-issues-arrest-warrant-vs-legarda-leviste-cusi",
+       "https://mb.com.ph/2026/12/09/sandiganbayan-issues-arrest-warrants-vs-legarda-leviste-cusi",
+       "https://tribune.net.ph/2026/12/09/legarda-leviste-cusi-face-plunder"
       ]
      }
     ]
@@ -2230,7 +2254,7 @@
     "title": "Plunder and two graft counts over alleged kickbacks of about P573 million from flood-control projects",
     "role": "accused",
     "status": "pending",
-    "status_date": "2026-08-04",
+    "status_date": "2026-12-18",
     "events": [
      {
       "date": "2026-05-28",
@@ -2289,6 +2313,14 @@
        "https://philstarlife.com/news-and-views/536385-sandiganbayan-suspends-jinggoy-estrada-for-another-90-days",
        "https://tribune.net.ph/2026/10/25/marcoleta-estrada-suspensions-on-hold"
       ]
+     },
+     {
+      "date": "2026-12-18",
+      "text": "The Sandiganbayan Fifth Division denied his petition for bail in the plunder case, finding the evidence against him strong, so he stays in detention while the case goes to trial. Three co-accused were granted bail. The denial of bail is not a conviction.",
+      "sources": [
+       "https://www.philstar.com/headlines/2026/12/18/2577702/jinggoy-estrada-denied-bail-p573-m-plunder-case",
+       "https://astig.ph/sandiganbayan-denies-jinggoy-estrada-bail-p573-million-plunder-2026/"
+      ]
      }
     ]
    }
@@ -2301,7 +2333,7 @@
     "title": "Plunder and three counts of violating PD 46 (gifts to public officials) over P75 million in campaign contributions",
     "role": "accused",
     "status": "pending",
-    "status_date": "2026-07-22",
+    "status_date": "2026-11-23",
     "events": [
      {
       "date": "2026-07-03",
@@ -2331,6 +2363,14 @@
       "sources": [
        "https://tribune.net.ph/2026/10/19/court-suspends-marcoleta-as-senator-over-plunder-raps",
        "https://philstarlife.com/news-and-views/282970-rodante-marcoleta-suspended-amid-plunder-case"
+      ]
+     },
+     {
+      "date": "2026-11-23",
+      "text": "The Sandiganbayan Third Division denied bail to Marcoleta and three co-accused in the plunder case, finding the evidence against them strong. The Inquirer reported that the Senate had put his 90-day preventive suspension into effect on Nov 19, and that the accused had asked for leave to seek dismissal for insufficient evidence. The denial of bail is not a conviction.",
+      "sources": [
+       "https://newsinfo.inquirer.net/2345625/sandiganbayan-denies-bail-petition-of-marcoleta-over-p75-m-plunder-case",
+       "https://mb.com.ph/2026/11/23/sandiganbayan-denies-bail-to-marcoleta-3-co-accused-in-75-million-plunder-case"
       ]
      }
     ]
@@ -2938,8 +2978,18 @@
        "https://tribune.net.ph/2026/11/04/sandiganbayan-summons-jail-officials-over-romualdez-exit-allegations",
        "https://www.gmanetwork.com/news/topstories/nation/1008260/sandiganbayan-orders-bjmp-officials-to-testify-on-romualdez-s-detention-status/story/"
       ]
+     },
+     {
+      "date": "2026-12-08",
+      "text": "Hearings on his petition for bail ended on Dec 4. His lawyers told the Sandiganbayan Third Division he would not present evidence against the prosecution's at this stage. No ruling on bail had been reported. He has repeatedly denied the allegation.",
+      "sources": [
+       "https://newsinfo.inquirer.net/2354261/romualdez-wont-present-countervailing-evidence-in-bail-hearing",
+       "https://www.gmanetwork.com/news/topstories/nation/1012022/romualdez-won-t-present-counter-evidence-in-bail-petition/story/",
+       "https://www.manilatimes.net/2026/12/08/news/romualdez-drops-countervailing-evidence-in-bail-bid-before-sandiganbayan/2485564"
+      ]
      }
-    ]
+    ],
+    "status_date": "2026-12-08"
    },
    {
     "id": "martin-romualdez-2",

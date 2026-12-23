@@ -194,5 +194,10 @@ if os.path.exists("data/career.json"):
         for ch, ns in v.get("terms", {}).items():
             if ch not in ("house", "senate") or not all(8 <= n <= 20 for n in ns): errors.append(f"career.json {k}: bad terms {ch} {ns}")
 
+# national offices: an elected holder with votes, or a vacancy with its date, note in both languages and sources
+for o in json.load(open("data/national.json"))["people"]:
+    need = ("since", "nominee", "note", "sources") if o.get("vacant") else ("name", "votes", "term_end", "wiki")
+    if any(not o.get(k) for k in need) or (o.get("vacant") and not (o["note"].get("en") and o["note"].get("fil"))): errors.append(f"national.json {o.get('office')}: missing one of {need}")
+
 print("\n".join(errors) or "ok")
 sys.exit(bool(errors))

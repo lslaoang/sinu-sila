@@ -12,9 +12,12 @@ Every fact links to its public source.
 
 - **Find your lawmakers.** Search a name, province, city or party, or pick where you live to see your district
   representative and all 24 senators.
+- **Your town first.** Pick a city or town to see everyone you elect: President, senators, representative, governor and
+  mayor. Local officials show 2025 election results only; their court cases are not yet researched.
+- **Commission on Appointments**: its officers and members, what each role does and how a nomination is decided.
 - **Senate** (24 senators): bills authored per month and where they stand, laws passed with each senator's role,
   education, SALN (declared assets, liabilities and net worth), the 2025 or 2022 election result, and court cases.
-- **House of Representatives** (253 district representatives and 64 party-list representatives): grouped by province,
+- **House of Representatives** (254 district representatives and 64 party-list representatives): grouped by province,
   with party, bloc, bills filed / passed / enacted, 2025 election result, court cases and the district's DPWH budget: the 2027 NEP against the House
   bill on the same projects, the projects only one version has, and enacted budgets since 2020.
 - **Court cases, handled carefully.** A case needs two independent sources or an official court record. A charge is
@@ -69,6 +72,8 @@ validate.py           data checks, run before every publish
 | Bills in past terms, other chamber's version | [BetterGov open-congress-data](https://github.com/bettergovph/open-congress-data) (CC0) |
 | District budgets (DPWH) | [BetterGov Budget](https://budget.bettergov.ph), from DBM and House budget documents |
 | Election results | [BetterGov.ph Dynasties](https://dynasties.bettergov.ph), built from [Open Halalan](https://robertrleung.github.io/OpenHalalan/) |
+| Local officials (governors, mayors and their vices) | [BetterGov Dynasties](https://dynasties.bettergov.ph), 2025 contests |
+| Commission on Appointments | [comappt.gov.ph](https://comappt.gov.ph/20th-congress-officers-and-members/) |
 | Court cases | News outlets and court or Ombudsman records, linked per event |
 | Education | Senate profiles, Wikipedia, cross-checked against news and fact-check outlets |
 | Political families | Links to [Pulitiklan](https://pulitiklan.com) |

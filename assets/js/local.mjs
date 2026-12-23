@@ -1,5 +1,5 @@
 import { data, fetchOptionalJson, house } from './data.mjs';
-import { loc, t } from './locale.mjs';
+import { fmtDay, lang, loc, t } from './locale.mjs';
 import { districts, findPerson, fold, lastName, partylist } from './roster.mjs';
 import { clean, esc } from './text.mjs';
 import { av, distBar, opt, pcard, photoAttrs, trChip } from './ui.mjs';
@@ -18,13 +18,15 @@ const loadProvince = slug => provP[slug] ||= fetchOptionalJson(`data/local/${slu
 const num = n => Number(n).toLocaleString(loc());
 const nr = () => trChip('unchecked', t('casesNR'));
 /* one card: office, face, name, party, one or two lines of record. Local and national cards say plainly that cases are not researched. */
-const card = ({href, ext, office, name, photo, party, lines, chip}) => `<li><a class="oc" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>
-  <span class="oc-off">${esc(office)}</span>${av(name, photo)}<b>${esc(name)}${ext ? ' <span aria-hidden="true">↗</span>' : ''}</b>
+const card = ({href, ext, office, name, photo, party, lines, chip, vacant}) => `<li><a class="oc" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>
+  <span class="oc-off">${esc(office)}</span>${vacant ? '<div class="av" style="background:var(--line)" aria-hidden="true">–</div>' : av(name, photo)}<b>${esc(name)}${ext ? ' <span aria-hidden="true">↗</span>' : ''}</b>
   ${party ? `<span class="oc-p">${esc(party)}</span>` : ''}${lines.map(l => `<small>${esc(l)}</small>`).join('')}${chip}</a></li>`;
 const won = w => w.uncontested ? t('unopposed') : t('won25', num(w.margin));
 const localCards = (list, office) => list.map(w => card({href: w.url || '#', ext: !!w.url, office, name: w.name, party: w.party, lines: [won(w)], chip: nr()}));
-const natCard = o => card({href: o.wiki, ext: true, office: t(o.office === 'president' ? 'oPres' : 'oVP'), name: o.name, party: o.party,
+const natCard = o => o.vacant ? card({vacant: true, href: '#pambansa', office: t('oVP'), name: t('vacant'), lines: [t('vacSince', fmtDay(o.since)), t('vacNom', o.nominee.name)], chip: ''}) : card({href: o.wiki, ext: true, office: t(o.office === 'president' ? 'oPres' : 'oVP'), name: o.name, party: o.party,
   lines: [t('elected22', num(o.votes)), t('termEnds')], chip: nr()});
+const srcLinks = ss => ss.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)} ↗</a>`).join(' · ');
+const vacNote = N => N.people.filter(o => o.vacant).map(o => `<p class="tier-note"><b>${esc(t('oVP'))}:</b> ${esc(lang === 'en' ? o.note.en : o.note.fil)} ${srcLinks(o.sources)}</p>`).join('');
 const tier = (n, h, s, body) => `<section class="tier" aria-labelledby="tier${n}"><div class="tier-h"><span class="tier-n" aria-hidden="true">${n}</span><h2 id="tier${n}">${h}</h2>${s ? `<p>${esc(s)}</p>` : ''}</div>${body}</section>`;
 const grid = (cards, n) => `<ul class="ocs g${Math.min(n ?? cards.length, 4)}">${cards.join('')}</ul>`;
 
@@ -64,7 +66,7 @@ async function nationalPage(app) {
   app.innerHTML = pageHead(t('navNat'), t('natS')) + '<div id="natOut" aria-busy="true"></div>';
   const N = await loadNational(), el = document.getElementById('natOut'); if (!el) return;
   el.removeAttribute('aria-busy');
-  el.innerHTML = tier(1, t('t1H'), t('t1S'), grid(N.people.map(natCard)) + senStrip() + `<p class="tier-note">${esc(N._meta.note)} ${N._meta.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)} ↗</a>`).join(' · ')}</p>`);
+  el.innerHTML = tier(1, t('t1H'), t('t1S'), grid(N.people.map(natCard)) + vacNote(N) + senStrip() + `<p class="tier-note">${esc(N._meta.note)} ${srcLinks(N._meta.sources)}</p>`);
 }
 /* Congress overview: your own lawmaker (if a town is chosen), then one panel per chamber: what it does, its leaders, faces, case record */
 const faces = (xs, n = 12) => `<span class="sen-faces" aria-hidden="true">${xs.filter(o => o.photo).slice(0, n).map(o => `<img ${photoAttrs(o.photo)} alt="" loading="lazy">`).join('')}</span>`;

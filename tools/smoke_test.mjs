@@ -1,4 +1,5 @@
 // Run before deploying: node tools/smoke_test.mjs (Node 22+, set CHROME to override Chrome).
+// Faster: run SHARD=1/4 ... SHARD=4/4 at the same time; each has its own server and Chrome, and together they cover every page.
 import { spawn } from 'node:child_process';
 import { createReadStream } from 'node:fs';
 import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
@@ -46,6 +47,7 @@ function cleanup() {
       const forceKill = setTimeout(() => chrome.kill('SIGKILL'), 3_000);
       await chromeClosed;
       clearTimeout(forceKill);
+      chrome.stderr.destroy();   // a Chrome helper can keep this pipe open after Chrome exits
     }
     await serverClosed;
     if (profile) await rm(profile, { recursive: true, force: true, maxRetries: 4 });
@@ -283,7 +285,7 @@ async function run() {
   const profiles = [senators[0], house.people.find(p => p.kind === 'district'),
     house.people.find(p => p.kind === 'party-list')];
   if (profiles.some(person => !person?.id)) throw new Error('Missing a senator, district or party-list profile');
-  const routes = ['', 'senado', 'kamara', 'party-list', 'mga-kaso', 'gabay', 'bago', 'explore',
+  const routes = ['', 'senado', 'kamara', 'party-list', 'mga-kaso', 'gabay', 'bago', 'pambansa', 'explore',
     ...profiles.map(person => encodeURIComponent(person.id))];
 
   await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
@@ -292,7 +294,7 @@ async function run() {
   chrome = spawn(chromePath, ['--headless', '--remote-debugging-port=0',
     '--remote-debugging-address=127.0.0.1', '--user-data-dir=' + profile,
     '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-  chromeClosed = new Promise(resolve => chrome.once('close', resolve));
+  chromeClosed = new Promise(resolve => chrome.once('exit', resolve));
   chrome.on('error', error => { chromeError = error; });
   chrome.stderr.on('data', chunk => { chromeLog = (chromeLog + chunk).slice(-3000); });
   const port = await until(async () => {
@@ -308,8 +310,11 @@ async function run() {
   pages.push({ route: 'mga-kaso', width: 1280, height: 900, lang: 'en', searchPerson: senators[0] });   // the chamber pages hide the header search
   pages.push({ route: '', width: 375, height: 812, lang: 'en', homePerson: senators[0] });
   pages.push({ route: 'explore', width: 375, height: 812, lang: 'en', checkMotion: true, reducedMotion: true });
+  const [shard, shards] = (process.env.SHARD || '1/1').split('/').map(Number);
+  if (!(shard >= 1 && shard <= shards)) throw new Error('SHARD must look like 2/4');
+  const mine = pages.filter((_, i) => i % shards === shard - 1);
   let failed = 0;
-  for (const { route, width, height, lang, ...options } of pages) {
+  for (const { route, width, height, lang, ...options } of mine) {
     const page = (options.searchPerson ? '/staging/index.html' : '/') + '#' + route;
     const problems = await testPage(debug, origin + page, width, height, lang, keys, options)
       .catch(error => [error.message]);
@@ -317,7 +322,7 @@ async function run() {
     const detail = problems.length ? ' — ' + problems.join(' | ').replace(/\s+/g, ' ') : '';
     console.log(`${problems.length ? 'FAIL' : 'PASS'} ${page} ${width}x${height} (${lang}${options.reducedMotion ? ', reduced motion' : ''})${detail}`);
   }
-  console.log(`Smoke test: ${pages.length - failed} passed, ${failed} failed (${pages.length} total)`);
+  console.log(`Smoke test: ${mine.length - failed} passed, ${failed} failed (${mine.length} of ${pages.length} pages)`);
   return failed ? 1 : 0;
 }
 

@@ -105,6 +105,11 @@ Write findings to `review/weekly-<date>.md`: person, case, what changed, at leas
 (or one official court/Ombudsman page). Neutral wording only (see README, "Court cases and proceedings").
 Do **not** edit `data/cases.json`.
 
+## 3b. National offices and the Commission on Appointments: report only
+Check the news for a change in who is President, Vice President, Senate President or Speaker, and (in the user's Chrome;
+the site refuses scripts) https://comappt.gov.ph/20th-congress-officers-and-members/ against `data/ca.json`. Put any
+difference in the report with two sources. Do **not** edit `data/national.json` or `data/ca.json`.
+
 ## 4. Check
 - `python3 validate.py` must pass. If it fails, restore the files you changed this run and report.
 - Spot-check: `python3 -m json.tool data/bills.json >/dev/null` (same for laws, house).

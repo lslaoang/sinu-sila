@@ -1,18 +1,70 @@
 {
-  "_meta": {
-    "note": "President and Vice President, elected 9 May 2022 for 30 June 2022 to 30 June 2028. Votes are the official congressional canvass. Court cases are not yet researched for these two offices.",
-    "sources": [
-      {"title": "2022 Philippine presidential election (Wikipedia, revision 1387980694; results from the congressional canvass)", "url": "https://en.wikipedia.org/w/index.php?oldid=1387980694"},
-      {"title": "Congressional canvass for the 2022 Philippine presidential election (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Congressional_canvass_for_the_2022_Philippine_presidential_election"}
-    ],
-    "retrieved": "2026-12-10"
+ "_meta": {
+  "note": "The President was elected on 9 May 2022 for a term to 30 June 2028. Votes are the official congressional canvass. Court cases are not yet researched for these two offices.",
+  "sources": [
+   {
+    "title": "2022 Philippine presidential election (Wikipedia, revision 1387980694; results from the congressional canvass)",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387980694"
+   },
+   {
+    "title": "Congressional canvass for the 2022 Philippine presidential election (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Congressional_canvass_for_the_2022_Philippine_presidential_election"
+   }
+  ],
+  "retrieved": "2026-12-23"
+ },
+ "people": [
+  {
+   "id": "ferdinand-marcos-jr",
+   "office": "president",
+   "name": "Ferdinand Marcos Jr.",
+   "party": "PFP",
+   "elected": 2022,
+   "votes": 31629783,
+   "share": 58.77,
+   "term_start": "2022-06-30",
+   "term_end": "2028-06-30",
+   "wiki": "https://en.wikipedia.org/wiki/Bongbong_Marcos"
   },
-  "people": [
-    {"id": "ferdinand-marcos-jr", "office": "president", "name": "Ferdinand Marcos Jr.", "party": "PFP",
-     "elected": 2022, "votes": 31629783, "share": 58.77, "term_start": "2022-06-30", "term_end": "2028-06-30",
-     "wiki": "https://en.wikipedia.org/wiki/Bongbong_Marcos"},
-    {"id": "sara-duterte", "office": "vice_president", "name": "Sara Duterte", "party": "Lakas",
-     "elected": 2022, "votes": 32208417, "share": 61.53, "term_start": "2022-06-30", "term_end": "2028-06-30",
-     "wiki": "https://en.wikipedia.org/wiki/Sara_Duterte"}
-  ]
+  {
+   "office": "vice_president",
+   "vacant": true,
+   "since": "2026-12-17",
+   "checked": "2026-12-23",
+   "previous": {
+    "name": "Sara Duterte",
+    "elected": 2022,
+    "votes": 32208417,
+    "share": 61.53,
+    "wiki": "https://en.wikipedia.org/wiki/Sara_Duterte"
+   },
+   "nominee": {
+    "id": "vicente-c-sotto-iii",
+    "name": "Tito Sotto",
+    "nominated": "2026-12-21"
+   },
+   "note": {
+    "en": "On December 17, 2026 the Senate impeachment court convicted Vice President Sara Duterte on Article II (alleged unexplained wealth), 15 to 4 with one abstention. The penalty was removal and disqualification from public office. On December 21 the President nominated Sen. Tito Sotto. He takes office only if a majority of all members of each House, voting separately, confirms him. The votes were set for December 23; we had found no report of the result when we checked that day. Senators Go and Padilla, who say there is no vacancy, asked the Supreme Court to stop the vote.",
+    "fil": "Noong Disyembre 17, 2026, hinatulan ng Senado bilang impeachment court si Pangalawang Pangulo Sara Duterte sa Article II (umano'y hindi maipaliwanag na yaman), 15 laban sa 4 at isang abstain. Ang parusa: pagtanggal sa puwesto at diskuwalipikasyon sa pampublikong tungkulin. Noong Disyembre 21, ninomina ng Pangulo si Sen. Tito Sotto. Uupo lang siya kung kukumpirmahin ng mayorya ng lahat ng miyembro ng bawat kapulungan, sa magkahiwalay na boto. Itinakda ang botohan noong Disyembre 23; wala pa kaming nakitang ulat ng resulta nang tingnan namin sa araw na iyon. Hiniling nina Sen. Go at Sen. Padilla, na nagsasabing walang bakante, na pigilan ito ng Korte Suprema."
+   },
+   "sources": [
+    {
+     "title": "Philippine News Agency, Dec 17",
+     "url": "https://www.pna.gov.ph/article/senate-court-convicts-vp-sara-bars-her-from-public-office"
+    },
+    {
+     "title": "Philstar, Dec 17",
+     "url": "https://www.philstar.com/headlines/2026/12/17/2577479/sara-duterte-convicted-barred-office-historic-impeachment-vote"
+    },
+    {
+     "title": "Philippine News Agency, Dec 21",
+     "url": "https://www.pna.gov.ph/article/sotto-accepts-vp-nomination-ready-to-hit-the-ground-running"
+    },
+    {
+     "title": "Manila Times, Dec 23",
+     "url": "https://www.manilatimes.net/2026/12/23/news/padilla-go-ask-sc-to-halt-congress-vote-on-sottos-vp-nomination/2496589"
+    }
+   ]
+  }
+ ]
 }

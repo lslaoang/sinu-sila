@@ -12,8 +12,11 @@ Licensing is in [DATA_LICENSE.md](../DATA_LICENSE.md).
 | `data/bills.json` | Per senator: total bills authored, count per month, count per status, 5 latest | [Senate Legislative Information System](https://senate.gov.ph/legislative-documents/bills) | `tools/senate_fetch.js` + `tools/apply_senate.py` |
 | `data/laws.json` | Enacted bills (approved, lapsed into law, consolidated) and enrolled bills, with each senator's role | Senate LIS, filtered by status | same |
 | `data/education.json` | Schools, degrees and years; every item has its own source | Senate profiles, Wikipedia, cross-checked (below) | hand-built |
-| `data/house.json` | 317 House members (253 district, 64 party-list) and vacancies; party, bloc, leadership role, Commons photo | Wikipedia list of current members (exact revision cited) | `tools/import_house.py` |
+| `data/house.json` | 318 House members (254 district, 64 party-list) and vacancies; party, bloc, leadership role, Commons photo | Wikipedia list of current members (exact revision cited) | `tools/import_house.py` |
 | `data/cases.json` | Court, Ombudsman and election cases, as timelines of sourced events | News outlets and court/Ombudsman pages | research + `tools/ingest_cases.py` |
+| `data/national.json` | President and Vice President; an office can be `vacant`, with `since`, `nominee`, a note in English and Filipino, and sources (`#pambansa`) | Congressional canvass via Wikipedia; news reports for a vacancy | by hand |
+| `data/local/index.json`, `data/local/<province>.json` | Governor, vice governor, mayor and vice mayor of every province, city and town (2025 winners), and each town's House district (`#lokal`) | BetterGov Dynasties (Open Halalan); Wikipedia for independent cities | `tools/import_local.py` (`--link` after `house.json` or `district_places.json` changes) |
+| `data/ca.json` | Commission on Appointments officers and members, by id (`#paghirang`) | [comappt.gov.ph](https://comappt.gov.ph/20th-congress-officers-and-members/), read in a browser | by hand |
 | `data/saln.json` | Senators' declared assets, liabilities and net worth | [BetterGov.ph SALN Tracker](https://github.com/bettergovph/saln-tracker-ph) | `tools/import_saln.py` |
 | `data/elections.json` | The race that put each lawmaker in office | [BetterGov.ph Dynasties](https://dynasties.bettergov.ph/developers), from [Open Halalan](https://robertrleung.github.io/OpenHalalan/) | `tools/import_elections.py` |
 | `data/house_bills.json`, `data/house_bills_detail.json` | House members' bills: filed as principal author, passed the House, became law (a bill folded into a substitute counts when the substitute passed); latest bills and laws | [BatasWatch](https://bills.juris.ph/api) (CC0), from congress.gov.ph records | `tools/import_house_bills.py` |
@@ -72,7 +75,7 @@ profiles say so.
 From BetterGov's Dynasties API (CC0), which is built from Open Halalan; profiles credit both.
 
 - Senators: rank and votes in the 2025 or 2022 race (24 of 24).
-- District representatives: 2025 votes, vote share, margin and runner-up (246 of 253). Members are matched to races,
+- District representatives: 2025 votes, vote share, margin and runner-up (246 of 254). Members are matched to races,
   not to BetterGov's person records (which split some people). A winner is accepted only when the surname plus a given
   name or nickname matches within the same province or city, or when the seat matches plus a shared surname or given
   name (ballot nicknames such as "ABET" for Albert). Multi-seat races show rank only. Unmatched seats say
@@ -129,7 +132,8 @@ only if the person's name appears on that page, and stores URLs only. Profiles s
 
 ## Known gaps
 
-- House members: no bills, laws or education yet (congress.gov.ph blocks scripts).
+- House members: no education yet, and no SALN source.
+- `national.json` and `ca.json` are kept by hand. The weekly agent reports changes to them but does not edit them.
 - No roll-call votes, attendance or committee work yet.
 - Case statuses go stale; corrections and right of reply run through the "Report an error" form.
 - A Philippine lawyer's review of the wording (cyber libel, RA 10173) is still to do.
